@@ -2,15 +2,20 @@
 2:"/solvera-final/next-static/static/chunks/3qfy96eoyh-ek.js"
 3:I[39756,["$2"],"default"]
 4:I[37457,["$2"],"default"]
-8:"/solvera-final/next-static/static/chunks/3zt_16xndew4w.js"
-9:I[22016,["$2","$8"],""]
-a:I[97367,["$2"],"OutletBoundary"]
-b:"$Sreact.suspense"
-d:"ViewportBoundary"
-e:I[97367,["$2"],"$d"]
-10:"MetadataBoundary"
-11:I[97367,["$2"],"$10"]
-13:I[68027,["$2"],"default",1]
+5:"/solvera-final/next-static/static/chunks/2wv-l3f57w7jr.js"
+6:"/solvera-final/next-static/static/chunks/1btile02jk6ed.js"
+7:"/solvera-final/next-static/static/chunks/3l-osv9tk2037.js"
+8:"/solvera-final/next-static/static/chunks/37mk_63_vdoe_.js"
+9:I[66541,["$2","$5","$6","$7","$8"],"NotFoundPage"]
+d:"/solvera-final/next-static/static/chunks/3zt_16xndew4w.js"
+e:I[22016,["$2","$d"],""]
+f:I[97367,["$2"],"OutletBoundary"]
+10:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
 :HL["/solvera-final/next-static/static/chunks/3ix0s3h8hqkst.css","style"]
 :HL["/solvera-final/next-static/static/media/29e2a75af8e45044-s.p.2kjei9psvcorz.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/solvera-final/next-static/static/media/3cb9d33e84110988-s.p.0ykhw14ekalf8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -23,12 +28,12 @@ e:I[97367,["$2"],"$d"]
 :HL["/solvera-final/next-static/static/media/d4349f340f06b775-s.p.026ae5sgholss.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/solvera-final/next-static/static/media/eaae395ceecb9f99-s.p.294oaky-7-zol.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/solvera-final/next-static/static/chunks/0h574lp8_-l-y.css","style"]
-6:X
-7:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"adm-root adm-chooser","children":[["$","h1",null,{"children":"Yönetim Paneli"}],["$","div",null,{"className":"adm-chooser-grid","children":[["$","$L9",null,{"href":"/admin_normal/","className":"adm-chooser-card","children":["$","strong",null,{"children":"Yönetim Paneli"}]}],["$","$L9",null,{"href":"/admin_pro/","className":"adm-chooser-card","children":["$","strong",null,{"children":"Yönetim Paneli · Pro"}]}]]}]]}],[["$","link","0",{"rel":"stylesheet","href":"/solvera-final/next-static/static/chunks/0h574lp8_-l-y.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/solvera-final/next-static/static/chunks/3zt_16xndew4w.js","async":true,"nonce":"$undefined"}]],["$","$La",null,{"children":["$","$b",null,{"name":"Next.MetadataOutlet","children":"$@c"}]}]]}],"p":false,"v":null}}]]
-5:[["children",{"s":"admin","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$6"},"c":"$Q7"}]]
-0:{"P":null,"c":["","admin",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/solvera-final/next-static/static/chunks/3ix0s3h8hqkst.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/solvera-final/next-static/static/chunks/3qfy96eoyh-ek.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"tr","className":"Cv8YHG_variable _4wjlUW_variable h-full antialiased","children":["$","body",null,{"className":"min-h-full","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$Le",null,{"children":"$Lf"}],["$","$L11",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$b",null,{"name":"Next.Metadata","children":"$L12"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$13",[["$","link","0",{"rel":"stylesheet","href":"/solvera-final/next-static/static/chunks/3ix0s3h8hqkst.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"xN8ULjsdJxDgXjyMKYboW"}
-6:C
-f:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
-14:I[27201,["$2"],"IconMark"]
-c:null
-12:[["$","title","0",{"children":"Yönetim Paneli | SOLVERA GLOBAL"}],["$","meta","1",{"name":"description","content":"SOLVERA GLOBAL — uluslararası taze meyve ve sebze ticaretinde ithalat, ihracat ve transit ticaret."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/solvera-final/media/brand/favicon-32.png","sizes":"32x32","type":"image/png"}],["$","link","4",{"rel":"icon","href":"/solvera-final/media/brand/icon-192.png","sizes":"192x192","type":"image/png"}],["$","link","5",{"rel":"apple-touch-icon","href":"/solvera-final/media/brand/apple-touch-icon.png"}],["$","$L14","6",{}]]
+b:X
+c:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"adm-root adm-chooser","children":[["$","h1",null,{"children":"Yönetim Paneli"}],["$","div",null,{"className":"adm-chooser-grid","children":[["$","$Le",null,{"href":"/admin_normal/","className":"adm-chooser-card","children":["$","strong",null,{"children":"Yönetim Paneli"}]}],["$","$Le",null,{"href":"/admin_pro/","className":"adm-chooser-card","children":["$","strong",null,{"children":"Yönetim Paneli · Pro"}]}]]}]]}],[["$","link","0",{"rel":"stylesheet","href":"/solvera-final/next-static/static/chunks/0h574lp8_-l-y.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/solvera-final/next-static/static/chunks/3zt_16xndew4w.js","async":true,"nonce":"$undefined"}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+a:[["children",{"s":"admin","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$b"},"c":"$Qc"}]]
+0:{"P":null,"c":["","admin",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/solvera-final/next-static/static/chunks/3ix0s3h8hqkst.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/solvera-final/next-static/static/chunks/3qfy96eoyh-ek.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"tr","className":"Cv8YHG_variable _4wjlUW_variable h-full antialiased","children":["$","body",null,{"className":"min-h-full","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","$L9",null,{}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],"p":false,"v":null},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/solvera-final/next-static/static/chunks/3ix0s3h8hqkst.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"23Wqoe96FN3lsL4mDyMuA"}
+b:C
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+19:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Yönetim Paneli | SOLVERA GLOBAL"}],["$","meta","1",{"name":"description","content":"SOLVERA GLOBAL — uluslararası taze meyve ve sebze ticaretinde ithalat, ihracat ve transit ticaret."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/solvera-final/media/brand/favicon-32.png","sizes":"32x32","type":"image/png"}],["$","link","4",{"rel":"icon","href":"/solvera-final/media/brand/icon-192.png","sizes":"192x192","type":"image/png"}],["$","link","5",{"rel":"apple-touch-icon","href":"/solvera-final/media/brand/apple-touch-icon.png"}],["$","$L19","6",{}]]

@@ -1,0 +1,7 @@
+User-Agent: *
+Allow: /
+Disallow: /solvera-final/admin
+Disallow: /solvera-final/admin_normal
+Disallow: /solvera-final/admin_pro
+
+Sitemap: https://candorukk.github.io/solvera-final/sitemap.xml
