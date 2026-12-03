@@ -1,0 +1,39 @@
+1:"$Sreact.fragment"
+2:"/solvera-final/next-static/static/chunks/3qfy96eoyh-ek.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+6:"/solvera-final/next-static/static/chunks/3xxqxmohfd7kv.js"
+7:"/solvera-final/next-static/static/chunks/2bfr-4t5gcty0.js"
+8:I[12615,["$2","$6","$7"],"AdminApp"]
+c:"$Sreact.suspense"
+d:"/solvera-final/next-static/static/chunks/2f8otvdzp3g8v.js"
+e:"/solvera-final/next-static/static/chunks/0m451-x3yv4x4.js"
+f:I[79,["$2","$6","$7","$d","$e"],"ActivitiesAdmin"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/solvera-final/next-static/static/chunks/1jhq-j9-a9izy.css","style"]
+:HL["/solvera-final/next-static/static/chunks/190ptj8li0873.css","style"]
+:HL["/solvera-final/next-static/static/media/29e2a75af8e45044-s.p.2kjei9psvcorz.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/solvera-final/next-static/static/media/3cb9d33e84110988-s.p.0ykhw14ekalf8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/solvera-final/next-static/static/media/618cb60db7f45e84-s.p.0ch5l5lw_f7vi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/solvera-final/next-static/static/media/648e19a466ec92f1-s.p.2demiz2t05dx4.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/solvera-final/next-static/static/media/6f3ab718e3727c1a-s.p.3huc2loe0ie8a.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/solvera-final/next-static/static/media/7ba7fdb3c4ce885a-s.p.3w2qxf8a26hc2.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/solvera-final/next-static/static/media/9eff0a3f1ba11d74-s.p.3aak_kra40y8r.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/solvera-final/next-static/static/media/c5f006ccf96c15fe-s.p.0a0h245ktd4x0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/solvera-final/next-static/static/media/d4349f340f06b775-s.p.026ae5sgholss.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/solvera-final/next-static/static/media/eaae395ceecb9f99-s.p.294oaky-7-zol.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+a:X
+b:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$c",null,{"children":["$","$Lf",null,{}]}],[["$","script","script-0",{"src":"/solvera-final/next-static/static/chunks/2f8otvdzp3g8v.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/solvera-final/next-static/static/chunks/0m451-x3yv4x4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+9:[["children",{"s":"faaliyet-alanlari","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$a"},"c":"$Qb"}]]
+5:[["children",{"s":"admin","h":512,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/solvera-final/next-static/static/chunks/190ptj8li0873.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/solvera-final/next-static/static/chunks/3xxqxmohfd7kv.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/solvera-final/next-static/static/chunks/2bfr-4t5gcty0.js","async":true,"nonce":"$undefined"}]],["$","div",null,{"className":"adm-root AvYZKW_variable V9OLTa_variable","children":["$","$L8",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],"p":false,"v":null},"c":"$Q9"}]]
+0:{"P":null,"c":["","admin","faaliyet-alanlari",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/solvera-final/next-static/static/chunks/1jhq-j9-a9izy.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/solvera-final/next-static/static/chunks/3qfy96eoyh-ek.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"tr","className":"Cv8YHG_variable _4wjlUW_variable h-full antialiased","children":["$","body",null,{"className":"min-h-full","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/solvera-final/next-static/static/chunks/1jhq-j9-a9izy.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"JIvZhOdfRLPbhlLVD4-OP"}
+a:C
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+19:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Faaliyet Alanları | Yönetim Paneli"}],["$","meta","1",{"name":"description","content":"SOLVERA GLOBAL — uluslararası taze meyve ve sebze ticaretinde ithalat, ihracat ve transit ticaret."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/solvera-final/media/brand/favicon-32.png","sizes":"32x32","type":"image/png"}],["$","link","4",{"rel":"icon","href":"/solvera-final/media/brand/icon-192.png","sizes":"192x192","type":"image/png"}],["$","link","5",{"rel":"apple-touch-icon","href":"/solvera-final/media/brand/apple-touch-icon.png"}],["$","$L19","6",{}]]
