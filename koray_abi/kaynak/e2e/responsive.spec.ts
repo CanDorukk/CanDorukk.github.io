@@ -33,7 +33,20 @@ for (const width of WIDTHS) {
           })
           .slice(0, 3)
           .map((e) => `${e.tagName}.${String(e.className).slice(0, 50)}`);
+        // Sayfa içinde görünür kaydırma çubuğu olmamalı (yalnızca sayfanın kendi dikey çubuğu):
+        // kendi içinde kayan her alan çubuğu gizler (no-scrollbar). Başsız tarayıcı çubuğu yer
+        // kaplamadan çizdiği için ölçüm yerine stil denetlenir. Form alanları (textarea) hariç.
+        const bars = [...document.querySelectorAll("body *:not(textarea, select)")]
+          .filter((e) => {
+            const s = getComputedStyle(e);
+            return (
+              [s.overflowX, s.overflowY].some((o) => o === "auto" || o === "scroll") &&
+              s.scrollbarWidth !== "none"
+            );
+          })
+          .map((e) => `${e.tagName}.${String(e.className).slice(0, 50)}`);
         return {
+          bars,
           overflow: d.scrollWidth - d.clientWidth,
           wide,
           h1: document.querySelectorAll("h1").length,
@@ -41,6 +54,7 @@ for (const width of WIDTHS) {
         };
       });
       expect(r.overflow, `${path} yatay taşma: ${r.wide.join(", ")}`).toBe(0);
+      expect(r.bars, `${path} görünür iç kaydırma çubuğu`).toEqual([]);
       expect(r.h1, `${path} h1 sayısı`).toBe(1);
       expect(r.noAlt, `${path} alt metni olmayan görsel`).toBe(0);
     }

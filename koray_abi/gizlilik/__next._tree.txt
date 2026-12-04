@@ -1,7 +1,7 @@
-:HL["/koray_abi/_next/static/chunks/1xbnkgpmf67gt.css","style"]
+:HL["/koray_abi/_next/static/chunks/2o57quh8dh5jh.css","style"]
 :HL["/koray_abi/fonts/saira-400-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/koray_abi/fonts/saira-500-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/koray_abi/fonts/saira-condensed-700-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"gizlilik","h":64,"c":"$Q2"}]]
-0:{"b":"uaP0HkOmOvpIP4VUkUNN_","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"tfvTBHG2AR03l8RPV36P7","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

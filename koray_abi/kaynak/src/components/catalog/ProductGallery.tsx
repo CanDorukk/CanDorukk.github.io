@@ -31,7 +31,7 @@ export function ProductGallery({ items }: { items: { image: ImageAsset; alt: str
           />
         </button>
         {items.length > 1 && (
-          <div className="absolute bottom-4 left-4 flex max-w-[calc(100%-32px)] gap-2 overflow-x-auto">
+          <div className="absolute bottom-4 left-4 no-scrollbar flex max-w-[calc(100%-32px)] gap-2 overflow-x-auto">
             {items.map((it, i) => (
               <button
                 key={it.image.src}

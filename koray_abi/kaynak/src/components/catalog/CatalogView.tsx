@@ -91,7 +91,10 @@ export function CatalogView({
         </div>
       </div>
 
-      <nav aria-label="Kategoriler" className="mb-1.5 flex overflow-x-auto border-b border-line">
+      <nav
+        aria-label="Kategoriler"
+        className="mb-1.5 no-scrollbar flex overflow-x-auto border-b border-line"
+      >
         <Link
           href={`${routes.catalog}${query}`}
           aria-current={activeCategory === null ? "page" : undefined}
@@ -137,7 +140,7 @@ export function CatalogView({
       )}
 
       {list.length > 0 && (
-        <div className="relative overflow-x-auto">
+        <div className="relative no-scrollbar overflow-x-auto">
           <table className="w-full min-w-[760px] border-collapse text-[14px]">
             <thead>
               <tr className="text-left text-[12px] tracking-[.06em] text-fg-4 uppercase">

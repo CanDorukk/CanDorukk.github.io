@@ -57,6 +57,15 @@
   padding-inline: clamp(16px, 3vw, 40px);
 }
 
+/* İç kaydırma alanları (sol menü, kategori sekmeleri, tablo, küçük görseller): kaydırılabilir kalır,
+   çubuk görünmez. Sayfada yalnızca sağdaki ana kaydırma çubuğu görünür. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* Klavye odağı (yalnızca klavyeyle gezinirken görünür; fare/dokunma görünümü Demo 6 ile aynı). */
 :focus-visible {
   outline: 2px solid #fff;
