@@ -11,7 +11,7 @@ Demo 6 tasarımını birebir uygulayan (Faz 4A.1'e kadar Demo 4), statik hosting
 | `Demo 6.html` | Geçerli tasarım referansı (Faz 4A.1'den itibaren). Paketlenmiş prototip, 7 sayfa görünümü. Yalnızca görsel referanstır; içindeki örnek içerik kullanılmaz. **Dokunulmaz.** |
 | `Demo 4.html` | İlk tasarım referansı ve içerik kaynağı (metinler, görseller). Çalışma ağacından kaldırıldı; git geçmişinde ve `demo-4` branch'inde duruyor. |
 | Fontlar | Saira 400/500/600/700 ve Saira Condensed 600/700 (latin ve latin-ext) → `public/fonts/`; @font-face tanımları Demo 6 ile birebir aynı (`src/app/fonts.css`) |
-| Görseller | Demo 4'e gömülü 2 görsel → `public/images/hero.jpg`, `kurumsal.jpg`. Demo 4'teki Unsplash görselleri indirildi; lisansı fotoğraf sayfasından doğrulanan 9 görsel kullanılıyor → `public/images/placeholder/` (`LICENSE.md`). Harici görsel bağlantısı yok. |
+| Görseller | Demo 4'e gömülü hero görseli → `public/images/hero.jpg` (kurumsal görseli 4A.2'de müşteri fotoğrafıyla değiştirildi). Müşteri fotoğrafları → `public/images/musteri/` (8 adet, yayın onayı bekliyor). Demo 4'teki Unsplash görselleri indirildi; lisansı fotoğraf sayfasından doğrulanan 9 görsel kullanılıyor → `public/images/placeholder/` (`LICENSE.md`). Harici görsel bağlantısı yok. |
 | Videolar | `1.mp4`, `2.mp4`, `3.mp4` → `public/videos/video-{1,2,3}.mp4`. Hepsi 478×850 (9:16), H.264 + AAC, faststart (moov dosya başında); süreleri 30,5 / 21,7 / 47,9 sn; toplam ~21 MB. Tarayıcı uyumlu, dönüştürme gerekmiyor. |
 | Firma bilgileri | Marka "Rıhtım Makina" geçici; telefon, e-posta ve adres yer tutucu |
 | Ürün verisi | 8 örnek ilan ("Örnek ilan" ve "değerler örnek amaçlıdır" uyarılarıyla) |
@@ -64,6 +64,7 @@ Detaylar: [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md)
 | 3 | SEO, performans, erişilebilirlik, test | ✅ |
 | 4A | Yayın hazırlığı | ✅ |
 | 4A.1 | Demo 6 tasarım revizyonu | ✅ |
+| 4A.2 | Müşteri fotoğrafları (galeri, hizmet, kurumsal, kategori) | ✅ |
 | 4B | Gerçek müşteri içerikleri ve canlıya alma | ⏳ müşteri bilgileri, hosting ve alan adı bekleniyor |
 
 ## 5. Müşteriden beklenen içerik

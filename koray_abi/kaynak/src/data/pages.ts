@@ -83,6 +83,7 @@ export const servicePage = {
 } as const;
 
 export const galleryPage = {
+  photoCount: "fotoğraf",
   breadcrumb: "Galeri ve Videolar",
   title: "Galeri ve Videolar",
   description: "Sahadan ve makinelerden video ve fotoğraflar.",

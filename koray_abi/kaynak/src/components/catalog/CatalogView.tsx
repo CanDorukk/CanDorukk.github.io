@@ -139,8 +139,65 @@ export function CatalogView({
         </div>
       )}
 
+      {/* Mobil (<760px): kart görünümü; yatay kaydırma olmadan tüm bilgiler ve butonlar görünür. */}
       {list.length > 0 && (
-        <div className="relative no-scrollbar overflow-x-auto">
+        <ul className="m-0 list-none border-t border-line p-0 md:hidden">
+          {list.map((p) => (
+            <li key={p.slug} className="border-b border-line py-4">
+              <Link href={routes.product(p.slug)} className="flex gap-3.5 text-fg hover:text-fg">
+                <div className="relative aspect-[4/3] w-28 shrink-0 bg-line">
+                  {p.images[0] && (
+                    <CoverImage image={p.images[0].image} alt={p.images[0].alt} sizes="112px" />
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <div className="leading-tight font-semibold text-white">{p.name}</div>
+                  <div className="mt-1 text-[12px] text-fg-4">
+                    {p.model} · {nameOf(p.categorySlug)}
+                    {p.isSample && ` · ${t.sampleBadge}`}
+                  </div>
+                  <span className="mt-2 inline-block border border-accent px-2 py-[3px] text-[12px] text-accent">
+                    {availabilityLabel(p)}
+                  </span>
+                </div>
+              </Link>
+              <dl className="mt-3 mb-0 grid grid-cols-3 gap-px bg-line text-[13px]">
+                {(
+                  [
+                    [t.specYear, p.year ?? "—"],
+                    [t.specHours, formatHours(p.hours)],
+                    [t.specCapacity, formatCapacity(p.capacityTons)],
+                  ] as const
+                ).map(([k, v]) => (
+                  <div key={k} className="bg-bg px-2 py-1.5">
+                    <dt className="text-[11px] tracking-[.06em] text-fg-4 uppercase">{k}</dt>
+                    <dd className="m-0 text-fg">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <Link
+                  href={routes.product(p.slug)}
+                  className="border border-field py-2.5 text-center text-[14px] text-fg hover:border-accent hover:text-accent"
+                  aria-label={`${t.detail}: ${p.name} – ${p.model}`}
+                >
+                  {t.detail}
+                </Link>
+                <Link
+                  href={quoteHref({ product: p.slug })}
+                  className="on-accent bg-accent py-2.5 text-center text-[14px] font-semibold text-bg hover:bg-white hover:text-bg"
+                  aria-label={`${t.quote}: ${p.name} – ${p.model}`}
+                >
+                  {t.quote}
+                </Link>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {list.length > 0 && (
+        <div className="relative no-scrollbar hidden overflow-x-auto md:block">
           <table className="w-full min-w-[760px] border-collapse text-[14px]">
             <thead>
               <tr className="text-left text-[12px] tracking-[.06em] text-fg-4 uppercase">

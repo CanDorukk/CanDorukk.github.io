@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { PhoneText } from "@/components/contact/PhoneText";
 import { routes } from "@/lib/routes";
 import { LogoText } from "./Logo";
@@ -15,7 +15,43 @@ const sideLink = "px-6 py-2.5 text-fg-2 hover:bg-hover hover:text-accent";
 const sideToggle = `${sideLink} flex w-full cursor-pointer justify-between border-0 bg-transparent text-left`;
 const subList = "ml-6 flex flex-col border-l-2 border-accent bg-sub py-1";
 const subLink = "px-4 py-[7px] text-[13px] text-fg-3 hover:text-white";
-const mobSub = "py-1.5 pl-3.5 text-fg-3";
+const mobSub = "py-2 pl-3.5 text-fg-3";
+const mobLink = "border-b border-line py-3 text-fg";
+
+function MobGroup({
+  label,
+  open,
+  onToggle,
+  children,
+}: {
+  label: string;
+  open: boolean;
+  onToggle: () => void;
+  children: React.ReactNode;
+}) {
+  const id = useId();
+  return (
+    <div className="border-b border-line">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        aria-controls={id}
+        className="flex w-full cursor-pointer items-center justify-between border-0 bg-transparent py-3 text-left text-fg"
+      >
+        {label}
+        <span aria-hidden className="text-accent">
+          {open ? "−" : "+"}
+        </span>
+      </button>
+      {open && (
+        <div id={id} className="mb-2 ml-1 flex flex-col border-l-2 border-accent bg-sub py-1">
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
 
 /** Demo 6 masaüstü (≥1180px) 256px sabit sol menü. */
 export function SideNav({
@@ -182,10 +218,28 @@ export function MobileNav({
   services: NavService[];
 }) {
   const [mob, setMob] = useState(false);
+  const [group, setGroup] = useState<Menu>(null);
   const mobId = useId();
-  const close = () => setMob(false);
+  const close = () => {
+    setMob(false);
+    setGroup(null);
+  };
+  const toggleGroup = (key: Exclude<Menu, null>) => setGroup((g) => (g === key ? null : key));
+  // Menü açıkken arkadaki sayfa kaymaz; menü ekranın kalanını kaplar ve kendi içinde kayar.
+  useEffect(() => {
+    if (!mob) return;
+    const root = document.documentElement;
+    const prev = root.style.overflow;
+    root.style.overflow = "hidden";
+    const onResize = () => window.innerWidth >= 1180 && setMob(false);
+    window.addEventListener("resize", onResize);
+    return () => {
+      root.style.overflow = prev;
+      window.removeEventListener("resize", onResize);
+    };
+  }, [mob]);
   const onEscape = (e: React.KeyboardEvent) => {
-    if (e.key === "Escape") setMob(false);
+    if (e.key === "Escape") close();
   };
   return (
     <div className="sticky top-0 z-20 border-b border-line bg-side xl:hidden" onKeyDown={onEscape}>
@@ -208,36 +262,45 @@ export function MobileNav({
         <nav
           id={mobId}
           aria-label="Mobil menü"
-          className="flex flex-col px-4 pt-1.5 pb-4 text-[15px]"
+          className="absolute inset-x-0 top-full no-scrollbar flex h-[calc(100dvh-100%)] flex-col overflow-y-auto overscroll-contain border-t border-line bg-side px-4 pt-1.5 pb-6 text-[15px]"
         >
-          <Link href={routes.about} onClick={close} className="border-b border-line py-2.5 text-fg">
+          <Link href={routes.home} onClick={close} className={mobLink}>
+            Ana Sayfa
+          </Link>
+          <Link href={routes.about} onClick={close} className={mobLink}>
             Kurumsal
           </Link>
-          <Link href={routes.catalog} onClick={close} className="py-2.5 text-accent">
-            Ürünler ve Ekipmanlar
-          </Link>
-          {categories.map((c) => (
-            <Link key={c.slug} href={routes.category(c.slug)} onClick={close} className={mobSub}>
-              {c.name}
-            </Link>
-          ))}
-          <div className="border-t border-line py-2.5 text-accent">Hizmetler</div>
-          {services.map((s) => (
-            <Link key={s.slug} href={routes.service(s.slug)} onClick={close} className={mobSub}>
-              {s.title}
-            </Link>
-          ))}
-          <Link
-            href={routes.gallery}
-            onClick={close}
-            className="border-t border-line py-2.5 text-fg"
+          <MobGroup
+            label="Ürünler ve Ekipmanlar"
+            open={group === "prod"}
+            onToggle={() => toggleGroup("prod")}
           >
+            <Link href={routes.catalog} onClick={close} className={`${mobSub} text-accent`}>
+              Tüm ürünler
+            </Link>
+            {categories.map((c) => (
+              <Link key={c.slug} href={routes.category(c.slug)} onClick={close} className={mobSub}>
+                {c.name}
+              </Link>
+            ))}
+          </MobGroup>
+          <MobGroup label="Hizmetler" open={group === "svc"} onToggle={() => toggleGroup("svc")}>
+            {services.map((s) => (
+              <Link key={s.slug} href={routes.service(s.slug)} onClick={close} className={mobSub}>
+                {s.title}
+              </Link>
+            ))}
+          </MobGroup>
+          <Link href={routes.gallery} onClick={close} className={mobLink}>
             Galeri ve Videolar
+          </Link>
+          <Link href={routes.contact} onClick={close} className={mobLink}>
+            İletişim
           </Link>
           <Link
             href={routes.contact}
             onClick={close}
-            className="on-accent mt-2 bg-accent p-3 text-center font-semibold text-bg hover:text-bg"
+            className="on-accent mt-4 bg-accent p-3 text-center font-semibold text-bg hover:text-bg"
           >
             Teklif Al
           </Link>

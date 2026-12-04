@@ -14,15 +14,15 @@ export default function AboutPage() {
   return (
     <>
       <Breadcrumb current={t.breadcrumb} />
-      <section className="max-w-[1100px] px-page pt-10 pb-16">
+      <section className="px-page pt-10 pb-16">
         <h1 className="mt-0 mb-5 font-display text-[clamp(30px,3.6vw,40px)] font-bold text-white">
           {t.title}
         </h1>
-        <div className="relative mb-7 h-[300px] bg-line">
+        <div className="relative mb-7 h-[clamp(240px,30vw,440px)] bg-line">
           <CoverImage
             image={t.image}
             alt={t.imageAlt}
-            sizes="(min-width: 1180px) 1020px, 100vw"
+            sizes="(min-width: 1180px) calc(100vw - 336px), 100vw"
             preload
           />
         </div>

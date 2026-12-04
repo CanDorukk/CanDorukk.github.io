@@ -121,6 +121,25 @@ Müşteri Demo 6'yı seçti. Mimari, URL'ler, veri dosyaları, içerik ve özell
 - **Testler:** e2e menü testi sol menüye göre yeniden yazıldı (açılır gruplar, klavye, Esc, sabit kalma, kendi içinde kayma, 1180px geçişi), ana sayfa arama testi eklendi, taşma testi kendi içinde kayan alanları (tablo, sekmeler) ayırt ediyor. `npm run check` (36 test), build, e2e 19/19, `test:release` ✅.
 - **Lighthouse:** mobil performans 95–100 (önceki 94–100), masaüstü 100 (önceki 98–100); erişilebilirlik, en iyi uygulamalar, SEO 100.
 
+## Faz 4A.2 — Müşteri fotoğrafları · ✅ (04.12.2026)
+
+Müşteriden gelen 8 saha fotoğrafı `public/images/musteri/` altına anlamlı adlarla taşındı ve `images.ts`'e alt metin, odak noktası ve kullanım onayı alanıyla eklendi. Yerleşim ve onay durumu: [CONTENT_GUIDE.md](CONTENT_GUIDE.md) §5.1.
+
+- **Galeri** stok görsellerin yerine 3 başlıklı grup: Makineler (1, 8, 2), Teknik Servis ve Tamir (3, 7), Spreader Söküm ve Montaj (4, 5, 6).
+- **Hizmetler:** Teknik Servis görseli 3 ve "Sahadan çalışma fotoğrafları" (4, 5, 6, 7); Revizyon görseli 6 ve "Çalışma süreci" (4, 5, 6; öncesi/sonrası alanı ayrı kalır).
+- **Kurumsal** ve ana sayfa kurumsal bandı: 4 (kaynağı bilinmeyen `kurumsal.jpg` silindi). **Kategoriler:** Reach Stacker 1, Ağır Tonaj Forkliftler 8. 2 numara standart forklift olduğu için yalnızca galeride.
+- **Hero** korunuyor (4 numarada büyük üçüncü taraf tabelası ve telefon numarası var).
+- **Yayın koruması:** onaysız müşteri fotoğrafı yayın build'ini durdurur. Fotoğraflar ilan veya öncesi/sonrası olarak kullanılamaz, SISU/Hyster Kalmar diye etiketlenemez (birim testleri).
+- **Bileşenler:** `CoverImage` ve `GalleryGrid` görselin `position` odak noktasını uygular; tasarım değişmedi.
+
+## Faz 4A.3 — Arayüz düzeltmeleri (müşteri geri bildirimi) · ✅ (04.12.2026)
+
+- **Kaydırma çubukları:** iç kaydırma alanlarında (sol menü, kategori sekmeleri, tablo, küçük görseller) çubuk gizli (`no-scrollbar`); alanlar kaydırılabilir. e2e tüm sayfaları denetler.
+- **Video kontrolleri:** tarayıcının hazır kontrolleri yerine Demo 6 video çubuğu (sarı oynat dairesi, ilerleme, süre, ses, tam ekran); klavye ile ilerletme; bir video başlayınca diğerleri durur. Oynatıcı (`VideoPlayer`) yalnızca dosya bilgisi alır; teyit edilmemiş başlıklar sayfa verisine girmez.
+- **Mobil menü:** ekranın kalanını kaplayan katman, arkadaki sayfa kaymaz, Ürünler/Hizmetler grupları kapalı açılır.
+- **Mobil katalog:** 760px altında tablo yerine kart görünümü (bilgiler ve Detay/Teklif Al butonları yatay kaydırmasız).
+- **Fotoğraflar:** galeri ve hizmet fotoğrafları kırpılmadan kendi oranlarında (eşit yükseklikte satırlar, üzerine gelince açıklama); hizmet üst görseli ve ana sayfa kurumsal bandı `CoverImage fit` ile sığdırılıyor (kenarlar bulanık kopyayla dolar); galeri grup başlıkları sarı çizgi ve fotoğraf sayısıyla; kurumsal sayfa tam genişlik.
+
 ## Faz 4B — Gerçek müşteri içerikleri ve canlıya alma · ⏳
 
 Müşteri bilgileri, hosting ve alan adı bekleniyor ([CLIENT_REQUIREMENTS.md](CLIENT_REQUIREMENTS.md)). Onay olmadan canlıya alınmaz.

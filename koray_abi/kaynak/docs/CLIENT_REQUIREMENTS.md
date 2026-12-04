@@ -13,7 +13,8 @@ Sitede yalnızca müşterinin sağladığı veya onayladığı bilgiler yayınla
 | Z3 | Kalmar ile ilişkinin ifadesi | Telif/marka notunda nasıl yazılacağı. Yetki belgesi yoksa "yetkili servis/bayi" ifadesi kullanılmaz | Doğrulanmamış |
 | Z4 | Yasal metinler | KVKK aydınlatma metni (veri sorumlusu bilgileriyle), gizlilik politikası, çerez politikası (site şu an çerez kullanmıyor) | Yok |
 | Z5 | Site metinlerinin onayı | Ana sayfa, kurumsal sayfa, kategori ve hizmet açıklamaları (Demo 4 metinleri) okunup onaylanmalı veya düzeltilmeli | Onay bekliyor |
-| Z6 | Ana sayfa ve kurumsal görseli | Gerçek fotoğraflar **veya** Demo 4'teki iki görselin kullanım izninin teyidi | Kaynağı/lisansı bilinmiyor |
+| Z6 | Ana sayfa üst görseli | Gerçek fotoğraf **veya** Demo 4'teki hero görselinin kullanım izninin teyidi | Kaynağı/lisansı bilinmiyor (kurumsal görseli müşteri fotoğrafıyla değiştirildi) |
+| Z9 | Müşteri fotoğraflarının yayın onayı | Gönderilen 8 fotoğrafın sitede kullanımı; yüzü görünen çalışanların izni; görünen başka firma adlarının (ÖZKIRAÇ, SUNLINK MARITIME vb.) yayında kalması ([CONTENT_GUIDE.md](CONTENT_GUIDE.md) §5.1) | Onay bekliyor |
 | Z7 | Alan adı | Kullanılacak adres (`www` ile mi, `www`'siz mi) | Bilinmiyor |
 | Z8 | Hosting | Statik dosya barındırabilen hosting (cPanel yeterli). Yüklemeyi kimin yapacağı | Bilinmiyor |
 
@@ -28,8 +29,8 @@ Sitede yalnızca müşterinin sağladığı veya onayladığı bilgiler yayınla
 | O5 | Hizmetlerle ilgili videolar (tamir, bakım, revizyon) | Hizmet sayfalarında video bölümü olmaz |
 | O6 | Mevcut 3 videonun başlık ve açıklama onayı | Videolar başlıksız gösterilir |
 | O7 | "Hizmet kapsamı" taslak metinlerinin onayı (5 hizmet) | Bölüm gizlenir |
-| O8 | Galeri fotoğrafları (atölye, saha, makineler) | Galeride yalnızca videolar görünür |
-| O9 | Kategori ve hizmet görselleri | Lisanslı Unsplash stok görselleri kalır |
+| O8 | Ek galeri fotoğrafları (atölye, saha, makineler) | 8 müşteri fotoğrafı geldi; ek fotoğraf gelmezse mevcutlar kalır |
+| O9 | Kalan kategori ve hizmet görselleri (dolu/boş konteyner, asansörlü istifleyici, terminal traktörü, ikinci el; satış, kiralama, yedek parça) | Lisanslı Unsplash stok görselleri kalır |
 | O10 | Kurumsal metin, referanslar, sertifikalar | Onaylanan Demo 4 metni kullanılır |
 | O11 | Sosyal medya hesapları, harita konumu | Gösterilmez |
 

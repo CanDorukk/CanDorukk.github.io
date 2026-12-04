@@ -39,6 +39,16 @@ export function releaseReport(): ReleaseReport {
     ...categories.map((c) => c.image),
     ...services.map((s) => s.image),
   ];
+  // Müşteri fotoğrafları: kullanım onayı yoksa yayın durur.
+  const clientPhotos = [
+    ...used,
+    ...gallery.flatMap((g) => g.items.map((i) => i.image)),
+    ...services.flatMap((s) => s.photos?.items.map((i) => i.image) ?? []),
+  ].filter((i) => i.client && !i.usageApproved);
+  for (const src of new Set(clientPhotos.map((i) => i.src)))
+    blockers.push(
+      `Müşteri fotoğrafının yayın onayı yok: ${src} (src/data/images.ts → usageApproved)`,
+    );
   const unlicensed = new Set(used.filter((i) => i.placeholder && !i.license).map((i) => i.src));
   for (const src of unlicensed)
     blockers.push(`Kaynağı/lisansı bilinmeyen geçici görsel: ${src} (src/data/images.ts)`);
@@ -48,7 +58,7 @@ export function releaseReport(): ReleaseReport {
   const stock = new Set(used.filter((i) => i.placeholder && i.license).map((i) => i.src));
   if (stock.size)
     warnings.push(`${stock.size} stok görsel (lisanslı) kategori/hizmet alanlarında kullanılıyor`);
-  if (gallery.some((g) => g.image.placeholder))
+  if (gallery.some((g) => g.items.some((i) => i.image.placeholder)))
     warnings.push("Galeri fotoğrafları geçici → yayında yalnızca gerçek fotoğraflar gösterilir");
   for (const s of services) {
     if (s.beforeAfter?.length && !hasRealBeforeAfter(s))

@@ -21,7 +21,7 @@ export function AboutTeaser() {
         </Link>
       </div>
       <div className="relative min-h-[240px] bg-line">
-        <CoverImage image={t.image} sizes="(min-width: 900px) 40vw, 100vw" />
+        <CoverImage image={t.image} sizes="(min-width: 900px) 40vw, 100vw" fit />
       </div>
     </section>
   );

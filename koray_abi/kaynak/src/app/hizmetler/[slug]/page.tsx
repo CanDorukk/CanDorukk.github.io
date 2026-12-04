@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
+import { GalleryGrid } from "@/components/media/GalleryGrid";
 import { VerticalVideo } from "@/components/media/VerticalVideo";
 import { CoverImage } from "@/components/ui/CoverImage";
 import { btnPrimary, Label, SubTitle } from "@/components/ui/typography";
@@ -39,6 +40,9 @@ export default async function ServicePage({ params }: Props) {
   const showBeforeAfter =
     !!s.beforeAfter?.length && showSection("beforeAfter", hasRealBeforeAfter(s));
   const others = services.filter((x) => x.slug !== s.slug);
+  const photos = (s.photos?.items ?? []).filter((i) =>
+    showSection("galleryImages", !i.image.placeholder),
+  );
 
   return (
     <>
@@ -62,6 +66,7 @@ export default async function ServicePage({ params }: Props) {
             image={s.image}
             sizes="(min-width: 1180px) 40vw, (min-width: 760px) 50vw, 100vw"
             preload
+            fit
           />
         </div>
       </section>
@@ -92,6 +97,13 @@ export default async function ServicePage({ params }: Props) {
                 </p>
               ))}
             </div>
+          </>
+        )}
+
+        {s.photos && photos.length > 0 && (
+          <>
+            <SubTitle>{s.photos.title}</SubTitle>
+            <GalleryGrid items={photos} />
           </>
         )}
 

@@ -97,7 +97,26 @@ Ana sayfadaki ilan listesi ("Satılık ve kiralık makineler") yalnızca yayınd
 | `about` | Kurumsal sayfa ve ana sayfa kurumsal bölümü |
 | diğerleri | Kategori, hizmet ve galeri görselleri (`categories.ts`, `services.ts`, `gallery.ts` hangi kaydı kullandığını gösterir) |
 
-Görselin bir kısmı kırpılarak gösterilir (kutular sabit oranlıdır); ana konu görselin ortasında olmalıdır.
+Görselin bir kısmı kırpılarak gösterilir (kutular sabit oranlıdır); ana konu görselin ortasında olmalıdır. Ortada değilse kayda `position` (CSS object-position, ör. `"50% 30%"`) ekleyin. Lightbox'ta görsel kırpılmadan gösterilir.
+
+### 5.1 Müşteri fotoğrafları ve kullanım onayı
+
+Müşterinin gönderdiği fotoğraflar `public/images/musteri/` altındadır ve `images.ts` içinde `client()` ile tanımlanır (`alt`, `client: true`, `usageApproved`). **`usageApproved: false` olan bir müşteri fotoğrafı sitede kullanıldıkça yayın build'i durur.** Onay alınınca ilgili kayıtta `true` yapın.
+
+Onay istenirken şunlar teyit edilmeli: fotoğrafların sitede yayınlanması; görünen çalışanların izni (3: yüzü görünen teknik personel; 7: iki kişi); görünen üçüncü taraf adları (4–5: ÖZKIRAÇ tabelası ve vinçleri, 7: SUNLINK MARITIME tişörtü ve TRITON konteyneri, 2: Petrol Ofisi varili). Bu adlar sitede referans veya iş ortağı olarak geçmez.
+
+| Dosya (`musteri/`) | Kayıt | İçerik | Kullanıldığı yer | Onay |
+| --- | --- | --- | --- | --- |
+| `reach-stacker-sisu-saha.jpg` (1) | `reachStackerSisu` | SISU reach stacker (gece) | Galeri › Makineler; Reach Stacker kategori görseli | Bekliyor |
+| `forklift-saha.jpg` (2) | `forkliftSaha` | Kırmızı standart forklift | Galeri › Makineler | Bekliyor |
+| `teknik-servis-taslama.jpg` (3) | `teknikServisTaslama` | Taşlama/tamir çalışması | Galeri › Teknik Servis; Teknik Servis sayfa görseli | Bekliyor |
+| `spreader-sokum-montaj-genis.jpg` (4) | `spreaderSokumMontaj` (`about`) | Kalmar spreader söküm/montaj, geniş açı | Galeri › Spreader; Kurumsal; ana sayfa kurumsal bandı; Teknik Servis ve Revizyon fotoğrafları | Bekliyor |
+| `spreader-teknik-calisma.jpg` (5) | `spreaderTeknikCalisma` | Spreader üzerinde teknik çalışma | Galeri › Spreader; Teknik Servis ve Revizyon fotoğrafları | Bekliyor |
+| `spreader-hidrolik-detay.jpg` (6) | `spreaderHidrolikDetay` | Spreader ve hidrolik aksam detayı | Galeri › Spreader; Revizyon sayfa görseli; Teknik Servis ve Revizyon fotoğrafları | Bekliyor |
+| `operator-kabini-calisma.jpg` (7) | `operatorKabini` | Operatör kabininde çalışma | Galeri › Teknik Servis; Teknik Servis fotoğrafları | Bekliyor |
+| `agir-tonaj-forklift-hyster.jpg` (8) | `agirForkliftHyster` | Hyster ağır tonaj forklift | Galeri › Makineler; Ağır Tonaj Forkliftler kategori görseli | Bekliyor |
+
+Kurallar: fotoğraflar ilan olarak eklenmez (satılık/kiralık değildir); 4–6 revizyon öncesi/sonrası değil, çalışma süreci fotoğraflarıdır; SISU ve Hyster makineleri Kalmar olarak etiketlenmez; fotoğraftan doğrulanamayan model, yıl, kapasite yazılmaz. Ana sayfa hero görseli için 4 numara değerlendirildi; büyük üçüncü taraf tabelası ve telefon numarası nedeniyle uygun bulunmadı, mevcut görsel korunuyor.
 
 ## 6. Video değiştirme / ekleme
 
@@ -135,7 +154,7 @@ Videolar yalnızca ziyaretçi oynattığında indirilir; video kutusu her zaman 
 
 ## 8. Galeri
 
-`src/data/gallery.ts` listesine `{ image: images.<kayıt>, alt: "Açıklama" }` ekleyin/silin. Geçici (`placeholder`) görseller yayında gösterilmez; hiç gerçek fotoğraf yoksa galeride yalnızca videolar görünür.
+`src/data/gallery.ts` başlıklı gruplardan oluşur (`{ title, items }`); öğe eklemek için `photo(images.<kayıt>)` kullanın (alt metin kayıttan gelir). Hizmet sayfalarındaki çalışma fotoğrafları `services.ts` → `photos` alanındadır. Geçici (`placeholder`) görseller yayında gösterilmez; hiç gerçek fotoğraf yoksa galeride yalnızca videolar görünür.
 
 ## 9. Yasal metinler
 

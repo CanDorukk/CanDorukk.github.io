@@ -6,6 +6,23 @@ export interface ImageAsset {
   placeholder?: boolean;
   /** Geçici görselin lisansı (ör. "Unsplash"). Lisansı bilinmeyen geçici görsel yayını engeller. */
   license?: string;
+  /** Varsayılan Türkçe alt metin (galeri ve içerik görsellerinde kullanılır). */
+  alt?: string;
+  /** Müşterinin gönderdiği gerçek fotoğraf. */
+  client?: boolean;
+  /**
+   * Müşteri fotoğrafının sitede yayınlanma onayı (fotoğraftaki çalışanların izni ve görünen
+   * firma adları dahil). Onaysız müşteri fotoğrafı yayın build'ini durdurur.
+   */
+  usageApproved?: boolean;
+  /** Kırpılan alanlarda odak noktası (CSS object-position, ör. "50% 30%"). Varsayılan: orta. */
+  position?: string;
+}
+
+/** Başlıklı fotoğraf grubu (galeri bölümleri, hizmet çalışma fotoğrafları). */
+export interface PhotoGroup {
+  title: string;
+  items: { image: ImageAsset; alt: string }[];
 }
 
 export interface SiteInfo {
@@ -80,6 +97,8 @@ export interface Service {
   bodyIsDraft?: boolean;
   /** Revizyon öncesi/sonrası alanları; görsel yoksa Demo 6 yer tutucusu gösterilir. */
   beforeAfter?: { title: string; before: ImageAsset | null; after: ImageAsset | null }[];
+  /** Gerçek çalışma fotoğrafları (öncesi/sonrası değildir). */
+  photos?: PhotoGroup;
 }
 
 export type VideoPlacement = "home" | "gallery" | `service:${string}`;

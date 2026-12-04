@@ -5,28 +5,46 @@ import { useState } from "react";
 import type { ImageAsset } from "@/data/types";
 import { Lightbox } from "./Lightbox";
 
+/**
+ * Fotoğraflar kendi oranlarında, kırpılmadan ("justified" satırlar: bir satırdaki fotoğraflar aynı
+ * yükseklikte, genişlikleri oranlarıyla büyür; son satır aşırı büyümesin diye boş dolgu). Üzerine gelince açıklama
+ * ve sarı çerçeve; mobilde açıklama lightbox'ta. Tıklayınca lightbox.
+ */
 export function GalleryGrid({ items }: { items: { image: ImageAsset; alt: string }[] }) {
   const [zoom, setZoom] = useState<number | null>(null);
   return (
     <>
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-1.5">
+      <div className="flex flex-wrap gap-3 [--row-h:240px] min-[560px]:[--row-h:220px] lg:[--row-h:300px]">
         {items.map((it, i) => (
           <button
             key={it.image.src}
             type="button"
             onClick={() => setZoom(i)}
             aria-label={`${it.alt} – büyüt`}
-            className="relative block aspect-[4/3] cursor-zoom-in border-0 bg-line p-0"
+            className="group relative block cursor-zoom-in overflow-hidden border border-line bg-side p-0 transition-colors hover:border-accent"
+            style={{
+              flexGrow: it.image.width / it.image.height,
+              flexBasis: `calc(var(--row-h) * ${it.image.width / it.image.height})`,
+              aspectRatio: `${it.image.width} / ${it.image.height}`,
+            }}
           >
             <Image
               src={it.image.src}
               alt={it.alt}
-              fill
-              sizes="(min-width: 1180px) 25vw, (min-width: 760px) 33vw, 100vw"
-              className="object-cover object-center"
+              width={it.image.width}
+              height={it.image.height}
+              sizes="(min-width: 1180px) 30vw, (min-width: 560px) 50vw, 100vw"
+              className="block h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 bottom-0 hidden bg-gradient-to-t from-black/85 via-black/40 to-transparent px-3.5 pt-10 pb-3 text-left text-[13px] leading-snug text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 md:block"
+            >
+              {it.alt}
+            </span>
           </button>
         ))}
+        <span aria-hidden className="grow-[3] basis-0" />
       </div>
       <Lightbox items={items} index={zoom} onIndex={setZoom} onClose={() => setZoom(null)} />
     </>

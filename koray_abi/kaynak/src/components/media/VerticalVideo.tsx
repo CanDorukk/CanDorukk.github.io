@@ -1,9 +1,11 @@
 import type { Video } from "@/data/types";
-import { withBase } from "@/lib/base-path";
+import { VideoPlayer } from "./VideoPlayer";
 
 /**
- * Demo 6 "DikeyVideo" bileşeni. 9:16 kutu, object-fit: contain (kırpma/esnetme yok),
- * native kontroller ve tam ekran. preload="none": video yalnızca oynatılınca indirilir.
+ * Demo 6 "DikeyVideo" bileşeni. 9:16 kutu, object-fit: contain (kırpma/esnetme yok).
+ * Kontroller Demo 6 video çubuğuyla aynı görünümde (sarı oynat dairesi, alt şerit, ilerleme,
+ * süre, tam ekran); tarayıcının hazır kontrolleri kullanılmaz. preload="none": video yalnızca
+ * oynatılınca indirilir. Bir video başlayınca sayfadaki diğer videolar durur.
  */
 export function VerticalVideo({
   video,
@@ -19,16 +21,13 @@ export function VerticalVideo({
     <div className="flex w-full flex-col gap-2.5">
       <div className="relative aspect-[9/16] w-full overflow-hidden bg-video">
         {video.src ? (
-          <video
-            className="block h-full w-full bg-black object-contain"
-            src={withBase(video.src)}
-            poster={video.poster ? withBase(video.poster) : undefined}
+          // Oynatıcıya yalnızca dosya bilgileri verilir: teyit edilmemiş başlık sayfa verisine girmez.
+          <VideoPlayer
+            src={video.src}
+            poster={video.poster ?? undefined}
             width={video.width}
             height={video.height}
-            controls
-            playsInline
-            preload="none"
-            aria-label={caption ? video.title : "Video"}
+            label={caption ? video.title : "Video"}
           />
         ) : (
           <VideoPlaceholder />

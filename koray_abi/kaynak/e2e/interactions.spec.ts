@@ -73,6 +73,15 @@ test("mobil menü açılır, bağlantı ile gezinir", async ({ page }) => {
   await page.getByRole("button", { name: "Menüyü aç" }).click();
   const mobile = page.getByRole("navigation", { name: "Mobil menü" });
   await expect(mobile).toBeVisible();
+  // Gruplar kapalı açılır; menü ekranın kalanını kaplar, arkadaki sayfa kaymaz.
+  await expect(mobile.getByRole("link", { name: "Reach Stacker" })).toHaveCount(0);
+  const box = (await mobile.boundingBox())!;
+  expect(Math.round(box.y + box.height)).toBe(800);
+  await page.mouse.wheel(0, 600);
+  await page.waitForTimeout(200);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await mobile.getByRole("button", { name: "Ürünler ve Ekipmanlar" }).click();
+  await expect(mobile.getByRole("link", { name: "Reach Stacker" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(mobile).toBeHidden();
   await page.getByRole("button", { name: "Menüyü aç" }).click();
@@ -168,12 +177,32 @@ test("videolar: 9:16, contain, yalnızca oynatılınca yüklenir", async ({ page
   expect(info.ratio).toBeCloseTo(9 / 16, 2);
   expect(info.state).toBe(0);
   expect(videoRequests).toEqual([]);
-  await v.evaluate(async (el: HTMLVideoElement) => {
-    el.muted = true;
-    await el.play();
-  });
+  // Demo 6 kontrolleri: tarayıcının hazır kontrolleri yok; sarı oynat dairesi ve alt şerit.
+  expect(await v.evaluate((el: HTMLVideoElement) => el.controls)).toBe(false);
+  const card = page.locator("video").first().locator("..");
+  await card.getByRole("button", { name: "Sesi kapat" }).click();
+  expect(await v.evaluate((el: HTMLVideoElement) => el.muted)).toBe(true);
+  await card.getByRole("button", { name: /– oynat$/ }).click();
   await expect
-    .poll(() => v.evaluate((el: HTMLVideoElement) => el.currentTime))
+    .poll(() => v.evaluate((el: HTMLVideoElement) => el.currentTime), { timeout: 15000 })
     .toBeGreaterThan(0.3);
   expect(videoRequests.length).toBeGreaterThan(0);
+  await expect(card.getByRole("slider", { name: "Video ilerlemesi" })).not.toHaveAttribute(
+    "aria-valuemax",
+    "0",
+  );
+  // İkinci video başlayınca ilki durur.
+  const card2 = page.locator("video").nth(1).locator("..");
+  await card2.getByRole("button", { name: "Sesi kapat" }).click();
+  await card2.getByRole("button", { name: /– oynat$/ }).click();
+  await expect.poll(() => v.evaluate((el: HTMLVideoElement) => el.paused)).toBe(true);
+  await card2.getByRole("button", { name: "Duraklat" }).click();
+  await expect
+    .poll(() =>
+      page
+        .locator("video")
+        .nth(1)
+        .evaluate((el: HTMLVideoElement) => el.paused),
+    )
+    .toBe(true);
 });
