@@ -1,0 +1,27 @@
+import { CatalogView } from "@/components/catalog/CatalogView";
+import { Breadcrumb } from "@/components/layout/Breadcrumb";
+import { categories } from "@/data/categories";
+import { catalogPage as t } from "@/data/pages";
+import { publishedProducts } from "@/lib/catalog";
+import { routes } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: t.breadcrumb,
+  description: t.description,
+  path: routes.catalog,
+});
+
+export default function CatalogPage() {
+  return (
+    <>
+      <Breadcrumb current={t.breadcrumb} />
+      <CatalogView
+        products={publishedProducts()}
+        categories={categories.map(({ slug, name }) => ({ slug, name }))}
+        activeCategory={null}
+        title={t.allTitle}
+      />
+    </>
+  );
+}

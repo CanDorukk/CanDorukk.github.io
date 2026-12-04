@@ -1,0 +1,27 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SITE_URL: https://www.ornekalanadi.com.tr
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: npm run content:report
+        continue-on-error: true # bilgi amaçlı: zorunlu müşteri içerikleri gelene kadar başarısız olur
+      # Yayın build'i testi (Linux): korumalar, noindex kaldırma, örnek içerik gizleme
+      - run: npm run test:release

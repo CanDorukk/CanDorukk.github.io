@@ -1,0 +1,23 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+npm-debug.log*
+.DS_Store
+Thumbs.db
+coverage/
+# Müşteriden gelen ham videolar (kopyaları public/videos altında)
+/1.mp4
+/2.mp4
+/3.mp4
+
+# Build öncesi üretilen görsel varyantları
+/public/_img/
+/lighthouse/
+/test-results/
+/playwright-report/
+/.release-test/

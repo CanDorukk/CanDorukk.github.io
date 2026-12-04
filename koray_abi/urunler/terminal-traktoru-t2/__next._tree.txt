@@ -1,0 +1,8 @@
+:HL["/koray_abi/_next/static/chunks/3x_bcz-9so3u9.css","style"]
+:HL["/koray_abi/fonts/saira-400-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/koray_abi/fonts/saira-500-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/koray_abi/fonts/saira-condensed-700-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"terminal-traktoru-t2","s":["kategori"]},"h":131168,"c":"$Q3"}]]
+1:[["children",{"s":"urunler","h":262208,"c":"$Q2"}]]
+0:{"b":"qvjM95TsDBPCxXhQUUGGj","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}

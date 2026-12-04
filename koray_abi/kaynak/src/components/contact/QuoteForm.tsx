@@ -1,0 +1,207 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import {
+  contactPage,
+  requestTypeForService,
+  requestTypes,
+  type RequestTypeKey,
+} from "@/data/contact";
+import {
+  buildQuoteMessage,
+  buildQuoteSubject,
+  contactEnabled,
+  mailtoHref,
+  whatsappHref,
+} from "@/lib/contact";
+import { routes } from "@/lib/routes";
+import { site } from "@/data/site";
+import { useLocationSearch } from "@/lib/useLocationSearch";
+
+type Ref = { slug: string; label: string };
+const t = contactPage.form;
+
+const input =
+  "border border-field bg-side p-3 text-white outline-none placeholder:text-fg-4 focus:border-accent";
+const btn =
+  "cursor-pointer border-0 p-3.5 font-semibold disabled:cursor-not-allowed disabled:opacity-50";
+
+const requestFromParam: Record<string, RequestTypeKey> = { satis: "satis", kiralama: "kiralama" };
+
+/**
+ * Demo 6 teklif formu. Sunucuya gönderim YOK: "Gönder" kullanıcının WhatsApp veya e-posta
+ * uygulamasında hazır mesaj açar. Başarı mesajı gösterilmez.
+ */
+export function QuoteForm({ products, services }: { products: Ref[]; services: Ref[] }) {
+  const [search] = useLocationSearch();
+  const ctx = useMemo(() => {
+    const p = new URLSearchParams(search);
+    const product = products.find((x) => x.slug === p.get("urun"));
+    const service = services.find((x) => x.slug === p.get("hizmet"));
+    const req =
+      requestFromParam[p.get("talep") ?? ""] ??
+      (service ? requestTypeForService[service.slug] : undefined);
+    return { subject: product?.label ?? service?.label ?? "", req: req ?? "" };
+  }, [search, products, services]);
+
+  const [subjectCleared, setSubjectCleared] = useState(false);
+  const [reqOverride, setReqOverride] = useState<string | null>(null);
+  const [error, setError] = useState("");
+  const subject = subjectCleared ? "" : ctx.subject;
+  const req = reqOverride ?? ctx.req;
+  const disabled = !contactEnabled.whatsapp && !contactEnabled.email;
+  // Gerçek firma bilgisi varken WhatsApp numarası yoksa buton hiç gösterilmez.
+  const showWhatsapp = site.placeholder || contactEnabled.whatsapp;
+
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    const val = (k: string) => String(form.get(k) ?? "").trim();
+    const channel = (e.nativeEvent as SubmitEvent).submitter?.getAttribute("value");
+    const requestType = requestTypes.find((r) => r.key === req)?.label;
+    if (!val("name")) return setError(t.errorName);
+    if (!requestType && !val("message") && !subject) return setError(t.errorMessage);
+    if (!form.get("kvkk")) return setError(t.errorKvkk);
+    setError("");
+    const input = {
+      requestType,
+      subject,
+      name: val("name"),
+      company: val("company"),
+      phone: val("phone"),
+      email: val("email"),
+      machine: val("machine"),
+      message: val("message"),
+    };
+    const body = buildQuoteMessage(input);
+    const href =
+      channel === "whatsapp" ? whatsappHref(body) : mailtoHref(buildQuoteSubject(input), body);
+    if (!href) return;
+    if (channel === "whatsapp") window.open(href, "_blank", "noopener,noreferrer");
+    else window.location.href = href;
+  }
+
+  return (
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3"
+    >
+      {subject && (
+        <div className="col-span-full flex justify-between gap-2.5 border border-accent px-3.5 py-2.5 text-[14px]">
+          <span>
+            Konu: <b className="text-accent">{subject}</b>
+          </span>
+          <button
+            type="button"
+            onClick={() => setSubjectCleared(true)}
+            aria-label="Konuyu kaldır"
+            className="cursor-pointer border-0 bg-transparent p-0 text-fg-4 hover:text-white"
+          >
+            ✕
+          </button>
+        </div>
+      )}
+      <select
+        name="request"
+        aria-label={t.requestPlaceholder}
+        value={req}
+        onChange={(e) => setReqOverride(e.target.value)}
+        className={`${input} col-span-full`}
+      >
+        <option value="">{t.requestPlaceholder}</option>
+        {requestTypes.map((r) => (
+          <option key={r.key} value={r.key}>
+            {r.label}
+          </option>
+        ))}
+      </select>
+      <input
+        name="name"
+        required
+        autoComplete="name"
+        placeholder={t.name}
+        aria-label={t.name}
+        className={input}
+      />
+      <input
+        name="company"
+        autoComplete="organization"
+        placeholder={t.company}
+        aria-label={t.company}
+        className={input}
+      />
+      <input
+        name="phone"
+        type="tel"
+        autoComplete="tel"
+        placeholder={t.phone}
+        aria-label={t.phone}
+        className={input}
+      />
+      <input
+        name="email"
+        type="email"
+        autoComplete="email"
+        placeholder={t.email}
+        aria-label={t.email}
+        className={input}
+      />
+      <input
+        name="machine"
+        placeholder={t.machine}
+        aria-label={t.machine}
+        className={`${input} col-span-full`}
+      />
+      <textarea
+        name="message"
+        rows={4}
+        placeholder={t.message}
+        aria-label={t.message}
+        className={`${input} col-span-full resize-y`}
+      />
+      <label className="col-span-full flex gap-2 text-[13px] text-fg-4">
+        <input type="checkbox" name="kvkk" className="m-[3px_3px_3px_4px]" />
+        <span>
+          {t.kvkkBefore}
+          <Link href={routes.kvkk} target="_blank">
+            {t.kvkkLink}
+          </Link>
+          {t.kvkkAfter}
+        </span>
+      </label>
+      {error && (
+        <div
+          role="alert"
+          className="col-span-full border-l-2 border-accent bg-side px-3.5 py-2.5 text-[14px] text-fg"
+        >
+          {error}
+        </div>
+      )}
+      <div className="col-span-full grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-2">
+        {showWhatsapp && (
+          <button
+            type="submit"
+            value="whatsapp"
+            disabled={!contactEnabled.whatsapp}
+            className={`${btn} on-accent bg-accent text-bg enabled:hover:bg-white`}
+          >
+            {t.whatsapp}
+          </button>
+        )}
+        <button
+          type="submit"
+          value="email"
+          disabled={!contactEnabled.email}
+          className={`${btn} border border-accent bg-transparent py-[13px] text-accent enabled:hover:bg-accent enabled:hover:text-bg`}
+        >
+          {t.email_}
+        </button>
+      </div>
+      <p className="col-span-full m-0 text-[13px] leading-[1.5] text-fg-4">
+        {disabled ? t.disabled : t.howItWorks}
+      </p>
+    </form>
+  );
+}

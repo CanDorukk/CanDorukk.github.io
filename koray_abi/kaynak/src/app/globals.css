@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Demo 6 tasarım tokenları — değerler Demo 6.html'den birebir alınmıştır. */
+@theme {
+  --color-bg: #0e0f10;
+  --color-side: #18191b;
+  --color-sub: #131415;
+  --color-hover: #1f2123;
+  --color-line: #26282a;
+  --color-field: #2f3133;
+  --color-chip: #45474a;
+  --color-video: #0c0d0e;
+  --color-accent: #ffc20e;
+  --color-white: #ffffff;
+  --color-fg: #e9eaeb;
+  --color-fg-2: #c9cbcd;
+  --color-fg-3: #a7a9ab;
+  --color-fg-4: #8d8f91;
+  /* Demo 6: #6f7173 — footer zemininde WCAG AA (4,5:1) için bir ton açıldı. */
+  --color-fg-5: #7d7f81;
+
+  --font-body: "Saira", sans-serif;
+  /* Demo 6 ile aynı: Condensed için yedek font tanımlı değil. */
+  --font-display: "Saira Condensed";
+
+  --breakpoint-md: 760px;
+  --breakpoint-xl: 1180px;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: normal;
+  }
+  a {
+    color: var(--color-accent);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  a:hover {
+    color: var(--color-white);
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+}
+
+/* Demo 6 yatay boşluğu: padding clamp(16px,3vw,40px) */
+@utility px-page {
+  padding-inline: clamp(16px, 3vw, 40px);
+}
+
+/* Klavye odağı (yalnızca klavyeyle gezinirken görünür; fare/dokunma görünümü Demo 6 ile aynı). */
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.on-accent :focus-visible {
+  outline-color: #0e0f10;
+}
