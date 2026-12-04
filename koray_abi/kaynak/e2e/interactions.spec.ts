@@ -33,9 +33,15 @@ test("masaüstü sol menü: açılır gruplar, klavye, Esc, sabit kalır ve kaya
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500);
   expect((await aside.boundingBox())!.y).toBe(0);
   expect(await aside.evaluate((e) => getComputedStyle(e).overflowY)).toBe("auto");
+  // Kaydırma çubuğu görünmez (yalnızca 1px sağ kenarlık kalır), menü yine kaydırılabilir.
+  expect(await aside.evaluate((e) => (e as HTMLElement).offsetWidth - e.clientWidth)).toBe(1);
   await page.setViewportSize({ width: 1440, height: 400 });
   await prod.click();
   expect(await aside.evaluate((e) => e.scrollHeight > e.clientHeight)).toBe(true);
+  await aside.hover();
+  await page.mouse.wheel(0, 400);
+  await expect.poll(() => aside.evaluate((e) => e.scrollTop)).toBeGreaterThan(0);
+  expect(await aside.evaluate((e) => (e as HTMLElement).offsetWidth - e.clientWidth)).toBe(1);
   // 1180px altında sol menü gizli, üst çubuk görünür.
   await page.setViewportSize({ width: 1179, height: 900 });
   await expect(aside).toBeHidden();

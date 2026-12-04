@@ -47,7 +47,7 @@ export function SideNav({
   };
 
   return (
-    <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto border-r border-line bg-side xl:flex">
+    <aside className="sticky top-0 hidden h-screen w-64 shrink-0 [scrollbar-width:none] flex-col overflow-y-auto border-r border-line bg-side xl:flex [&::-webkit-scrollbar]:hidden">
       <Link
         href={routes.home}
         onClick={close}
