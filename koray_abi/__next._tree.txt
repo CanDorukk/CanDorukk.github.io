@@ -3,4 +3,4 @@
 :HL["/koray_abi/fonts/saira-500-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/koray_abi/fonts/saira-condensed-700-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"Gkf03n59hISFuV-K49Mv5","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"VmVL39XX0tDt2btixzPt2","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

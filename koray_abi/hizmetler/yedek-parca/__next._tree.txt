@@ -5,4 +5,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"yedek-parca","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"hizmetler","h":262208,"c":"$Q2"}]]
-0:{"b":"Gkf03n59hISFuV-K49Mv5","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+0:{"b":"VmVL39XX0tDt2btixzPt2","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}

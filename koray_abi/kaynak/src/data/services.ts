@@ -1,4 +1,4 @@
-import { images } from "./images";
+import { images, photo } from "./images";
 import type { Service } from "./types";
 
 // Sıralama Demo 4/6 ile aynıdır (menü, footer ve ana sayfa bu sırayı kullanır).
@@ -10,8 +10,17 @@ export const services: Service[] = [
     short: "Arıza tespitinden komple onarıma, sahada ve atölyede servis.",
     intro:
       "Kalmar makinelerinde arıza tespiti, periyodik bakım ve onarım hizmetlerini sahada veya atölyede planlıyoruz.",
-    image: images.kaynakAtolye,
+    image: images.teknikServisTaslama,
     featured: true,
+    photos: {
+      title: "Sahadan çalışma fotoğrafları",
+      items: [
+        images.spreaderSokumMontaj,
+        images.spreaderTeknikCalisma,
+        images.spreaderHidrolikDetay,
+        images.operatorKabini,
+      ].map(photo),
+    },
     items: [
       {
         title: "Arıza Tespiti",
@@ -36,8 +45,17 @@ export const services: Service[] = [
     short: "Komple, mekanik ve hidrolik revizyon ile yenileme çalışmaları.",
     intro:
       "Yıpranmış makineleri sökümden boyaya kadar planlı bir süreçle yeniden çalışır hale getiriyoruz.",
-    image: images.agirForklift,
+    image: images.spreaderHidrolikDetay,
     featured: true,
+    // Çalışma süreci fotoğraflarıdır; revizyon öncesi/sonrası olarak gösterilmez.
+    photos: {
+      title: "Çalışma süreci",
+      items: [
+        images.spreaderSokumMontaj,
+        images.spreaderTeknikCalisma,
+        images.spreaderHidrolikDetay,
+      ].map(photo),
+    },
     items: [
       {
         title: "Komple Makine Revizyonu",

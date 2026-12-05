@@ -1,4 +1,6 @@
 import { images } from "./images";
+
+// Kategori görselleri temsilidir; ilan değildir. Gerçek fotoğraflar: Reach Stacker, Ağır Tonaj Forkliftler.
 import type { Category } from "./types";
 
 export const categories: Category[] = [
@@ -20,7 +22,7 @@ export const categories: Category[] = [
     slug: "reach-stacker",
     name: "Reach Stacker",
     short: "Çok sıralı istifleme ve esnek saha kullanımı.",
-    image: images.konteynerSahasi,
+    image: images.reachStackerSisu,
   },
   {
     slug: "asansorlu-konteyner-istifleyiciler",
@@ -32,7 +34,7 @@ export const categories: Category[] = [
     slug: "agir-tonaj-forkliftler",
     name: "Ağır Tonaj Forkliftler",
     short: "Ağır yük, çelik ve proje kargosu elleçleme.",
-    image: images.agirForklift,
+    image: images.agirForkliftHyster,
   },
   {
     slug: "terminal-traktorleri",

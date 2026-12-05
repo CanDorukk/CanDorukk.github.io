@@ -6,4 +6,4 @@
 3:[["children",{"s":{"n":"slug","t":"d","k":"bos-konteyner-makineleri","s":[]},"h":131168,"c":"$Q4"}]]
 2:[["children",{"s":"kategori","h":262240,"c":"$Q3"}]]
 1:[["children",{"s":"urunler","h":262208,"c":"$Q2"}]]
-0:{"b":"Gkf03n59hISFuV-K49Mv5","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+0:{"b":"VmVL39XX0tDt2btixzPt2","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}

@@ -2,15 +2,27 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { categories } from "@/data/categories";
-import { products } from "@/data/products";
+import { gallery } from "@/data/gallery";
+import { images } from "@/data/images";
+import type { ImageAsset } from "@/data/types";
+import { products as liveProducts } from "@/data/products";
 import { services } from "@/data/services";
 import { videos } from "@/data/videos";
 import { availabilityLabel, formatCapacity, formatHours } from "@/lib/catalog";
+import { releaseReport } from "@/lib/release-guard";
+import { sampleProducts } from "./fixtures/sample-products";
+
+// Yayındaki ilanlar + test için tutulan örnek ilanlar (ilan şablonu ve veri kuralları birlikte denetlenir).
+const products = [...liveProducts, ...sampleProducts];
 
 const publicFile = (src: string) => existsSync(join(process.cwd(), "public", src));
 const unique = (list: string[]) => new Set(list).size === list.length;
 
 describe("veri bütünlüğü", () => {
+  it("aktif katalogda örnek ilan yok", () => {
+    expect(liveProducts.filter((p) => p.isSample).map((p) => p.slug)).toEqual([]);
+  });
+
   it("slug'lar benzersiz ve URL uyumlu", () => {
     for (const list of [categories, products, services]) {
       const slugs = list.map((x) => x.slug);
@@ -31,6 +43,8 @@ describe("veri bütünlüğü", () => {
       ...services.map((s) => s.image.src),
       ...products.flatMap((p) => p.images.map((i) => i.image.src)),
       ...videos.flatMap((v) => [v.src, v.poster]).filter((s): s is string => !!s),
+      ...gallery.flatMap((g) => g.items.map((i) => i.image.src)),
+      ...services.flatMap((s) => s.photos?.items.map((i) => i.image.src) ?? []),
     ];
     for (const s of srcs) expect(publicFile(s), s).toBe(true);
   });
@@ -67,5 +81,43 @@ describe("ürün görselleri", () => {
       const srcs = p.images.map((i) => i.image.src);
       expect(new Set(srcs).size, p.slug).toBe(srcs.length);
     }
+  });
+});
+
+describe("müşteri fotoğrafları", () => {
+  const client = (Object.values(images) as ImageAsset[]).filter((i) => i.client);
+
+  it("8 fotoğrafın tamamı galeride, alt metinli ve dosyası mevcut", () => {
+    expect(new Set(client.map((i) => i.src)).size).toBe(8);
+    const inGallery = gallery.flatMap((g) => g.items);
+    for (const i of client) {
+      expect(
+        inGallery.some((g) => g.image === i),
+        i.src,
+      ).toBe(true);
+      expect(i.alt?.trim(), i.src).toBeTruthy();
+      expect(publicFile(i.src), i.src).toBe(true);
+    }
+  });
+
+  it("ilan veya öncesi/sonrası olarak kullanılmaz", () => {
+    for (const p of products) for (const i of p.images) expect(i.image.client, p.slug).toBeFalsy();
+    for (const s of services)
+      for (const b of s.beforeAfter ?? []) expect(b.before?.client || b.after?.client).toBeFalsy();
+  });
+
+  it("SISU ve Hyster fotoğrafları Kalmar olarak etiketlenmez", () => {
+    expect((images.reachStackerSisu as ImageAsset).alt).not.toMatch(/kalmar/i);
+    expect((images.agirForkliftHyster as ImageAsset).alt).not.toMatch(/kalmar/i);
+  });
+
+  it("kullanım onayı yoksa yayın build'i durur", () => {
+    const unapproved = client.filter((i) => !i.usageApproved);
+    const { blockers } = releaseReport();
+    for (const i of unapproved)
+      expect(
+        blockers.some((b) => b.includes(i.src)),
+        i.src,
+      ).toBe(true);
   });
 });

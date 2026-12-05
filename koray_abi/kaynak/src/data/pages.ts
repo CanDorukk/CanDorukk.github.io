@@ -17,7 +17,7 @@ export const aboutPage = {
     { title: "Hızlı Müdahale", text: "Sahada ve atölyede servis." },
   ],
   image: images.about,
-  imageAlt: "Atölyede kaynak çalışması",
+  imageAlt: images.about.alt,
 } as const;
 
 export const catalogPage = {
