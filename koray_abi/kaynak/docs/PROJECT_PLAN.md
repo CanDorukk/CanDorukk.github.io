@@ -13,8 +13,8 @@ Demo 6 tasarımını birebir uygulayan (Faz 4A.1'e kadar Demo 4), statik hosting
 | Fontlar | Saira 400/500/600/700 ve Saira Condensed 600/700 (latin ve latin-ext) → `public/fonts/`; @font-face tanımları Demo 6 ile birebir aynı (`src/app/fonts.css`) |
 | Görseller | Demo 4'e gömülü hero görseli → `public/images/hero.jpg` (kurumsal görseli 4A.2'de müşteri fotoğrafıyla değiştirildi). Müşteri fotoğrafları → `public/images/musteri/` (8 adet, yayın onayı bekliyor). Demo 4'teki Unsplash görselleri indirildi; lisansı fotoğraf sayfasından doğrulanan 9 görsel kullanılıyor → `public/images/placeholder/` (`LICENSE.md`). Harici görsel bağlantısı yok. |
 | Videolar | `1.mp4`, `2.mp4`, `3.mp4` → `public/videos/video-{1,2,3}.mp4`. Hepsi 478×850 (9:16), H.264 + AAC, faststart (moov dosya başında); süreleri 30,5 / 21,7 / 47,9 sn; toplam ~21 MB. Tarayıcı uyumlu, dönüştürme gerekmiyor. |
-| Firma bilgileri | Marka "Rıhtım Makina" geçici; telefon, e-posta ve adres yer tutucu |
-| Ürün verisi | 8 örnek ilan ("Örnek ilan" ve "değerler örnek amaçlıdır" uyarılarıyla) |
+| Firma bilgileri | "KG İş ve İstif Makineleri", Koray Güleç, telefon, e-posta, Mersin adresi (Faz 4B) |
+| Ürün verisi | Yayında ilan yok (müşterinin şu an ilanı yok); eski 8 örnek ilan yalnızca testlerde |
 
 ### Tasarım dili (Demo 6, değiştirilmez)
 Zemin `#0E0F10`, yan menü ve kartlar `#18191B`, footer/alt menü `#131415`, çizgi `#26282A`, alan kenarı `#2F3133`, vurgu `#FFC20E`, metin `#E9EAEB` (gri tonlar `#C9CBCD`, `#A7A9AB`, `#8D8F91`). Köşe yuvarlama ve gölge yok; ayrımlar 1px çizgiyle. Başlıklar Saira Condensed 700, cümle düzeninde; gövde Saira 15px. Sabit konteyner yok: içerik sütunu tam genişlik, yatay boşluk `clamp(16px,3vw,40px)`. Kesme noktaları: 760px (tek sütun) ve 1180px (256px sol menü / mobil üst çubuk). Tokenlar `src/app/globals.css` içindedir.
@@ -65,7 +65,8 @@ Detaylar: [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md)
 | 4A | Yayın hazırlığı | ✅ |
 | 4A.1 | Demo 6 tasarım revizyonu | ✅ |
 | 4A.2 | Müşteri fotoğrafları (galeri, hizmet, kurumsal, kategori) | ✅ |
-| 4B | Gerçek müşteri içerikleri ve canlıya alma | ⏳ müşteri bilgileri, hosting ve alan adı bekleniyor |
+| 4B.1 | Firma bilgileri, logo, örnek ilanların kaldırılması | ✅ |
+| 4B.2 | Canlıya alma | ⏳ metin/fotoğraf/yasal onaylar, hosting ve alan adı bekleniyor |
 
 ## 5. Müşteriden beklenen içerik
 

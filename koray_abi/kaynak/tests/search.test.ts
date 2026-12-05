@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { products } from "@/data/products";
+import { sampleProducts as products } from "./fixtures/sample-products";
 import { categoryName } from "@/lib/catalog";
 import {
   emptyFilter,

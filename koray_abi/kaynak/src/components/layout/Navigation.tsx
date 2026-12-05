@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import { PhoneText } from "@/components/contact/PhoneText";
 import { routes } from "@/lib/routes";
-import { LogoText } from "./Logo";
+import { Logo } from "./Logo";
 
 type NavCategory = { slug: string; name: string };
 type NavService = { slug: string; title: string };
@@ -55,13 +55,13 @@ function MobGroup({
 
 /** Demo 6 masaüstü (≥1180px) 256px sabit sol menü. */
 export function SideNav({
-  brand,
   phone,
+  contactPerson,
   categories,
   services,
 }: {
-  brand: { first: string; second: string; tagline: string };
   phone: string;
+  contactPerson: string;
   categories: NavCategory[];
   services: NavService[];
 }) {
@@ -87,14 +87,9 @@ export function SideNav({
       <Link
         href={routes.home}
         onClick={close}
-        className="block border-b border-line px-6 pt-[26px] pb-[22px] text-white hover:text-white"
+        className="block border-b border-line px-6 pt-[22px] pb-[20px] text-white hover:text-white"
       >
-        <div className="font-display text-[24px] leading-none font-bold tracking-[.06em]">
-          {brand.first}
-        </div>
-        <div className="mt-1 text-[11px] tracking-[.3em] text-accent">
-          {brand.second} · {brand.tagline}
-        </div>
+        <Logo />
       </Link>
       <nav
         aria-label="Ana menü"
@@ -195,7 +190,7 @@ export function SideNav({
         </Link>
       </nav>
       <div className="mt-auto flex flex-col gap-2.5 border-t border-line px-6 py-5">
-        <div className="text-[12px] text-fg-4">Servis hattı</div>
+        <div className="text-[12px] text-fg-4">{contactPerson}</div>
         <PhoneText phone={phone} className="font-semibold text-white" />
         <Link
           href={routes.contact}
@@ -245,7 +240,7 @@ export function MobileNav({
     <div className="sticky top-0 z-20 border-b border-line bg-side xl:hidden" onKeyDown={onEscape}>
       <div className="flex items-center justify-between px-4 py-2.5">
         <Link href={routes.home} onClick={close} className="text-white hover:text-white">
-          <LogoText className="text-[22px]" />
+          <Logo size="sm" />
         </Link>
         <button
           type="button"

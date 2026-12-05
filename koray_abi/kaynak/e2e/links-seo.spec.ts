@@ -63,7 +63,7 @@ test("benzersiz title/description, canonical, Open Graph, noindex (önizleme)", 
 
 test("robots.txt, sitemap, favicon, 404", async ({ page, request }) => {
   expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
-  expect(paths.length).toBeGreaterThan(20);
+  expect(paths.length).toBeGreaterThanOrEqual(20);
   for (const f of ["/favicon.ico", "/icon.svg", "/apple-icon.png"])
     expect((await request.get(f)).status(), f).toBe(200);
   const res = await page.goto("/olmayan-bir-sayfa/");
@@ -71,9 +71,19 @@ test("robots.txt, sitemap, favicon, 404", async ({ page, request }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Sayfa bulunamadı/i);
 });
 
-test("yapılandırılmış veri: geçici firma ve örnek ilan bilgisi eklenmez", async ({ page }) => {
-  for (const path of ["/", "/urunler/reach-stacker-drg450/"]) {
-    await page.goto(path);
-    expect(await page.locator('script[type="application/ld+json"]').count(), path).toBe(0);
-  }
+test("yapılandırılmış veri: gerçek firma bilgisiyle Organization, örnek ilan sayfası yok", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+  const ld = JSON.parse(
+    (await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}",
+  );
+  expect(ld).toMatchObject({
+    "@type": "Organization",
+    name: "KG İş ve İstif Makineleri",
+    email: "koraygulec002@gmail.com",
+  });
+  expect((await request.get("/urunler/reach-stacker-drg450/")).status()).toBe(404);
+  expect(paths.some((p) => /^\/urunler\/(?!kategori\/)[^/]+\/$/.test(p))).toBe(false);
 });

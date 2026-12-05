@@ -4,7 +4,7 @@ import { services } from "@/data/services";
 import { site } from "@/data/site";
 import { contactEnabled } from "@/lib/contact";
 import { routes } from "@/lib/routes";
-import { LogoText } from "./Logo";
+import { Logo } from "./Logo";
 
 const col = "border-r border-line px-6 py-7";
 const heading = "font-semibold text-accent";
@@ -15,8 +15,8 @@ export function Footer() {
     <footer className="border-t border-line bg-sub">
       <div className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] text-[13px] leading-[1.9]">
         <div className="border-r border-line px-page py-7">
-          <LogoText className="text-[20px]" />
-          <p className="mt-1.5 mb-0 leading-[1.6] text-fg-4">{site.footerText}</p>
+          <Logo size="sm" />
+          <p className="mt-3 mb-0 leading-[1.6] text-fg-4">{site.footerText}</p>
         </div>
         <div className={col}>
           <div className={heading}>Hizmetler</div>
@@ -43,16 +43,17 @@ export function Footer() {
         </div>
         <div className="px-6 py-7">
           <div className={heading}>İletişim</div>
+          <div className="text-fg">{site.contactPerson}</div>
           <div>
             <PhoneText phone={site.phone} className="text-fg" />
           </div>
           <div>
             {contactEnabled.email ? (
-              <a href={`mailto:${site.email}`} className="text-fg-3">
+              <a href={`mailto:${site.email}`} className="[overflow-wrap:anywhere] text-fg-3">
                 {site.email}
               </a>
             ) : (
-              <span className="text-fg-3">{site.email}</span>
+              <span className="[overflow-wrap:anywhere] text-fg-3">{site.email}</span>
             )}
           </div>
           <div className="leading-[1.5] text-fg-4">{site.address}</div>

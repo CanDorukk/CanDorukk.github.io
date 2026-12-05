@@ -43,8 +43,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <div className="flex min-h-screen items-start bg-bg">
           <SideNav
-            brand={site.brand}
             phone={site.phone}
+            contactPerson={site.contactPerson}
             categories={navCategories}
             services={navServices}
           />

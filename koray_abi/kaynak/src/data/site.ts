@@ -1,20 +1,24 @@
 import type { SiteInfo } from "./types";
 
-// GEÇİCİ: Firma bilgileri müşteriden gelene kadar Demo 4 ve Demo 6 yer tutucuları kullanılır.
+// Firma bilgileri müşteriden geldi (Faz 4B). Logo müşteriden gelmediği için sitede basit bir
+// "KG" işareti (src/components/layout/Logo.tsx) kullanılır.
 export const site: SiteInfo = {
-  brand: { first: "RIHTIM", second: "MAKİNA", tagline: "SERVİS", full: "Rıhtım Makina" },
-  placeholder: true,
+  brand: {
+    mark: "KG",
+    line1: "İŞ VE İSTİF",
+    line2: "MAKİNELERİ",
+    full: "KG İş ve İstif Makineleri",
+  },
+  placeholder: false,
   textsApproved: false,
-  phone: "+90 (000) 000 00 00",
-  email: "info@ornekfirma.com.tr",
-  address: "Örnek Mah. Liman Cad. No:0, İlçe / İl",
+  contactPerson: "Koray Güleç",
+  phone: "0555 064 49 64",
+  email: "koraygulec002@gmail.com",
+  address: "3 Ocak Mahallesi, 5415 Sokak, No: 12, Akdeniz / Mersin, Türkiye",
+  // Aynı numaranın WhatsApp için kullanılması müşteri onayı bekliyor (CLIENT_REQUIREMENTS.md).
   whatsapp: null,
-  phoneLines: [
-    { label: "Satış", phone: "+90 (000) 000 00 01" },
-    { label: "Kiralama", phone: "+90 (000) 000 00 02" },
-    { label: "Teknik Servis", phone: "+90 (000) 000 00 03" },
-  ],
+  phoneLines: [{ label: "Koray Güleç", phone: "0555 064 49 64" }],
   footerText: "Kalmar makinelerinde satış, kiralama, teknik servis, tamir ve revizyon hizmetleri.",
   copyrightNote:
-    "© 2026 Rıhtım Makina (geçici marka adı). Kalmar, ilgili hak sahibinin tescilli markasıdır.",
+    "© 2026 KG İş ve İstif Makineleri. Kalmar, ilgili hak sahibinin tescilli markasıdır.",
 };

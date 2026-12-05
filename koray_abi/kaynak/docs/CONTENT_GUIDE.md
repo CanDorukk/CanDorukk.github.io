@@ -32,22 +32,27 @@ Dosyalar TypeScript'tir. Tırnak, virgül ve süslü parantezleri bozmayın; bui
 `src/data/site.ts`:
 
 ```ts
-brand: { first: "MARKA", second: "ADI", tagline: "SERVİS", full: "Marka Adı" },
-placeholder: false,          // gerçek bilgiler girildi
-textsApproved: true,         // site metinleri müşteri tarafından onaylandı
-phone: "+90 (212) 000 00 00",
-email: "info@alanadiniz.com.tr",
-address: "Mahalle, Cadde No, İlçe / İl",
-whatsapp: "+90 532 000 00 00",   // yoksa null → WhatsApp butonu gösterilmez
-phoneLines: [ { label: "Satış", phone: "..." }, ... ],
-copyrightNote: "© 2026 Marka Adı. ...",
+brand: { mark: "KG", line1: "İŞ VE İSTİF", line2: "MAKİNELERİ", full: "KG İş ve İstif Makineleri" },
+placeholder: false,          // gerçek bilgiler girildi (Faz 4B)
+textsApproved: false,        // true: site metinleri müşteri tarafından onaylandığında
+contactPerson: "Koray Güleç",
+phone: "0555 064 49 64",     // tel: bağlantısı otomatik +90 555 064 49 64
+email: "koraygulec002@gmail.com",
+address: "3 Ocak Mahallesi, 5415 Sokak, No: 12, Akdeniz / Mersin, Türkiye",
+whatsapp: null,              // onay gelince "+90 555 064 49 64"
+phoneLines: [{ label: "Koray Güleç", phone: "0555 064 49 64" }],
+copyrightNote: "© 2026 KG İş ve İstif Makineleri. ...",
 ```
 
 - `placeholder: false` yapılınca telefon (`tel:`), e-posta (`mailto:`) ve WhatsApp (`wa.me`) bağlantıları ve iletişim formundaki gönderim butonları kendiliğinden açılır.
-- WhatsApp numarası ülke koduyla yazılmalıdır (`+90 …`, başında `0` olmadan).
+- WhatsApp numarası ülke koduyla yazılmalıdır (`+90 …`, başında `0` olmadan). Müşteri onayı gelmeden `null` kalır.
+- Logo: müşterinin logosu olmadığı için `src/components/layout/Logo.tsx` içinde çizilmiş basit "KG" işareti + iki satır firma adı kullanılır. Aynı işaret `src/app/icon.svg`, `favicon.ico` ve `apple-icon.png` dosyalarındadır. Gerçek logo gelirse bu dosyalar değiştirilir.
 - `textsApproved: true` yalnızca ana sayfa, kurumsal, kategori ve hizmet açıklamaları müşteri tarafından okunup onaylandıktan sonra yapılır.
 
 ## 3. Ürün ekleme
+
+Şu anda yayında ilan yok: `src/data/products.ts` boş liste. Bu durumda ana sayfa ilan bölümü, arama kutusu ve ilan sayıları gizlenir, katalogda "ilan yok" mesajı görünür; ilan sayfası ve sitemap kaydı üretilmez. İlk ilan eklendiğinde hepsi kendiliğinden geri gelir. Eski 8 örnek ilan yalnızca testlerde kullanılır (`tests/fixtures/sample-products.ts`).
+
 
 1. Fotoğrafları `public/images/urunler/` altına koyun (ör. `drg450-1.jpg`). Önerilen: JPG, en az 1600 px genişlik, 4:3 oran.
 2. `src/data/images.ts` içine ekleyin (genişlik/yükseklik dosyanın gerçek ölçüsü olmalı):
@@ -83,7 +88,7 @@ Ana sayfadaki ilan listesi ("Satılık ve kiralık makineler") yalnızca yayınd
 - Geçici olarak gizlemek: `published: false` (sayfası, sitemap kaydı ve bağlantıları üretilmez).
 - Kalıcı silmek: kaydı listeden silin; kullanılmayan görselleri `images.ts` ve `public/images/` içinden kaldırabilirsiniz.
 - Satıldı/kiralandı: `sale: "sold"` veya `rent: "rented"` (ilan "Satıldı"/"Kirada" etiketiyle kalır).
-- Örnek ilanlar (`isSample: true`) yayın build'inde zaten hiçbir yerde görünmez. Gerçek ilanlar girildikten sonra listeden silinebilir.
+- Örnek ilan (`isSample: true`) `products.ts` içine eklenmez; test kuralı (`aktif katalogda örnek ilan yok`) bunu denetler.
 
 ## 5. Görsel değiştirme
 

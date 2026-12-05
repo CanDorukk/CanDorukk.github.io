@@ -26,8 +26,8 @@ export interface PhotoGroup {
 }
 
 export interface SiteInfo {
-  /** first + second: logo yazısı; tagline: masaüstü yan menüde ikinci satırda second ile birlikte. */
-  brand: { first: string; second: string; tagline: string; full: string };
+  /** mark: logo işaretindeki harfler; line1 + line2: logo yazısı; full: firma adı (SEO, metinler). */
+  brand: { mark: string; line1: string; line2: string; full: string };
   /** true iken marka/iletişim bilgileri geçicidir; yayın build'i durur. */
   placeholder: boolean;
   /**
@@ -35,6 +35,8 @@ export interface SiteInfo {
    * CTA) müşteri tarafından onaylandı mı. false iken yayın build'i durur.
    */
   textsApproved: boolean;
+  contactPerson: string;
+  /** Yurt içi biçimde yazılabilir (0555 …); tel: bağlantısı +90 ile üretilir. */
   phone: string;
   email: string;
   address: string;

@@ -25,7 +25,7 @@ export const catalogPage = {
   allTitle: "Tüm Ürünler",
   allButton: "Tümü",
   description:
-    "Dolu ve boş konteyner makineleri, reach stacker, ağır tonaj forklift ve terminal traktörleri: satılık ve kiralık makine ilanları.",
+    "Dolu ve boş konteyner makineleri, reach stacker, ağır tonaj forklift ve terminal traktörleri: makine kategorileri, satış ve kiralama talepleri.",
   searchPlaceholder: "Model veya makine ara…",
   dealLabel: "İşlem türü",
   dealOptions: { all: "Satış / Kiralama", sale: "Satılık", rent: "Kiralık" },
@@ -35,8 +35,9 @@ export const catalogPage = {
   sampleNote: "İlan bilgileri örnek içeriktir",
   sampleBadge: "Örnek ilan",
   empty: "Aramanıza uygun ilan bulunamadı.",
-  noListings: "Şu anda yayında ilan bulunmuyor.",
-  noListingsLink: "Satış ve kiralama talepleriniz için bize ulaşın",
+  noListings:
+    "Şu anda yayında satılık veya kiralık makine ilanımız bulunmamaktadır. Detaylı bilgi ve talepleriniz için bizimle iletişime geçebilirsiniz.",
+  noListingsLink: "İletişime geçin →",
   clear: "Filtreleri temizle",
   detail: "Detay",
   quote: "Teklif Al",

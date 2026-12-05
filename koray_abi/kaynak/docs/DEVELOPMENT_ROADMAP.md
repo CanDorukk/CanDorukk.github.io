@@ -142,7 +142,17 @@ Müşteriden gelen 8 saha fotoğrafı `public/images/musteri/` altına anlamlı 
 
 ## Faz 4B — Gerçek müşteri içerikleri ve canlıya alma · ⏳
 
-Müşteri bilgileri, hosting ve alan adı bekleniyor ([CLIENT_REQUIREMENTS.md](CLIENT_REQUIREMENTS.md)). Onay olmadan canlıya alınmaz.
+### 4B.1 — Firma bilgileri ve ilanlar · ✅ (05.12.2026)
+
+- **Firma:** "KG İş ve İstif Makineleri"; iletişim kişisi, telefon, e-posta ve adres `src/data/site.ts`'e girildi (`placeholder: false`). Eski geçici marka ve yer tutucu iletişim bilgileri tüm siteden kaldırıldı. Telefon (`tel:+905550644964`) ve e-posta (`mailto:`) bağlantıları ve iletişim formundaki e-posta gönderimi açık; WhatsApp müşteri onayına kadar kapalı (`whatsapp: null`). Organization JSON-LD artık üretiliyor.
+- **Logo:** müşterinin logosu yok; sarı kare içinde köşeli "KG" işareti + "İŞ VE İSTİF / MAKİNELERİ" yazısı (sol menü, mobil üst çubuk, footer). favicon, icon.svg ve apple-icon aynı işaretle yenilendi.
+- **İlanlar:** müşterinin satılık/kiralık makinesi yok. 8 örnek ilan aktif katalogdan çıkarıldı (`products.ts` boş, örnekler `tests/fixtures`'ta). Ana sayfa ilan bölümü, hero arama kutusu, katalog filtreleri ve ilan sayısı gizli; katalogda "ilan yok" mesajı + İletişime geçin butonu. Kategori sayfaları, ilan şablonu, filtre altyapısı korunuyor; ilan eklenince bölümler kendiliğinden görünür.
+- **Korunanlar:** 7 kategori, 5 hizmet, 8 müşteri fotoğrafı (`usageApproved: false`), 3 video, metin onayı (`textsApproved: false`), yasal metin korumaları.
+- **Testler:** iletişim bağlantıları, örnek ilan yok kuralı, boş katalog (375/1440px), firma adı/logo, Organization JSON-LD; test:release eski marka ve WhatsApp bağlantısı olmadığını denetler.
+
+### 4B.2 — Canlıya alma · ⏳
+
+Metin/fotoğraf/yasal metin onayları, hosting ve alan adı bekleniyor ([CLIENT_REQUIREMENTS.md](CLIENT_REQUIREMENTS.md)). Onay olmadan canlıya alınmaz.
 
 - Zorunlu bilgilerin `src/data/` dosyalarına girilmesi ([CONTENT_GUIDE.md](CONTENT_GUIDE.md)); gelen isteğe bağlı içeriklerin eklenmesi
 - `content:report` temiz → `build:release` → [DEPLOYMENT.md](DEPLOYMENT.md) adımları

@@ -4,6 +4,7 @@ import {
   buildQuoteSubject,
   contactEnabled,
   mailtoHref,
+  phoneDigits,
   telHref,
   whatsappHref,
 } from "@/lib/contact";
@@ -28,13 +29,24 @@ describe("teklif mesajı", () => {
   });
 });
 
-describe("geçici iletişim bilgileri", () => {
-  it("firma bilgisi geçiciyken tüm bağlantılar devre dışı", () => {
-    expect(site.placeholder).toBe(true);
-    expect(contactEnabled).toEqual({ phone: false, email: false, whatsapp: false });
-    expect(telHref(site.phone)).toBeNull();
-    expect(mailtoHref("a", "b")).toBeNull();
+describe("gerçek iletişim bilgileri", () => {
+  it("telefon ve e-posta bağlantıları aktif, WhatsApp onay bekliyor", () => {
+    expect(site.placeholder).toBe(false);
+    expect(contactEnabled).toEqual({ phone: true, email: true, whatsapp: false });
+    expect(telHref(site.phone)).toBe("tel:+905550644964");
+    expect(mailtoHref("a", "b")).toBe("mailto:koraygulec002@gmail.com?subject=a&body=b");
     expect(whatsappHref("a")).toBeNull();
+  });
+  it("yurt içi numara +90 ile aranır", () => {
+    expect(phoneDigits("0555 064 49 64")).toBe("+905550644964");
+    expect(phoneDigits("+90 555 064 49 64")).toBe("+905550644964");
+    expect(phoneDigits("444 0 444")).toBe("4440444");
+  });
+  it("geçici firma bilgisiyle tüm bağlantılar devre dışı", () => {
+    const temp = { placeholder: true, email: "a@b.c", whatsapp: "+90 532 000 00 00" };
+    expect(telHref("0532 000 00 00", temp)).toBeNull();
+    expect(mailtoHref("a", "b", temp)).toBeNull();
+    expect(whatsappHref("a", temp)).toBeNull();
   });
 });
 

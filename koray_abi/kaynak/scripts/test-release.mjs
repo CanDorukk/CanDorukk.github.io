@@ -52,10 +52,7 @@ try {
     }
     writeFileSync(p, s);
   };
-  patch("src/data/site.ts", [
-    ["placeholder: true", "placeholder: false"],
-    ["textsApproved: false", "textsApproved: true"],
-  ]);
+  patch("src/data/site.ts", [["textsApproved: false", "textsApproved: true"]]);
   patch("src/data/pages.ts", [["placeholder: true", "placeholder: false"]]);
   patch("src/data/images.ts", [
     ["placeholder: true }", 'placeholder: true, license: "TEST" }'],
@@ -75,7 +72,8 @@ try {
     .filter((f) => f.endsWith(".html"))
     .map((f) => [f.split(path.sep).join("/"), readFileSync(path.join(out, f), "utf8")]);
   const page = (rel) => html.find(([f]) => f === rel)?.[1] ?? "";
-  const samples = readFileSync(path.join(root, "src/data/products.ts"), "utf8").match(
+  // Örnek ilanlar yalnızca test verisinde (tests/fixtures); yayın çıktısında hiçbir izi olmamalı.
+  const samples = readFileSync(path.join(root, "tests/fixtures/sample-products.ts"), "utf8").match(
     /slug: "[^"]+"/g,
   );
   const sampleSlugs = samples.map((s) => s.slice(7, -1));
@@ -126,13 +124,26 @@ try {
     "WhatsApp ile Gönder",
     "geçici içeriktir",
     "henüz tanımlanmadı",
+    "Rıhtım Makina",
+    "ornekfirma",
+    "000 00 0",
   ];
   for (const t of forbidden)
     for (const [f, h] of html) check(!h.includes(t), `"${t}" yayında görünüyor (${f})`);
   check(!page("galeri/index.html").includes("images-placeholder"), "Galeride geçici fotoğraf var");
   check(
-    page("urunler/index.html").includes("Şu anda yayında ilan bulunmuyor"),
+    page("urunler/index.html").includes("Şu anda yayında satılık veya kiralık makine ilanımız"),
     "Boş katalog mesajı yok",
+  );
+  check(
+    page("index.html").includes("KG İş ve İstif Makineleri") &&
+      page("index.html").includes('href="tel:+905550644964"') &&
+      page("iletisim/index.html").includes('href="mailto:koraygulec002@gmail.com"'),
+    "Firma adı veya telefon/e-posta bağlantıları yayında yok",
+  );
+  check(
+    !html.some(([, h]) => h.includes("wa.me")),
+    "WhatsApp bağlantısı müşteri onayı olmadan yayında",
   );
   check(
     existsSync(path.join(out, "urunler/kategori/reach-stacker/index.html")),

@@ -16,8 +16,9 @@ export const contactState = (info: ContactInfo = site) => ({
 
 export const contactEnabled = contactState();
 
-/** "+90 (532) 000 00 00" → "+905320000000" */
-export const phoneDigits = (phone: string) => phone.replace(/[^\d+]/g, "");
+/** "+90 (532) 000 00 00" → "+905320000000"; yurt içi "0532 000 00 00" → "+905320000000" */
+export const phoneDigits = (phone: string) =>
+  phone.replace(/[^\d+]/g, "").replace(/^0(?=[1-9]\d{9}$)/, "+90");
 
 export function telHref(phone: string, info: ContactInfo = site): string | null {
   return contactState(info).phone ? `tel:${phoneDigits(phone)}` : null;

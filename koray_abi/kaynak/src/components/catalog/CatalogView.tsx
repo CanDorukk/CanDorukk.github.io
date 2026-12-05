@@ -47,6 +47,8 @@ export function CatalogView({
     setSearch(filterToSearch({ ...filter, ...patch }));
   const hasSample = list.some((p) => p.isSample);
   const query = filterToSearch({ ...filter, q: "" });
+  // Hiç ilan yoksa arama/filtreler ve ilan sayısı gösterilmez; ilan eklenince kendiliğinden görünür.
+  const hasListings = products.length > 0;
 
   return (
     <section className="px-page pt-8 pb-16">
@@ -54,41 +56,43 @@ export function CatalogView({
         <h1 className="m-0 font-display text-[clamp(28px,3.4vw,38px)] font-bold text-white">
           {title}
         </h1>
-        <div className="flex w-full flex-wrap gap-2 md:w-auto">
-          <select
-            aria-label={t.dealLabel}
-            value={filter.deal}
-            onChange={(e) => update({ deal: e.target.value as Deal })}
-            className={`${field} min-w-0 flex-1 md:flex-none`}
-          >
-            {(Object.keys(t.dealOptions) as Deal[]).map((k) => (
-              <option key={k} value={k}>
-                {t.dealOptions[k]}
-              </option>
-            ))}
-          </select>
-          <select
-            aria-label={t.conditionLabel}
-            value={filter.condition}
-            onChange={(e) => update({ condition: e.target.value as MachineCondition | "all" })}
-            className={`${field} min-w-0 flex-1 md:flex-none`}
-          >
-            <option value="all">{t.conditionAll}</option>
-            {(Object.keys(conditionLabels) as MachineCondition[]).map((k) => (
-              <option key={k} value={k}>
-                {conditionLabels[k]}
-              </option>
-            ))}
-          </select>
-          <input
-            type="search"
-            value={filter.q}
-            onChange={(e) => update({ q: e.target.value })}
-            placeholder={t.searchPlaceholder}
-            aria-label={t.searchPlaceholder}
-            className={`${field} w-full md:w-[300px]`}
-          />
-        </div>
+        {hasListings && (
+          <div className="flex w-full flex-wrap gap-2 md:w-auto">
+            <select
+              aria-label={t.dealLabel}
+              value={filter.deal}
+              onChange={(e) => update({ deal: e.target.value as Deal })}
+              className={`${field} min-w-0 flex-1 md:flex-none`}
+            >
+              {(Object.keys(t.dealOptions) as Deal[]).map((k) => (
+                <option key={k} value={k}>
+                  {t.dealOptions[k]}
+                </option>
+              ))}
+            </select>
+            <select
+              aria-label={t.conditionLabel}
+              value={filter.condition}
+              onChange={(e) => update({ condition: e.target.value as MachineCondition | "all" })}
+              className={`${field} min-w-0 flex-1 md:flex-none`}
+            >
+              <option value="all">{t.conditionAll}</option>
+              {(Object.keys(conditionLabels) as MachineCondition[]).map((k) => (
+                <option key={k} value={k}>
+                  {conditionLabels[k]}
+                </option>
+              ))}
+            </select>
+            <input
+              type="search"
+              value={filter.q}
+              onChange={(e) => update({ q: e.target.value })}
+              placeholder={t.searchPlaceholder}
+              aria-label={t.searchPlaceholder}
+              className={`${field} w-full md:w-[300px]`}
+            />
+          </div>
+        )}
       </div>
 
       <nav
@@ -117,16 +121,24 @@ export function CatalogView({
         })}
       </nav>
 
-      <div className="py-2.5 text-[12px] text-fg-4" aria-live="polite">
-        {list.length} {t.countSuffix}
-        {hasSample && ` · ${t.sampleNote}`}
-      </div>
+      {hasListings && (
+        <div className="py-2.5 text-[12px] text-fg-4" aria-live="polite">
+          {list.length} {t.countSuffix}
+          {hasSample && ` · ${t.sampleNote}`}
+        </div>
+      )}
 
       {list.length === 0 && (
-        <div className="bg-side p-8 text-center text-fg-3">
-          {products.length === 0 ? (
+        <div className={`bg-side p-8 text-center text-fg-3 ${hasListings ? "" : "mt-4"}`}>
+          {!hasListings ? (
             <>
-              {t.noListings} <Link href={routes.contact}>{t.noListingsLink}</Link>
+              <p className="mx-auto mt-0 mb-4 max-w-[560px] leading-[1.7]">{t.noListings}</p>
+              <Link
+                href={routes.contact}
+                className="on-accent inline-block bg-accent px-5 py-3 font-semibold text-bg hover:bg-white hover:text-bg"
+              >
+                {t.noListingsLink}
+              </Link>
             </>
           ) : (
             <>

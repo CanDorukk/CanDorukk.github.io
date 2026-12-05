@@ -30,7 +30,7 @@ public/ (images, videos) ──────────────────�
 │  │  ├─ kvkk/ gizlilik/ cerez-politikasi/
 │  │  ├─ not-found.tsx, sitemap.ts, robots.ts   # force-static
 │  ├─ components/
-│  │  ├─ layout/   Navigation (SideNav, MobileNav), Logo, Breadcrumb, Footer
+│  │  ├─ layout/   Navigation (SideNav, MobileNav), Logo (KG işareti + firma adı), Breadcrumb, Footer
 │  │  ├─ sections/ Hero, FeaturedCategories, ServicesBlock, VideoStrip, Listings, AboutTeaser
 │  │  ├─ catalog/  CatalogView (client: arama/filtre, ilan tablosu), ProductGallery (client)
 │  │  ├─ media/    VerticalVideo, GalleryGrid (client), Lightbox (client, <dialog>)
@@ -43,7 +43,7 @@ public/ (images, videos) ──────────────────�
 │  │  ├─ images.ts              # görsel kataloğu (geçici ↔ gerçek görsel tek noktadan)
 │  │  ├─ home.ts                # ana sayfa ve CTA bandı metinleri
 │  │  ├─ categories.ts
-│  │  ├─ products.ts
+│  │  ├─ products.ts   (şu an boş; örnekler tests/fixtures/sample-products.ts)
 │  │  ├─ services.ts
 │  │  ├─ videos.ts              # dosya, poster, başlık, gösterileceği yerler
 │  │  ├─ gallery.ts

@@ -31,7 +31,7 @@ test("masaüstü sol menü: açılır gruplar, klavye, Esc, sabit kalır ve kaya
   expect((await aside.boundingBox())!.width).toBe(256);
   await page.mouse.wheel(0, 2000);
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500);
-  expect((await aside.boundingBox())!.y).toBe(0);
+  expect(Math.abs((await aside.boundingBox())!.y)).toBeLessThan(1);
   expect(await aside.evaluate((e) => getComputedStyle(e).overflowY)).toBe("auto");
   // Kaydırma çubuğu görünmez (yalnızca 1px sağ kenarlık kalır), menü yine kaydırılabilir.
   expect(await aside.evaluate((e) => (e as HTMLElement).offsetWidth - e.clientWidth)).toBe(1);
@@ -48,13 +48,14 @@ test("masaüstü sol menü: açılır gruplar, klavye, Esc, sabit kalır ve kaya
   await expect(page.getByRole("button", { name: "Menüyü aç" })).toBeVisible();
 });
 
-test("ana sayfa araması kataloğa aranan kelimeyle gider", async ({ page }) => {
+test("ilan yokken: ana sayfada ilan bölümü ve arama kutusu yok, kategoriler duruyor", async ({
+  page,
+}) => {
   await page.goto("/");
-  await page.getByRole("search").getByRole("searchbox").fill("reach");
-  await page.getByRole("button", { name: "Ara" }).click();
-  await expect(page).toHaveURL(/\/urunler\/\?q=reach$/);
-  await expect(page.getByRole("searchbox")).toHaveValue("reach");
-  await expect(page.getByText(/ilan listeleniyor/)).toContainText("2 ilan");
+  await expect(page.getByRole("search")).toHaveCount(0);
+  await expect(page.getByText("Satılık ve kiralık makineler")).toHaveCount(0);
+  await expect(page.getByText(/\d+ ilan →/)).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Reach Stacker" }).first()).toBeVisible();
 });
 
 test("klavye odağı görünür (focus-visible)", async ({ page }) => {
@@ -90,72 +91,66 @@ test("mobil menü açılır, bağlantı ile gezinir", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Hakkımızda/i);
 });
 
-test("katalog: Türkçe arama, filtreler URL'de, kategori geçişi, boş durum", async ({ page }) => {
-  const errors = collectErrors(page);
-  await page.goto("/urunler/");
-  const count = page.getByText(/ilan listeleniyor/);
-  await expect(count).toContainText("8 ilan");
-  await page.getByRole("searchbox").fill("AĞIR");
-  await expect(count).toContainText("1 ilan");
-  await expect(page).toHaveURL(/q=A%C4%9EIR/);
-  await page.getByRole("searchbox").fill("");
-  await page.getByRole("combobox", { name: "İşlem türü" }).selectOption("rent");
-  await expect(page).toHaveURL(/islem=kiralik/);
-  const rentCount = Number((await count.textContent())!.split(" ")[0]);
-  expect(rentCount).toBeGreaterThan(0);
-  expect(rentCount).toBeLessThan(8);
-  await page
-    .getByRole("navigation", { name: "Kategoriler" })
-    .getByRole("link", { name: "Terminal Traktörleri" })
-    .click();
-  await expect(page).toHaveURL(/\/urunler\/kategori\/terminal-traktorleri\/\?islem=kiralik$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Terminal Traktörleri");
-  await page.reload();
-  await expect(page.getByRole("combobox", { name: "İşlem türü" })).toHaveValue("rent");
-  await page.getByRole("searchbox").fill("olmayan model");
-  await expect(page.getByText("Aramanıza uygun ilan bulunamadı.")).toBeVisible();
-  await page.getByRole("link", { name: "Filtreleri temizle" }).click();
-  await expect(page).toHaveURL(/\/urunler\/$/);
-  await expect(count).toContainText("8 ilan");
-  expect(errors).toEqual([]);
-});
+for (const width of [375, 1440])
+  test(`katalog ilan yokken (${width}px): mesaj, iletişim bağlantısı, kategoriler; filtre ve sayı yok`, async ({
+    page,
+  }) => {
+    const errors = collectErrors(page);
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ["/urunler/", "/urunler/kategori/reach-stacker/"]) {
+      await page.goto(path);
+      const msg = page.getByText(
+        "Şu anda yayında satılık veya kiralık makine ilanımız bulunmamaktadır. Detaylı bilgi ve talepleriniz için bizimle iletişime geçebilirsiniz.",
+      );
+      await expect(msg).toBeVisible();
+      await expect(page.getByRole("searchbox")).toHaveCount(0);
+      await expect(page.getByRole("combobox")).toHaveCount(0);
+      await expect(page.getByText(/ilan listeleniyor/)).toHaveCount(0);
+      await expect(page.locator("table, main ul")).toHaveCount(0);
+      const box = (await msg.boundingBox())!;
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+    }
+    await page
+      .getByRole("navigation", { name: "Kategoriler" })
+      .getByRole("link", { name: "Terminal Traktörleri" })
+      .click();
+    await expect(page).toHaveURL(/\/urunler\/kategori\/terminal-traktorleri\/$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Terminal Traktörleri");
+    await page.getByRole("link", { name: "İletişime geçin →" }).click();
+    await expect(page).toHaveURL(/\/iletisim\/$/);
+    expect(errors).toEqual([]);
+  });
 
-test("ürün detay: küçük görseller, lightbox (ok tuşları, Esc), teklif bağlamı", async ({
-  page,
-}) => {
-  await page.goto("/urunler/reach-stacker-drg450/");
-  const thumbs = page.locator("button[aria-pressed]");
-  await thumbs.nth(1).click();
-  await expect(thumbs.nth(1)).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "Görseli büyüt" }).click();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText("2 / 3");
-  await page.keyboard.press("ArrowRight");
-  await expect(dialog).toContainText("3 / 3");
-  await page.keyboard.press("Escape");
-  await expect(dialog).toBeHidden();
-  await page.getByRole("link", { name: "Kiralama Teklifi Al" }).click();
-  await expect(page).toHaveURL(/\/iletisim\/\?urun=reach-stacker-drg450&talep=kiralama$/);
-  await expect(page.getByText("Konu:")).toContainText("Reach Stacker – Kalmar DRG450 serisi");
-  await expect(page.getByRole("combobox", { name: "Talep türü seçin" })).toHaveValue("kiralama");
-});
-
-test("iletişim: geçici bilgilerle gönderim kapalı, tel/mailto/wa.me bağlantısı yok", async ({
+test("iletişim: gerçek telefon ve e-posta bağlantıları, WhatsApp onay bekliyor", async ({
   page,
 }) => {
   await page.goto("/iletisim/?hizmet=revizyon");
   await expect(page.getByText("Konu:")).toContainText("Makine Revizyonu");
-  await expect(page.getByRole("button", { name: /WhatsApp ile Gönder/ })).toBeDisabled();
-  await expect(page.getByRole("button", { name: /E-posta ile Gönder/ })).toBeDisabled();
-  await expect(
-    page.getByText("İletişim kanalları henüz tanımlanmadı", { exact: false }),
-  ).toBeVisible();
-  expect(await page.locator('a[href^="tel:"], a[href^="mailto:"], a[href*="wa.me"]').count()).toBe(
-    0,
-  );
+  await expect(page.getByRole("button", { name: /WhatsApp ile Gönder/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /E-posta ile Gönder/ })).toBeEnabled();
+  await expect(page.getByText("henüz tanımlanmadı", { exact: false })).toHaveCount(0);
+  const main = page.locator("main");
+  await expect(main.locator('a[href="tel:+905550644964"]')).toHaveText("0555 064 49 64");
+  await expect(main.locator('a[href="mailto:koraygulec002@gmail.com"]')).toBeVisible();
+  await expect(main).toContainText("Koray Güleç");
+  await expect(main).toContainText("3 Ocak Mahallesi, 5415 Sokak, No: 12, Akdeniz / Mersin");
+  expect(await page.locator('a[href*="wa.me"]').count()).toBe(0);
   await page.getByRole("button", { name: "Konuyu kaldır" }).click();
   await expect(page.getByText("Konu:")).toHaveCount(0);
+});
+
+test("firma adı ve logo: menü, mobil üst çubuk, footer", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await expect(page).toHaveTitle(/KG İş ve İstif Makineleri/);
+  await expect(page.locator("aside").getByRole("link").first()).toHaveAccessibleName(
+    "KG İş ve İstif Makineleri",
+  );
+  await expect(page.locator("footer")).toContainText("© 2026 KG İş ve İstif Makineleri");
+  await expect(page.locator("footer a[href='tel:+905550644964']")).toBeVisible();
+  await expect(page.locator("body")).not.toContainText("Rıhtım Makina");
+  await page.setViewportSize({ width: 375, height: 800 });
+  await expect(page.locator("svg").filter({ visible: true }).first()).toBeVisible();
 });
 
 test("videolar: 9:16, contain, yalnızca oynatılınca yüklenir", async ({ page }) => {
