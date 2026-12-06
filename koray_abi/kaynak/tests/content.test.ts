@@ -29,6 +29,6 @@ describe("yayın görünürlüğü", () => {
     const { blockers, warnings } = releaseReport();
     expect(blockers.some((b) => /öncesi|video|galeri|whatsapp/i.test(b))).toBe(false);
     expect(warnings.length).toBeGreaterThan(0);
-    expect(blockers.some((b) => b.includes("site.ts"))).toBe(true);
+    expect(blockers).toEqual([]);
   });
 });

@@ -15,8 +15,8 @@ const ph = (name: string, width = 1600, height = 1067): ImageAsset => ({
 
 /**
  * Müşterinin gönderdiği gerçek saha fotoğrafları (public/images/musteri). Fotoğraflarda çalışanlar,
- * başka firmaların tabelaları ve marka adları görünür; yayın onayı (usageApproved) alınana kadar
- * yayın build'i durur. Model, yıl, kapasite gibi bilgiler fotoğraftan doğrulanamadığı için yazılmaz.
+ * başka firmaların tabelaları ve marka adları görünür; kullanım kararı 2026-12-07'de verildi (usageApproved: true).
+ * Model, yıl, kapasite gibi bilgiler fotoğraftan doğrulanamadığı için yazılmaz.
  * position: kırpılan alanlarda odak noktası.
  */
 const client = (
@@ -31,7 +31,7 @@ const client = (
   height,
   alt,
   client: true,
-  usageApproved: false,
+  usageApproved: true,
   ...(position ? { position } : {}),
 });
 

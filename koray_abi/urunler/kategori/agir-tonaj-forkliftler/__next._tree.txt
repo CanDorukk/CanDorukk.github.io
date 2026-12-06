@@ -6,4 +6,4 @@
 3:[["children",{"s":{"n":"slug","t":"d","k":"agir-tonaj-forkliftler","s":[]},"h":131168,"c":"$Q4"}]]
 2:[["children",{"s":"kategori","h":262240,"c":"$Q3"}]]
 1:[["children",{"s":"urunler","h":262208,"c":"$Q2"}]]
-0:{"b":"Gu3Mp3ipU9jKQAGe3qLtH","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+0:{"b":"HmfuqR20Gr511ZQjkqhCt","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}

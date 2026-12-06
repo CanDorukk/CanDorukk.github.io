@@ -29,9 +29,9 @@ describe("parseSiteUrl", () => {
 });
 
 describe("yayın koruması", () => {
-  it("geçici içerik varken yayın build'ini engeller", () => {
-    expect(releaseReport().blockers.length).toBeGreaterThan(0);
-    expect(() => assertReleaseReady(true)).toThrow(/Yayın build'i durduruldu/);
+  it("onaylar verildi: yayın build'i engellenmez", () => {
+    expect(releaseReport().blockers).toEqual([]);
+    expect(() => assertReleaseReady(true)).not.toThrow();
   });
   it("normal build'i engellemez", () => {
     expect(() => assertReleaseReady(false)).not.toThrow();

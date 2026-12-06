@@ -1,8 +1,8 @@
 // Yayın build'i testi: npm run test:release
 //
-// Projenin dosyalarını (git'in yok saydıkları hariç) geçici .release-test/ klasörüne kopyalar ve YALNIZCA o kopyada zorunlu alanları
-// açıkça "TEST" olarak işaretlenmiş verilerle doldurur (firma bilgisi onayı, yasal metin onayı,
-// görsel lisansı). Ardından gerçek `npm run build:release` komutunu çalıştırır ve çıktıyı denetler.
+// Projenin dosyalarını (git'in yok saydıkları hariç) geçici .release-test/ klasörüne kopyalar. Önce YALNIZCA
+// kopyada metin onayını kaldırıp korumanın build'i durdurduğunu, sonra gerçek verilerle
+// `npm run build:release` komutunun çalıştığını ve çıktısını denetler.
 // Projedeki veri dosyalarına ve yayın korumalarına dokunulmaz; geçici klasör sonunda silinir.
 import { execFileSync, spawnSync } from "node:child_process";
 import { cpSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -31,7 +31,17 @@ try {
     if (f !== "package-lock.json" && existsSync(path.join(root, f)))
       cpSync(path.join(root, f), path.join(tmp, f));
 
-  // 2) Önce: korumalar açıkken yayın build'i durmalı
+  // 2) Yalnızca kopyada metin onayı kaldırılır: koruma yayın build'ini durdurmalı
+  const patch = (rel, pairs) => {
+    const p = path.join(tmp, rel);
+    let s = readFileSync(p, "utf8");
+    for (const [a, b] of pairs) {
+      if (!s.includes(a)) throw new Error(`${rel}: "${a}" bulunamadı`);
+      s = s.replaceAll(a, b);
+    }
+    writeFileSync(p, s);
+  };
+  patch("src/data/site.ts", [["textsApproved: true", "textsApproved: false"]]);
   const shell = process.platform === "win32";
   const env = { ...process.env, NEXT_PUBLIC_SITE_URL: DOMAIN };
   const blocked = spawnSync("npm", ["run", "build:release"], {
@@ -42,19 +52,8 @@ try {
   });
   check(blocked.status !== 0, "Zorunlu içerik eksikken build:release durmadı");
 
-  // 3) Yalnızca kopyada TEST verisi: zorunlu alanlar onaylı sayılır
-  const patch = (rel, pairs) => {
-    const p = path.join(tmp, rel);
-    let s = readFileSync(p, "utf8");
-    for (const [a, b] of pairs) {
-      if (!s.includes(a)) throw new Error(`${rel}: "${a}" bulunamadı`);
-      s = s.replaceAll(a, b);
-    }
-    writeFileSync(p, s);
-  };
+  // 3) Onaylar geri açılır; gerçek veriyle yayın build'i
   patch("src/data/site.ts", [["textsApproved: false", "textsApproved: true"]]);
-  patch("src/data/pages.ts", [["approved: false", "approved: true"]]);
-  patch("src/data/images.ts", [["usageApproved: false", "usageApproved: true"]]);
 
   const r = spawnSync("npm", ["run", "build:release"], { cwd: tmp, env, shell, encoding: "utf8" });
   if (r.status !== 0) {

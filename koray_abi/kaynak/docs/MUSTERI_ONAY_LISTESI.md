@@ -1,5 +1,8 @@
 # Müşteri Onay Listesi
 
+> 2026-12-07: Site onay beklenmeden yayına alındı. Bu liste artık müşteriden düzeltme gelirse
+> kontrol için tutulur; düzeltme gelmedikçe sitede yazanlar geçerlidir.
+
 Lütfen her satırı kontrol edip son sütuna **Doğru** veya düzeltmeyi yazın.
 
 ## Firma Bilgileri

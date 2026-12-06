@@ -19,16 +19,13 @@ Kurallar:
 
 ## Google'da görünmenin ön koşulu
 
-Site şu an **önizleme sürümü** olarak yayında. Bu sürümde iki ayar var:
-- `noindex` ve `robots.txt` → `Disallow: /`, yani Google'a kapalı.
-- Yukarıdaki SEO ayarları ancak **yayın build'i** (`npm run build:release`) ile açılır.
+Önizleme build'i (`npm run build`) `noindex` ve `robots.txt` → `Disallow: /` ile Google'a kapalıdır.
+Yukarıdaki SEO ayarları **yayın build'i** ile açılır:
+`NEXT_PUBLIC_SITE_URL=https://kgisveistif.tr npm run build:release`.
 
-Yayın build'ini durduran eksikler (`npm run content:report`). Hepsi müşteri onayı:
-1. Site metinlerinin müşteri onayı (`textsApproved`).
-2. KVKK, gizlilik ve çerez metinleri: taslaklar hazır, müşteri onayı bekliyor (`legalPages.*.approved`).
-3. 8 müşteri fotoğrafının kullanım izni (`usageApproved`).
-
-Ana sayfa görseli müşteri fotoğrafıyla değiştirildi, lisansı belirsiz `hero.jpg` kaldırıldı.
+2026-12-07: Müşteri onayı beklenmeden yayına karar verildi; metin, yasal metin ve fotoğraf onayları
+(`textsApproved`, `legalPages.*.approved`, `usageApproved`) açıldı. Müşteri bir düzeltme isterse
+ilgili veri dosyası güncellenir. Yayın build'inde boş "Öncesi ve sonrası" kutuları ve örnek ilanlar otomatik gizlenir.
 
 ## Yayından sonra yapılacaklar (kullanıcı / müşteri)
 

@@ -1,5 +1,5 @@
 1:"$Sreact.fragment"
-e:"/koray_abi/_next/static/chunks/0rxz0608m4iji.js"
+e:"/koray_abi/_next/static/chunks/3gkeyrbkz2kmg.js"
 f:I[68027,["$e"],"default",1]
 :HL["/koray_abi/_next/static/chunks/3gk9o5th9xah7.css","style"]
 :HL["/koray_abi/fonts/saira-400-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -10,12 +10,12 @@ b:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Lc","p":false,"v":null}}]]
 9:[["children",{"s":{"n":"slug","t":"d","k":"bos-konteyner-makineleri","s":[]},"h":131584,"d":{"r":"$La","p":false,"v":"$6"},"c":"$Qb"}]]
 7:[["children",{"s":"kategori","h":262656,"d":{"r":"$L8","p":false,"v":"$6"},"c":"$Q9"}]]
 4:[["children",{"s":"urunler","h":262656,"d":{"r":"$L5","p":false,"v":"$6"},"c":"$Q7"}]]
-0:{"P":null,"c":["","urunler","kategori","bos-konteyner-makineleri",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/koray_abi/_next/static/chunks/3gk9o5th9xah7.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/koray_abi/_next/static/chunks/0rxz0608m4iji.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"tr","children":[["$","head",null,{"children":[[["$","link","saira-400-latin",{"rel":"preload","href":"/koray_abi/fonts/saira-400-latin.woff2","as":"font","type":"font/woff2","crossOrigin":""}],["$","link","saira-500-latin",{"rel":"preload","href":"/koray_abi/fonts/saira-500-latin.woff2","as":"font","type":"font/woff2","crossOrigin":""}],["$","link","saira-condensed-700-latin",{"rel":"preload","href":"/koray_abi/fonts/saira-condensed-700-latin.woff2","as":"font","type":"font/woff2","crossOrigin":""}]],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],"$L3"]}]]}],"p":false,"v":null},"c":"$Q4"},"h":{"r":"$Ld","p":false,"v":null}},"m":"$undefined","G":["$f",["$L10"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"Gu3Mp3ipU9jKQAGe3qLtH"}
+0:{"P":null,"c":["","urunler","kategori","bos-konteyner-makineleri",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/koray_abi/_next/static/chunks/3gk9o5th9xah7.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/koray_abi/_next/static/chunks/3gkeyrbkz2kmg.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"tr","children":[["$","head",null,{"children":[[["$","link","saira-400-latin",{"rel":"preload","href":"/koray_abi/fonts/saira-400-latin.woff2","as":"font","type":"font/woff2","crossOrigin":""}],["$","link","saira-500-latin",{"rel":"preload","href":"/koray_abi/fonts/saira-500-latin.woff2","as":"font","type":"font/woff2","crossOrigin":""}],["$","link","saira-condensed-700-latin",{"rel":"preload","href":"/koray_abi/fonts/saira-condensed-700-latin.woff2","as":"font","type":"font/woff2","crossOrigin":""}]],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],"$L3"]}]]}],"p":false,"v":null},"c":"$Q4"},"h":{"r":"$Ld","p":false,"v":null}},"m":"$undefined","G":["$f",["$L10"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"HmfuqR20Gr511ZQjkqhCt"}
 11:I[28127,["$e"],"SideNav"]
 12:I[28127,["$e"],"MobileNav"]
 13:I[39756,["$e"],"default"]
 14:I[37457,["$e"],"default"]
-15:"/koray_abi/_next/static/chunks/08p61rl3cp1tz.js"
+15:"/koray_abi/_next/static/chunks/3a5x_pwtpgn5j.js"
 16:I[22016,["$e","$15"],""]
 1d:I[97367,["$e"],"OutletBoundary"]
 1e:"$Sreact.suspense"
@@ -27,7 +27,7 @@ b:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Lc","p":false,"v":null}}]]
 5:["$","$1","c",{"children":[null,["$","$L13",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L14",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
 8:["$","$1","c",{"children":[null,["$","$L13",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L14",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
 a:["$","$1","c",{"children":[null,["$","$L13",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L14",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
-c:["$","$1","c",{"children":["$L1c",[["$","script","script-0",{"src":"/koray_abi/_next/static/chunks/08p61rl3cp1tz.js","async":true,"nonce":"$undefined"}]],["$","$L1d",null,{"children":["$","$1e",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]]}]
+c:["$","$1","c",{"children":["$L1c",[["$","script","script-0",{"src":"/koray_abi/_next/static/chunks/3a5x_pwtpgn5j.js","async":true,"nonce":"$undefined"}]],["$","$L1d",null,{"children":["$","$1e",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]]}]
 d:["$","$1","h",{"children":[null,["$","$L21",null,{"children":"$L22"}],["$","$L24",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1e",null,{"name":"Next.Metadata","children":"$L25"}]}],null]}],null]}]
 10:["$","link","0",{"rel":"stylesheet","href":"/koray_abi/_next/static/chunks/3gk9o5th9xah7.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
 6:C

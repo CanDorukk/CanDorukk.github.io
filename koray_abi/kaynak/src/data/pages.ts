@@ -102,16 +102,16 @@ const controller = `${site.brand.full} (${site.contactPerson})`;
 const contactLine = `Adres: ${site.address} · E-posta: ${site.email} · Telefon: ${site.phone}`;
 
 /**
- * Yasal sayfalar. Metinler bu sitenin gerçek işleyişine göre hazırlanmış TASLAKLARDIR: form verisi
- * sunucuda saklanmaz, çerez/analitik/üçüncü taraf gömülü içerik yoktur. `approved: false` iken
- * yayın build'i durur; müşteri (gerekirse hukuk danışmanı) onayından sonra true yapılır.
+ * Yasal sayfalar. Metinler bu sitenin gerçek işleyişine göre hazırlanmıştır: form verisi
+ * sunucuda saklanmaz, çerez/analitik/üçüncü taraf gömülü içerik yoktur. Yayın kararı 2026-12-07.
+ * `approved: false` yapılırsa yayın build'i durur.
  */
 export const legalPages = {
   kvkk: {
     title: "KVKK Aydınlatma Metni",
     description:
       "KG İş ve İstif Makineleri kişisel verilerin korunması aydınlatma metni: işlenen veriler, amaçlar, aktarım ve haklarınız.",
-    approved: false,
+    approved: true,
     updated: "Aralık 2026",
     blocks: [
       { h: "Veri sorumlusu" },
@@ -150,7 +150,7 @@ export const legalPages = {
     title: "Gizlilik Politikası",
     description:
       "KG İş ve İstif Makineleri web sitesi gizlilik politikası: sitede hangi bilgilerin toplandığı ve nasıl korunduğu.",
-    approved: false,
+    approved: true,
     updated: "Aralık 2026",
     blocks: [
       `Bu politika, ${site.brand.full} web sitesini ziyaret ettiğinizde bilgilerinizin nasıl ele alındığını açıklar. Kişisel verilerin işlenmesine ilişkin ayrıntılı bilgi KVKK Aydınlatma Metni'nde yer alır.`,
@@ -176,7 +176,7 @@ export const legalPages = {
     title: "Çerez Politikası",
     description:
       "KG İş ve İstif Makineleri web sitesi çerez politikası: sitede çerez kullanılmamaktadır.",
-    approved: false,
+    approved: true,
     updated: "Aralık 2026",
     blocks: [
       "Çerezler, ziyaret ettiğiniz web sitelerinin tarayıcınıza kaydettiği küçük metin dosyalarıdır.",

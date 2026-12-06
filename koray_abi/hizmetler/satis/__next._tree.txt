@@ -5,4 +5,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"satis","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"hizmetler","h":262208,"c":"$Q2"}]]
-0:{"b":"Gu3Mp3ipU9jKQAGe3qLtH","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+0:{"b":"HmfuqR20Gr511ZQjkqhCt","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}

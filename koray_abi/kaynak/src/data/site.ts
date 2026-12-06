@@ -10,7 +10,7 @@ export const site: SiteInfo = {
     full: "KG İş ve İstif Makineleri",
   },
   placeholder: false,
-  textsApproved: false,
+  textsApproved: true,
   contactPerson: "Koray Güleç",
   phone: "0555 064 49 64",
   email: "koraygulec002@gmail.com",
