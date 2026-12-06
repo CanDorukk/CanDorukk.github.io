@@ -3,7 +3,6 @@ import { images } from "./images";
 
 // Ana sayfa metinleri. Bileşenlerde metin tutulmaz.
 export const home = {
-  seoTitle: "Kalmar Makineleri Satış, Kiralama ve Teknik Servis",
   hero: {
     image: images.hero,
     imageAlt: "Liman sahasında konteyner elleçleme makinesi",

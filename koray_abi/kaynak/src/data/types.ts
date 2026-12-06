@@ -36,6 +36,8 @@ export interface SiteInfo {
    */
   textsApproved: boolean;
   contactPerson: string;
+  /** Yapılandırılmış veri (schema.org PostalAddress) için adres parçaları; `address` ile aynı adres. */
+  addressParts: { street: string; district: string; city: string; country: string };
   /** Yurt içi biçimde yazılabilir (0555 …); tel: bağlantısı +90 ile üretilir. */
   phone: string;
   email: string;

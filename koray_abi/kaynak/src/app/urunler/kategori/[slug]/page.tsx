@@ -6,6 +6,7 @@ import { catalogPage as t } from "@/data/pages";
 import { publishedProducts } from "@/lib/catalog";
 import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
+import { seo } from "@/data/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -17,8 +18,8 @@ export async function generateMetadata({ params }: Props) {
   const c = categories.find((x) => x.slug === slug);
   if (!c) return {};
   return pageMetadata({
-    title: c.name,
-    description: c.short,
+    title: seo.categories[c.slug]?.title ?? c.name,
+    description: seo.categories[c.slug]?.description ?? c.short,
     path: routes.category(c.slug),
     image: c.image.src,
   });
@@ -30,7 +31,12 @@ export default async function CategoryPage({ params }: Props) {
   if (!c) notFound();
   return (
     <>
-      <Breadcrumb current={t.breadcrumb} />
+      <Breadcrumb
+        current={t.breadcrumb}
+        path={routes.category(c.slug)}
+        name={c.name}
+        parent={{ name: t.breadcrumb, path: routes.catalog }}
+      />
       <CatalogView
         products={publishedProducts()}
         categories={categories.map(({ slug, name }) => ({ slug, name }))}

@@ -9,10 +9,10 @@ import { publishedProducts } from "@/lib/catalog";
 import { contactEnabled } from "@/lib/contact";
 import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
+import { seo } from "@/data/seo";
 
 export const metadata = pageMetadata({
-  title: t.breadcrumb,
-  description: t.text,
+  ...seo.contact,
   path: routes.contact,
 });
 
@@ -24,7 +24,7 @@ export default function ContactPage() {
   const svc = services.map((s) => ({ slug: s.slug, label: s.title }));
   return (
     <>
-      <Breadcrumb current={t.breadcrumb} />
+      <Breadcrumb current={t.breadcrumb} path={routes.contact} />
       <section className="px-page pt-8 pb-16">
         <PageTitle>{t.title}</PageTitle>
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">

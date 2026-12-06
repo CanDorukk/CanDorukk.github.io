@@ -8,10 +8,10 @@ import { videosFor } from "@/lib/catalog";
 import { showCaption, showSection } from "@/lib/content";
 import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
+import { seo } from "@/data/seo";
 
 export const metadata = pageMetadata({
-  title: t.title,
-  description: t.description,
+  ...seo.gallery,
   path: routes.gallery,
 });
 
@@ -25,7 +25,7 @@ export default function GalleryPage() {
     .filter((g) => g.items.length > 0);
   return (
     <>
-      <Breadcrumb current={t.breadcrumb} />
+      <Breadcrumb current={t.breadcrumb} path={routes.gallery} />
       <section className="px-page pt-8 pb-16">
         <PageTitle>{t.title}</PageTitle>
         {vids.length > 0 && (

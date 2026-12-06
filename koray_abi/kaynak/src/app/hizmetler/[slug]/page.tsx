@@ -10,7 +10,10 @@ import { services } from "@/data/services";
 import { videosFor } from "@/lib/catalog";
 import { hasRealBeforeAfter, showCaption, showSection } from "@/lib/content";
 import { quoteHref, routes } from "@/lib/routes";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, serviceLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { env } from "@/lib/env";
+import { seo } from "@/data/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -22,8 +25,8 @@ export async function generateMetadata({ params }: Props) {
   const s = services.find((x) => x.slug === slug);
   if (!s) return {};
   return pageMetadata({
-    title: s.title,
-    description: s.intro,
+    title: seo.services[s.slug]?.title ?? s.title,
+    description: seo.services[s.slug]?.description ?? s.intro,
     path: routes.service(s.slug),
     image: s.image.src,
   });
@@ -46,7 +49,8 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
-      <Breadcrumb current={t.breadcrumb} />
+      <Breadcrumb current={t.breadcrumb} path={routes.service(s.slug)} name={s.title} />
+      <JsonLd data={serviceLd(s, env.siteUrl)} />
       <section className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,360px),1fr))] border-b border-line">
         <div className="px-page py-[clamp(28px,4vw,48px)]">
           <Label className="mb-2.5">{t.eyebrow}</Label>

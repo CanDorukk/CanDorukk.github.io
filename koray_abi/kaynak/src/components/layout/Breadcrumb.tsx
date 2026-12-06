@@ -1,7 +1,25 @@
 import Link from "next/link";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { env } from "@/lib/env";
 import { routes } from "@/lib/routes";
+import { breadcrumbLd } from "@/lib/seo";
 
-export function Breadcrumb({ current }: { current: string }) {
+/**
+ * Konum çubuğu. `path` verilirse arama motorları için BreadcrumbList yapılandırılmış verisi de
+ * basılır (`parent`: ara sayfa, ör. kategori sayfasında "Ürünler ve Ekipmanlar"; `name`: yapılandırılmış
+ * veride sayfanın adı, görünen metinden farklıysa).
+ */
+export function Breadcrumb({
+  current,
+  path,
+  name,
+  parent,
+}: {
+  current: string;
+  path?: string;
+  name?: string;
+  parent?: { name: string; path: string };
+}) {
   return (
     <nav
       aria-label="Konum"
@@ -14,6 +32,14 @@ export function Breadcrumb({ current }: { current: string }) {
       <span className="text-fg" aria-current="page">
         {current}
       </span>
+      {path && (
+        <JsonLd
+          data={breadcrumbLd(
+            [...(parent ? [parent] : []), { name: name ?? current, path }],
+            env.siteUrl,
+          )}
+        />
+      )}
     </nav>
   );
 }

@@ -7,7 +7,7 @@ export function LegalPage({ slug }: { slug: LegalSlug }) {
   const p = legalPages[slug];
   return (
     <>
-      <Breadcrumb current={p.title} />
+      <Breadcrumb current={p.title} path={`/${slug}/`} />
       <section className="max-w-[880px] px-page pt-10 pb-16">
         <Label className="mb-2.5">Yasal Bilgilendirme</Label>
         <PageTitle>{p.title}</PageTitle>

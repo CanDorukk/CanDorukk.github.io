@@ -3,17 +3,17 @@ import { CoverImage } from "@/components/ui/CoverImage";
 import { aboutPage as t } from "@/data/pages";
 import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
+import { seo } from "@/data/seo";
 
 export const metadata = pageMetadata({
-  title: t.title,
-  description: t.description,
+  ...seo.about,
   path: routes.about,
 });
 
 export default function AboutPage() {
   return (
     <>
-      <Breadcrumb current={t.breadcrumb} />
+      <Breadcrumb current={t.breadcrumb} path={routes.about} />
       <section className="px-page pt-10 pb-16">
         <h1 className="mt-0 mb-5 font-display text-[clamp(30px,3.6vw,40px)] font-bold text-white">
           {t.title}

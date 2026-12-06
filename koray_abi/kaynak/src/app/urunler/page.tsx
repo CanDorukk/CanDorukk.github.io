@@ -5,17 +5,17 @@ import { catalogPage as t } from "@/data/pages";
 import { publishedProducts } from "@/lib/catalog";
 import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
+import { seo } from "@/data/seo";
 
 export const metadata = pageMetadata({
-  title: t.breadcrumb,
-  description: t.description,
+  ...seo.catalog,
   path: routes.catalog,
 });
 
 export default function CatalogPage() {
   return (
     <>
-      <Breadcrumb current={t.breadcrumb} />
+      <Breadcrumb current={t.breadcrumb} path={routes.catalog} />
       <CatalogView
         products={publishedProducts()}
         categories={categories.map(({ slug, name }) => ({ slug, name }))}

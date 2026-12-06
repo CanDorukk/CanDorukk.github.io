@@ -71,19 +71,54 @@ test("robots.txt, sitemap, favicon, 404", async ({ page, request }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Sayfa bulunamadı/i);
 });
 
-test("yapılandırılmış veri: gerçek firma bilgisiyle Organization, örnek ilan sayfası yok", async ({
+test("yapılandırılmış veri: LocalBusiness, WebSite, Service, BreadcrumbList; örnek ilan sayfası yok", async ({
   page,
   request,
 }) => {
+  const ld = async () =>
+    Promise.all(
+      (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) =>
+        JSON.parse(t),
+      ),
+    );
   await page.goto("/");
-  const ld = JSON.parse(
-    (await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}",
-  );
-  expect(ld).toMatchObject({
-    "@type": "Organization",
+  const graph = (await ld()).flatMap((d) => d["@graph"] ?? [d]);
+  expect(graph.find((n) => n["@type"] === "LocalBusiness")).toMatchObject({
     name: "KG İş ve İstif Makineleri",
     email: "koraygulec002@gmail.com",
+    telephone: "+905550644964",
+    address: { addressLocality: "Akdeniz", addressRegion: "Mersin", addressCountry: "TR" },
   });
+  expect(JSON.stringify(graph)).not.toMatch(/geo|latitude|aggregateRating|openingHours|yetkili/i);
+  expect(graph.some((n) => n["@type"] === "WebSite")).toBe(true);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/og\.png$/);
+  await expect(page).toHaveTitle(/^Kalmar Makineleri .*Mersin \| KG İş ve İstif Makineleri$/);
+
+  await page.goto("/hizmetler/revizyon/");
+  const svc = await ld();
+  expect(svc.find((d) => d["@type"] === "Service")).toMatchObject({
+    name: "Makine Revizyonu",
+    provider: { "@id": expect.stringMatching(/#firma$/) },
+  });
+  expect(svc.find((d) => d["@type"] === "BreadcrumbList")?.itemListElement).toHaveLength(2);
+
+  await page.goto("/urunler/kategori/reach-stacker/");
+  const crumbs = (await ld()).find((d) => d["@type"] === "BreadcrumbList");
+  expect(crumbs.itemListElement.map((i: { name: string }) => i.name)).toEqual([
+    "Ana Sayfa",
+    "Ürünler ve Ekipmanlar",
+    "Reach Stacker",
+  ]);
+  await expect(page).toHaveTitle(/^Kalmar Reach Stacker/);
+
+  const llms = await request.get("/llms.txt");
+  expect(llms.status()).toBe(200);
+  const txt = await llms.text();
+  expect(txt).toContain("# KG İş ve İstif Makineleri");
+  expect(txt).toContain("0555 064 49 64");
+  expect(txt).toContain("/hizmetler/teknik-servis/");
+  expect(txt).not.toMatch(/yetkili servis|yetkili bayi/i);
+
   expect((await request.get("/urunler/reach-stacker-drg450/")).status()).toBe(404);
   expect(paths.some((p) => /^\/urunler\/(?!kategori\/)[^/]+\/$/.test(p))).toBe(false);
 });

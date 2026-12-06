@@ -161,9 +161,16 @@ try {
     "404.html/.htaccess yok",
   );
   check(
-    page("index.html").includes('"@type":"Organization"'),
-    "Gerçek firma bilgisiyle Organization JSON-LD yok",
+    page("index.html").includes('"@type":"LocalBusiness"'),
+    "Gerçek firma bilgisiyle LocalBusiness JSON-LD yok",
   );
+  check(
+    page("hizmetler/revizyon/index.html").includes('"@type":"Service"'),
+    "Hizmet sayfasında Service JSON-LD yok",
+  );
+  const llms = readFileSync(path.join(out, "llms.txt"), "utf8");
+  check(llms.includes(`${DOMAIN}/iletisim/`), "llms.txt yayın adresiyle üretilmemiş");
+  check(!/localhost/.test(llms), "llms.txt içinde localhost adresi var");
 } catch (e) {
   fail.push(String(e.message ?? e));
 } finally {

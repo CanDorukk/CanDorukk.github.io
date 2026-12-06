@@ -22,5 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     routes.privacy,
     routes.cookies,
   ];
-  return paths.map((p) => ({ url: `${env.siteUrl}${withBase(p)}` }));
+  // lastModified: build tarihi (site her yüklemede yeniden üretilir).
+  const lastModified = new Date();
+  return paths.map((p) => ({ url: `${env.siteUrl}${withBase(p)}`, lastModified }));
 }

@@ -15,6 +15,12 @@ export const site: SiteInfo = {
   phone: "0555 064 49 64",
   email: "koraygulec002@gmail.com",
   address: "3 Ocak Mahallesi, 5415 Sokak, No: 12, Akdeniz / Mersin, Türkiye",
+  addressParts: {
+    street: "3 Ocak Mahallesi, 5415 Sokak, No: 12",
+    district: "Akdeniz",
+    city: "Mersin",
+    country: "TR",
+  },
   // Aynı numaranın WhatsApp için kullanılması müşteri onayı bekliyor (CLIENT_REQUIREMENTS.md).
   whatsapp: null,
   phoneLines: [{ label: "Koray Güleç", phone: "0555 064 49 64" }],

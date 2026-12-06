@@ -5,8 +5,6 @@ import { site } from "./site";
 export const aboutPage = {
   breadcrumb: "Kurumsal",
   title: "Hakkımızda",
-  description:
-    "Liman, terminal ve lojistik sahalarında kullanılan Kalmar makineleri için satış, kiralama, teknik servis, tamir ve revizyon hizmetleri.",
   paragraphs: [
     `${site.brand.full}, liman, terminal ve lojistik sahalarında kullanılan Kalmar makineleri üzerine satış, kiralama, teknik servis, tamir ve revizyon hizmetleri sunar.`,
     "Dolu ve boş konteyner makinelerinde arıza tespitinden komple revizyona kadar tüm süreci kendi ekibimizle planlar, makinelerin sahada güvenle çalışmasını hedefleriz.",
@@ -24,8 +22,6 @@ export const catalogPage = {
   breadcrumb: "Ürünler ve Ekipmanlar",
   allTitle: "Tüm Ürünler",
   allButton: "Tümü",
-  description:
-    "Dolu ve boş konteyner makineleri, reach stacker, ağır tonaj forklift ve terminal traktörleri: makine kategorileri, satış ve kiralama talepleri.",
   searchPlaceholder: "Model veya makine ara…",
   dealLabel: "İşlem türü",
   dealOptions: { all: "Satış / Kiralama", sale: "Satılık", rent: "Kiralık" },
@@ -87,7 +83,6 @@ export const galleryPage = {
   photoCount: "fotoğraf",
   breadcrumb: "Galeri ve Videolar",
   title: "Galeri ve Videolar",
-  description: "Sahadan ve makinelerden video ve fotoğraflar.",
 } as const;
 
 export const notFoundPage = {

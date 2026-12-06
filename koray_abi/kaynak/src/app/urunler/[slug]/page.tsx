@@ -70,7 +70,7 @@ export default async function ProductPage(props: Props) {
 
   return (
     <>
-      <Breadcrumb current={`Ürünler / ${cat}`} />
+      <Breadcrumb current={`Ürünler / ${cat}`} path={routes.product(p.slug)} />
       <JsonLd data={productLd(p, cat, env.siteUrl)} />
       <section className="px-page pt-6 pb-16">
         <ProductGallery items={p.images} />
