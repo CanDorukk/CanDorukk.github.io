@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { VerticalVideo } from "@/components/media/VerticalVideo";
+import { ScrollStrip } from "@/components/ui/ScrollStrip";
 import { SectionTitle } from "@/components/ui/typography";
 import { home } from "@/data/home";
 import { services } from "@/data/services";
@@ -33,10 +34,15 @@ export function VideoStrip() {
               ))}
           </div>
         </div>
-        <div className="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-4">
-          {vids.map((v) => (
-            <VerticalVideo key={v.id} video={v} caption={showCaption(v)} />
-          ))}
+        {/* Mobilde yatay kaydırmalı şerit (sonraki videonun kenarı görünür). */}
+        <div className="min-w-0">
+          <ScrollStrip className="grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-4">
+            {vids.map((v) => (
+              <div key={v.id} className="max-[559px]:w-[62vw]">
+                <VerticalVideo video={v} caption={showCaption(v)} />
+              </div>
+            ))}
+          </ScrollStrip>
         </div>
       </div>
     </section>

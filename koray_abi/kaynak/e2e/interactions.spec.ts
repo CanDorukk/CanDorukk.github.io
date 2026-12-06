@@ -262,3 +262,39 @@ test("ana sayfa diğer kategoriler: mobilde yatay kaydırmalı şerit, masaüst�
   expect(await strip.evaluate((e) => getComputedStyle(e).display)).toBe("grid");
   expect(await strip.evaluate((e) => e.scrollWidth > e.clientWidth)).toBe(false);
 });
+
+test("ana sayfa videoları: mobilde yatay kaydırmalı şerit, oynatılabilir", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/");
+  const strip = page
+    .locator("main video")
+    .first()
+    .locator("xpath=ancestor::div[contains(@class,'snap-x')]");
+  const s = await strip.evaluate((e) => ({
+    display: getComputedStyle(e).display,
+    overflow: getComputedStyle(e).overflowX,
+    scrollable: e.scrollWidth > e.clientWidth,
+    width: Math.round(e.getBoundingClientRect().width),
+  }));
+  expect(s).toEqual({ display: "flex", overflow: "auto", scrollable: true, width: 375 });
+  const tops = await strip
+    .locator("video")
+    .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(tops.length).toBe(3);
+  expect(new Set(tops).size).toBe(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  expect(await strip.evaluate((e) => getComputedStyle(e).display)).toBe("grid");
+});
+
+test("ana sayfa sarı kurumsal bant: görsel mobilde gizli, masaüstünde görünür", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/");
+  const band = page.locator("section.bg-accent");
+  await expect(band.getByRole("heading", { level: 2 })).toBeVisible();
+  await expect(band.locator("img.object-contain")).toBeHidden();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(band.locator("img.object-contain")).toBeVisible();
+});

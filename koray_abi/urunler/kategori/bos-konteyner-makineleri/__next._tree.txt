@@ -1,4 +1,4 @@
-:HL["/koray_abi/_next/static/chunks/3gvy5g7amc1hd.css","style"]
+:HL["/koray_abi/_next/static/chunks/02hitk2_8byag.css","style"]
 :HL["/koray_abi/fonts/saira-400-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/koray_abi/fonts/saira-500-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/koray_abi/fonts/saira-condensed-700-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -6,4 +6,4 @@
 3:[["children",{"s":{"n":"slug","t":"d","k":"bos-konteyner-makineleri","s":[]},"h":131168,"c":"$Q4"}]]
 2:[["children",{"s":"kategori","h":262240,"c":"$Q3"}]]
 1:[["children",{"s":"urunler","h":262208,"c":"$Q2"}]]
-0:{"b":"foraloxb12wZTiyZSPGh3","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+0:{"b":"BkWLDEhBNpvd9RnqTrp0a","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}

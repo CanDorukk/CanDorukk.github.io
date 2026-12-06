@@ -20,7 +20,8 @@ export function AboutTeaser() {
           {t.cta}
         </Link>
       </div>
-      <div className="relative min-h-[240px] bg-line">
+      {/* Mobilde görsel gösterilmez; yalnızca metin ve buton. */}
+      <div className="relative min-h-[240px] bg-line max-md:hidden">
         <CoverImage image={t.image} sizes="(min-width: 900px) 40vw, 100vw" fit />
       </div>
     </section>
