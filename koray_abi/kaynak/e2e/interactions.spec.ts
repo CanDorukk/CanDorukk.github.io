@@ -235,3 +235,30 @@ test("hizmet fotoğrafları: mobilde yatay kaydırmalı şerit, masaüstünde ı
   expect(await strip.evaluate((e) => getComputedStyle(e).flexWrap)).toBe("wrap");
   expect(await strip.evaluate((e) => e.scrollWidth > e.clientWidth)).toBe(false);
 });
+
+test("ana sayfa diğer kategoriler: mobilde yatay kaydırmalı şerit, masaüstünde ızgara", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/");
+  const strip = page
+    .locator("main a[href$='/urunler/kategori/ikinci-el-ekipmanlar/']")
+    .last()
+    .locator("..");
+  const s = await strip.evaluate((e) => ({
+    display: getComputedStyle(e).display,
+    overflow: getComputedStyle(e).overflowX,
+    scrollable: e.scrollWidth > e.clientWidth,
+    width: Math.round(e.getBoundingClientRect().width),
+  }));
+  expect(s).toEqual({ display: "flex", overflow: "auto", scrollable: true, width: 375 });
+  const tops = await strip
+    .locator("> a")
+    .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(tops.length).toBeGreaterThan(1);
+  expect(new Set(tops).size).toBe(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  expect(await strip.evaluate((e) => getComputedStyle(e).display)).toBe("grid");
+  expect(await strip.evaluate((e) => e.scrollWidth > e.clientWidth)).toBe(false);
+});

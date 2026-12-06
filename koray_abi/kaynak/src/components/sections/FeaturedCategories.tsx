@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CoverImage } from "@/components/ui/CoverImage";
+import { ScrollStrip } from "@/components/ui/ScrollStrip";
 import { SectionHeader } from "@/components/ui/typography";
 import { home } from "@/data/home";
 import { categoriesWithCount } from "@/lib/catalog";
@@ -38,11 +39,16 @@ export function FeaturedCategories() {
             </Link>
           ))}
       </div>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-3">
+      {/* Diğer kategoriler: mobilde yatay kaydırmalı şerit. */}
+      <ScrollStrip className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-3">
         {all
           .filter((c) => !c.featured)
           .map((c) => (
-            <Link key={c.slug} href={routes.category(c.slug)} className={`block ${card}`}>
+            <Link
+              key={c.slug}
+              href={routes.category(c.slug)}
+              className={`block ${card} max-[559px]:w-[70vw]`}
+            >
               <div className="relative aspect-video bg-line">
                 <CoverImage
                   image={c.image}
@@ -52,7 +58,7 @@ export function FeaturedCategories() {
               <div className="px-3.5 py-3 text-[14px] font-semibold">{c.name}</div>
             </Link>
           ))}
-      </div>
+      </ScrollStrip>
     </section>
   );
 }
