@@ -163,7 +163,7 @@ Videolar yalnızca ziyaretçi oynattığında indirilir; video kutusu her zaman 
 
 ## 9. Yasal metinler
 
-`src/data/pages.ts` → `legalPages` → `kvkk`, `gizlilik`, `cerez-politikasi`: `paragraphs` listesine metni paragraf paragraf yazın ve `placeholder: false` yapın. Üçü de yayın için zorunludur.
+`src/data/pages.ts` → `legalPages` → `kvkk`, `gizlilik`, `cerez-politikasi`: `blocks` listesinde metin bloklarıdır (paragraf, `{ h }` ara başlık, `{ list }` madde listesi). Taslaklar hazır; müşteri onayından sonra `approved: true` ve `updated` tarihi güncellenir. Üçü de yayın için zorunludur.
 
 ## 10. Bölüm gizleme
 

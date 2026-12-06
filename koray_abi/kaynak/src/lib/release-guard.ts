@@ -28,7 +28,8 @@ export function releaseReport(): ReleaseReport {
       "Site metinleri (ana sayfa, kurumsal, kategori/hizmet açıklamaları) müşteri onayı bekliyor (src/data/site.ts → textsApproved)",
     );
   for (const [slug, p] of Object.entries(legalPages))
-    if (p.placeholder) blockers.push(`Yasal metin geçici: /${slug}/ (src/data/pages.ts)`);
+    if (!p.approved)
+      blockers.push(`Yasal metin müşteri onayı bekliyor: /${slug}/ (src/data/pages.ts → approved)`);
   const live = visibleProducts(true);
   for (const p of live)
     if (p.images.some((i) => i.image.placeholder))

@@ -1,8 +1,8 @@
-:HL["/_next/static/chunks/02hitk2_8byag.css","style"]
-:HL["/fonts/saira-400-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/fonts/saira-500-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/fonts/saira-condensed-700-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/koray_abi/_next/static/chunks/3gk9o5th9xah7.css","style"]
+:HL["/koray_abi/fonts/saira-400-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/koray_abi/fonts/saira-500-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/koray_abi/fonts/saira-condensed-700-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"revizyon","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"hizmetler","h":262208,"c":"$Q2"}]]
-0:{"b":"8YDxZOjlnWN5MynyV0rkk","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+0:{"b":"Gu3Mp3ipU9jKQAGe3qLtH","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}

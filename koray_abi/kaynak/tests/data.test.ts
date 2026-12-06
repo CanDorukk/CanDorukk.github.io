@@ -92,7 +92,7 @@ describe("müşteri fotoğrafları", () => {
     const inGallery = gallery.flatMap((g) => g.items);
     for (const i of client) {
       expect(
-        inGallery.some((g) => g.image === i),
+        inGallery.some((g) => g.image.src === i.src),
         i.src,
       ).toBe(true);
       expect(i.alt?.trim(), i.src).toBeTruthy();

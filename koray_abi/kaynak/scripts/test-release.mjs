@@ -53,11 +53,8 @@ try {
     writeFileSync(p, s);
   };
   patch("src/data/site.ts", [["textsApproved: false", "textsApproved: true"]]);
-  patch("src/data/pages.ts", [["placeholder: true", "placeholder: false"]]);
-  patch("src/data/images.ts", [
-    ["placeholder: true }", 'placeholder: true, license: "TEST" }'],
-    ["usageApproved: false", "usageApproved: true"],
-  ]);
+  patch("src/data/pages.ts", [["approved: false", "approved: true"]]);
+  patch("src/data/images.ts", [["usageApproved: false", "usageApproved: true"]]);
 
   const r = spawnSync("npm", ["run", "build:release"], { cwd: tmp, env, shell, encoding: "utf8" });
   if (r.status !== 0) {

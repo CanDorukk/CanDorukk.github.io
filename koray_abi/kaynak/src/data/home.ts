@@ -5,7 +5,7 @@ import { images } from "./images";
 export const home = {
   hero: {
     image: images.hero,
-    imageAlt: "Liman sahasında konteyner elleçleme makinesi",
+    imageAlt: "Sahada Kalmar reach stacker spreader'ı üzerinde teknik çalışma",
     eyebrow: "Kalmar Makineleri · Satış · Kiralama · Servis",
     titleLine1: "Kalmar makinelerinde",
     titleLine2: "tamir, revizyon ve satış",

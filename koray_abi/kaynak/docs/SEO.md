@@ -23,11 +23,12 @@ Site şu an **önizleme sürümü** olarak yayında. Bu sürümde iki ayar var:
 - `noindex` ve `robots.txt` → `Disallow: /`, yani Google'a kapalı.
 - Yukarıdaki SEO ayarları ancak **yayın build'i** (`npm run build:release`) ile açılır.
 
-Yayın build'ini durduran eksikler (`npm run content:report`):
+Yayın build'ini durduran eksikler (`npm run content:report`). Hepsi müşteri onayı:
 1. Site metinlerinin müşteri onayı (`textsApproved`).
-2. KVKK, gizlilik ve çerez metinleri.
+2. KVKK, gizlilik ve çerez metinleri: taslaklar hazır, müşteri onayı bekliyor (`legalPages.*.approved`).
 3. 8 müşteri fotoğrafının kullanım izni (`usageApproved`).
-4. Ana sayfa görseli (`hero.jpg`): lisansı belirsiz. Gerçek fotoğraf veya lisanslı görselle değiştirilmeli.
+
+Ana sayfa görseli müşteri fotoğrafıyla değiştirildi, lisansı belirsiz `hero.jpg` kaldırıldı.
 
 ## Yayından sonra yapılacaklar (kullanıcı / müşteri)
 

@@ -17,7 +17,7 @@ public/ (images, videos) ──────────────────�
 ├─ docs/
 ├─ public/
 │  ├─ fonts/                   # Saira ve Saira Condensed woff2 (Demo 6'dan)
-│  ├─ images/                  # hero.jpg, musteri/ (müşteri fotoğrafları), placeholder/ (geçici Unsplash görselleri)
+│  ├─ images/                  # musteri/ (müşteri fotoğrafları; ana sayfa hero dahil), placeholder/ (geçici Unsplash görselleri)
 │  └─ videos/                  # video-1..3.mp4 (+ poster-1..3.jpg)
 ├─ src/
 │  ├─ app/

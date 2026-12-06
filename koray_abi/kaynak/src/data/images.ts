@@ -90,12 +90,11 @@ const real = {
 /** Galeri ve hizmet fotoğraf grupları için { image, alt } öğesi. */
 export const photo = (image: ImageAsset) => ({ image, alt: image.alt ?? "" });
 
-// hero.jpg Demo 4'e gömülü görseldir; kaynak/lisans bilinmediği için yayından önce gerçek görselle
-// değiştirilmesi veya kullanım izninin teyit edilmesi gerekir (zorunlu). Müşteri fotoğrafları hero
-// için uygun bulunmadı (bkz. docs/CONTENT_GUIDE.md).
+// Ana sayfa hero: müşterinin saha fotoğrafı (Kalmar reach stacker spreader çalışması). Üzerinde koyu
+// katman olduğu için yoğun detay sorun olmaz. Lisansı belirsiz eski hero.jpg kaldırıldı.
 export const images = {
   ...real,
-  hero: { src: "/images/hero.jpg", width: 2000, height: 1333, placeholder: true },
+  hero: { ...real.spreaderTeknikCalisma, position: "50% 55%" },
   /** Kurumsal sayfa ve ana sayfa "Hakkımızda" bandı. */
   about: real.spreaderSokumMontaj,
   reachStacker: ph("reach-stacker"),

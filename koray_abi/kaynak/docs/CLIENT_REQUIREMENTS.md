@@ -11,7 +11,7 @@ Sitede yalnızca müşterinin sağladığı veya onayladığı bilgiler yayınla
 | Z1 | Firma / marka adı | Tam ad ve logo yazısı | ✅ "KG İş ve İstif Makineleri" (Faz 4B) |
 | Z2 | İletişim bilgileri | Telefon, e-posta, açık adres, iletişim kişisi | ✅ Koray Güleç · 0555 064 49 64 · koraygulec002@gmail.com · Akdeniz / Mersin (Faz 4B) |
 | Z3 | Kalmar ile ilişkinin ifadesi | Telif/marka notunda nasıl yazılacağı. Yetki belgesi yoksa "yetkili servis/bayi" ifadesi kullanılmaz | Doğrulanmamış |
-| Z4 | Yasal metinler | KVKK aydınlatma metni (veri sorumlusu bilgileriyle), gizlilik politikası, çerez politikası (site şu an çerez kullanmıyor) | Yok |
+| Z4 | Yasal metinler | KVKK, gizlilik ve çerez metinleri: taslaklar hazırlandı (2026-12-06); müşteri onayı ve ticari unvan teyidi bekleniyor | Taslak |
 | Z5 | Site metinlerinin onayı | Ana sayfa, kurumsal sayfa, 7 kategori ve 5 hizmet açıklaması okunup onaylanmalı veya düzeltilmeli | Onay bekliyor (müşteri düzeltme iletmedi, açık onay da vermedi; `textsApproved: false`) |
 | Z6 | Ana sayfa üst görseli | Gerçek fotoğraf **veya** Demo 4'teki hero görselinin kullanım izninin teyidi | Kaynağı/lisansı bilinmiyor (kurumsal görseli müşteri fotoğrafıyla değiştirildi) |
 | Z9 | Müşteri fotoğraflarının yayın onayı | Gönderilen 8 fotoğrafın sitede kullanımı; yüzü görünen çalışanların izni; görünen başka firma adlarının (ÖZKIRAÇ, SUNLINK MARITIME vb.) yayında kalması ([CONTENT_GUIDE.md](CONTENT_GUIDE.md) §5.1) | Onay bekliyor |

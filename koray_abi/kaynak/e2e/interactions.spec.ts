@@ -298,3 +298,29 @@ test("ana sayfa sarı kurumsal bant: görsel mobilde gizli, masaüstünde görü
   await page.setViewportSize({ width: 1440, height: 900 });
   await expect(band.locator("img.object-contain")).toBeVisible();
 });
+
+test("yasal sayfalar: taslak metinler başlıklı, firma bilgisiyle; geçici uyarı yok", async ({
+  page,
+}) => {
+  for (const [path, heading] of <const>[
+    ["/kvkk/", "Haklarınız"],
+    ["/gizlilik/", "Sitede toplanan bilgiler"],
+    ["/cerez-politikasi/", "Sitemizde kullanılan çerezler"],
+  ]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 2, name: heading })).toBeVisible();
+    await expect(page.locator("main")).toContainText("koraygulec002@gmail.com");
+    await expect(page.locator("main")).toContainText("Son güncelleme:");
+    await expect(page.locator("main")).not.toContainText(/geçici içerik|sağlanacaktır/);
+  }
+  expect(await page.evaluate(() => document.cookie)).toBe("");
+});
+
+test("ana sayfa hero: müşteri fotoğrafı, eski lisanssız görsel yok", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page.locator("section").first().locator("img").first()).toHaveAttribute(
+    "src",
+    /spreader-teknik-calisma/,
+  );
+  expect((await request.get("/images/hero.jpg")).status()).toBe(404);
+});
