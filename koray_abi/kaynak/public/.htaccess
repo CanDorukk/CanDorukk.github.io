@@ -13,13 +13,13 @@ AddDefaultCharset UTF-8
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  # 1) HTTPS'e yönlendirme — SSL sertifikası kurulup https:// adresi açıldıktan SONRA # işaretlerini kaldırın.
-  # RewriteCond %{HTTPS} off
-  # RewriteCond %{HTTP:X-Forwarded-Proto} !https
-  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-  # 2) www'siz adresi www'ye yönlendirme (alan adı kesinleşince "alanadi.com.tr" kısmını değiştirin).
-  # RewriteCond %{HTTP_HOST} ^alanadi\.com\.tr$ [NC]
-  # RewriteRule ^ https://www.alanadi.com.tr%{REQUEST_URI} [L,R=301]
+  # 1) www'li adresi www'siz https adrese yönlendirme (kgisveistif.tr).
+  RewriteCond %{HTTP_HOST} ^www\.kgisveistif\.tr$ [NC]
+  RewriteRule ^ https://kgisveistif.tr%{REQUEST_URI} [L,R=301]
+  # 2) HTTPS'e yönlendirme (SSL 2026-12-06'da doğrulandı).
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 </IfModule>
 
 <IfModule mod_headers.c>
