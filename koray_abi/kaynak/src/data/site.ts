@@ -21,8 +21,8 @@ export const site: SiteInfo = {
     city: "Mersin",
     country: "TR",
   },
-  // Aynı numaranın WhatsApp için kullanılması müşteri onayı bekliyor (CLIENT_REQUIREMENTS.md).
-  whatsapp: null,
+  // WhatsApp, telefonla aynı numara (2026-12-07, kullanıcı iletti).
+  whatsapp: "+90 555 064 49 64",
   phoneLines: [{ label: "Koray Güleç", phone: "0555 064 49 64" }],
   footerText: "Kalmar makinelerinde satış, kiralama, teknik servis, tamir ve revizyon hizmetleri.",
   copyrightNote:

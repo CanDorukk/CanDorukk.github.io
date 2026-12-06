@@ -22,6 +22,7 @@ export const contactPage = {
   breadcrumb: "İletişim ve Teklif",
   title: "Satış, kiralama ve servis talepleri",
   text: "Talebinizi iletin, ilgili ekibimiz sizinle iletişime geçsin.",
+  whatsappLabel: "WhatsApp",
   form: {
     requestPlaceholder: "Talep türü seçin",
     name: "Ad Soyad",

@@ -137,7 +137,6 @@ export const legalPages = {
       },
       { h: "Kişisel verilerin aktarılması" },
       "Kişisel verileriniz yalnızca yukarıdaki amaçlarla ve gerekli olduğu ölçüde; web sitesi barındırma hizmeti sağlayıcımıza, muhasebe ve hukuk danışmanlarımıza, talebiniz kapsamında nakliye ve hizmet tedarikçilerine ve kanunen yetkili kamu kurum ve kuruluşlarına aktarılabilir.",
-      "E-posta yazışmalarımız Google LLC'nin Gmail hizmeti üzerinden yürütülmektedir; e-posta ile ilettiğiniz bilgiler bu hizmet sağlayıcının yurt dışındaki sunucularında işlenebilir.",
       { h: "Saklama süresi" },
       "Kişisel verileriniz, işleme amacının gerektirdiği süre ve ilgili mevzuatta öngörülen saklama süreleri boyunca saklanır; bu sürelerin sonunda silinir, yok edilir veya anonim hale getirilir.",
       { h: "Haklarınız" },

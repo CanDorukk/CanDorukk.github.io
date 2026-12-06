@@ -121,12 +121,13 @@ for (const width of [375, 1440])
     expect(errors).toEqual([]);
   });
 
-test("iletişim: gerçek telefon ve e-posta bağlantıları, WhatsApp onay bekliyor", async ({
-  page,
-}) => {
+test("iletişim: gerçek telefon ve e-posta bağlantıları, WhatsApp aktif", async ({ page }) => {
   await page.goto("/iletisim/?hizmet=revizyon");
   await expect(page.getByText("Konu:")).toContainText("Makine Revizyonu");
-  await expect(page.getByRole("button", { name: /WhatsApp ile Gönder/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /WhatsApp ile Gönder/ })).toBeEnabled();
+  await expect(page.locator(`main a[href="https://wa.me/905550644964"]`)).toHaveText(
+    "+90 555 064 49 64",
+  );
   await expect(page.getByRole("button", { name: /E-posta ile Gönder/ })).toBeEnabled();
   await expect(page.getByText("henüz tanımlanmadı", { exact: false })).toHaveCount(0);
   const main = page.locator("main");
@@ -134,7 +135,7 @@ test("iletişim: gerçek telefon ve e-posta bağlantıları, WhatsApp onay bekli
   await expect(main.locator('a[href="mailto:koraygulec002@gmail.com"]')).toBeVisible();
   await expect(main).toContainText("Koray Güleç");
   await expect(main).toContainText("3 Ocak Mahallesi, 5415 Sokak, No: 12, Akdeniz / Mersin");
-  expect(await page.locator('a[href*="wa.me"]').count()).toBe(0);
+  expect(await page.locator('a[href*="wa.me"]').count()).toBe(1);
   await page.getByRole("button", { name: "Konuyu kaldır" }).click();
   await expect(page.getByText("Konu:")).toHaveCount(0);
 });

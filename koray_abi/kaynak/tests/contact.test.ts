@@ -30,12 +30,12 @@ describe("teklif mesajı", () => {
 });
 
 describe("gerçek iletişim bilgileri", () => {
-  it("telefon ve e-posta bağlantıları aktif, WhatsApp onay bekliyor", () => {
+  it("telefon ve e-posta bağlantıları aktif, WhatsApp aktif", () => {
     expect(site.placeholder).toBe(false);
-    expect(contactEnabled).toEqual({ phone: true, email: true, whatsapp: false });
+    expect(contactEnabled).toEqual({ phone: true, email: true, whatsapp: true });
     expect(telHref(site.phone)).toBe("tel:+905550644964");
     expect(mailtoHref("a", "b")).toBe("mailto:koraygulec002@gmail.com?subject=a&body=b");
-    expect(whatsappHref("a")).toBeNull();
+    expect(whatsappHref("a")).toBe("https://wa.me/905550644964?text=a");
   });
   it("yurt içi numara +90 ile aranır", () => {
     expect(phoneDigits("0555 064 49 64")).toBe("+905550644964");

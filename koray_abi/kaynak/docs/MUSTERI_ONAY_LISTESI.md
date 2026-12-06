@@ -60,7 +60,7 @@ Makine Revizyonu sayfasında "Öncesi ve sonrası" bölümü var ama şu an foto
 Sitenin gerçek işleyişine göre taslaklar hazırlandı: sitedeki form bilgileri kaydetmiyor, sitede çerez veya ziyaretçi takibi yok. Lütfen şu sayfaları okuyun: KVKK Aydınlatma Metni, Gizlilik Politikası, Çerez Politikası.
 
 1. Metinlerde veri sorumlusu "KG İş ve İstif Makineleri (Koray Güleç)" olarak yazıldı. Firmanın resmi ticari unvanı nedir? (Şahıs firması mı, şirket mi? Vergi levhasındaki adı yazın.)
-2. E-postalar Gmail üzerinden alınıyor. Bu durum metinde "verilerin yurt dışındaki sunucularda işlenebileceği" olarak belirtildi. Alan adına bağlı bir e-posta (ör. info@kgisveistif.tr) açılırsa bu madde sadeleşir.
+2. E-postalar şimdilik koraygulec002@gmail.com adresine gidiyor. Formların bağlanacağı e-posta adresi netleşince sitede güncellenecek.
 3. Mümkünse bir avukat veya mali müşavir metinlere kısaca göz atsın.
 
 **Onay / Düzeltme:**

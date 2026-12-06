@@ -30,10 +30,12 @@ export function mailtoHref(subject: string, body: string, info: ContactInfo = si
 }
 
 /** WhatsApp numarası uluslararası biçimde yazılmalı (ör. "+90 532 000 00 00"); başındaki 0 kabul edilmez. */
-export function whatsappHref(text: string, info: ContactInfo = site): string | null {
+export function whatsappHref(text = "", info: ContactInfo = site): string | null {
   if (!contactState(info).whatsapp || !info.whatsapp) return null;
   const number = info.whatsapp.replace(/\D/g, "");
-  return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+  return text
+    ? `https://wa.me/${number}?text=${encodeURIComponent(text)}`
+    : `https://wa.me/${number}`;
 }
 
 export interface QuoteInput {

@@ -6,7 +6,7 @@ import { contactPage as t } from "@/data/contact";
 import { services } from "@/data/services";
 import { site } from "@/data/site";
 import { publishedProducts } from "@/lib/catalog";
-import { contactEnabled } from "@/lib/contact";
+import { contactEnabled, whatsappHref } from "@/lib/contact";
 import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { seo } from "@/data/seo";
@@ -22,6 +22,7 @@ export default function ContactPage() {
     label: `${p.name} – ${p.model}`,
   }));
   const svc = services.map((s) => ({ slug: s.slug, label: s.title }));
+  const wa = whatsappHref();
   return (
     <>
       <Breadcrumb current={t.breadcrumb} path={routes.contact} />
@@ -38,6 +39,19 @@ export default function ContactPage() {
                 <PhoneText phone={l.phone} className="font-semibold text-white" />
               </div>
             ))}
+            {wa && site.whatsapp && (
+              <div className="bg-bg px-4 py-3.5">
+                <div className="text-[12px] text-fg-4">{t.whatsappLabel}</div>
+                <a
+                  href={wa}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-white"
+                >
+                  {site.whatsapp}
+                </a>
+              </div>
+            )}
             <div className="bg-bg px-4 py-3.5 text-[14px] leading-[1.7] text-fg-2">
               {contactEnabled.email ? (
                 <a href={`mailto:${site.email}`}>{site.email}</a>
