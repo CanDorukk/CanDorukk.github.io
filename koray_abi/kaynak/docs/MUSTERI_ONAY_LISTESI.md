@@ -45,3 +45,9 @@ Lütfen her satırı kontrol edip son sütuna **Doğru** veya düzeltmeyi yazın
 Gönderdiğiniz 8 fotoğraf galeri ve hizmet sayfalarında kullanılıyor. Sitede yayınlanmasına izin veriyor musunuz? (Fotoğraflarda yüzü görünen çalışanlar ve ÖZKIRAÇ gibi başka firma adları da görünüyor.)
 
 **Onay / Düzeltme:**
+
+## Revizyon Öncesi / Sonrası Fotoğrafları
+
+Makine Revizyonu sayfasında "Öncesi ve sonrası" bölümü var ama şu an fotoğrafı yok, boş kutular görünüyor. Aynı makinenin revizyon öncesi ve sonrası fotoğrafları varsa gönderin; yoksa bölüm kaldırılır.
+
+**Cevap:**

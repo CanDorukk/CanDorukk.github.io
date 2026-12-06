@@ -14,7 +14,7 @@ export function FeaturedCategories() {
   return (
     <section className="px-page py-14">
       <SectionHeader title={t.title} link={{ href: routes.catalog, label: t.link }} />
-      <div className="mb-3 grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-3">
+      <div className="mb-3 grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-3 max-[559px]:mb-8">
         {all
           .filter((c) => c.featured)
           .map((c) => (
