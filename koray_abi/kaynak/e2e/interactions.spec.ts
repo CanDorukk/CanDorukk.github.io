@@ -201,3 +201,37 @@ test("videolar: 9:16, contain, yalnızca oynatılınca yüklenir", async ({ page
     )
     .toBe(true);
 });
+
+test("hizmet fotoğrafları: mobilde yatay kaydırmalı şerit, masaüstünde ızgara", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/hizmetler/teknik-servis/");
+  const strip = page
+    .getByRole("button", { name: /– büyüt$/ })
+    .first()
+    .locator("..");
+  const s = await strip.evaluate((e) => ({
+    overflow: getComputedStyle(e).overflowX,
+    wrap: getComputedStyle(e).flexWrap,
+    scrollable: e.scrollWidth > e.clientWidth,
+    left: e.getBoundingClientRect().left,
+    width: e.getBoundingClientRect().width,
+  }));
+  expect(s).toMatchObject({ overflow: "auto", wrap: "nowrap", scrollable: true });
+  expect(Math.round(s.left)).toBe(0);
+  expect(Math.round(s.width)).toBe(375);
+  const tops = await strip
+    .getByRole("button")
+    .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(new Set(tops).size).toBe(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+  await strip.evaluate((e) => e.scrollBy({ left: 400 }));
+  await expect.poll(() => strip.evaluate((e) => e.scrollLeft)).toBeGreaterThan(0);
+  await strip.getByRole("button").nth(1).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  expect(await strip.evaluate((e) => getComputedStyle(e).flexWrap)).toBe("wrap");
+  expect(await strip.evaluate((e) => e.scrollWidth > e.clientWidth)).toBe(false);
+});

@@ -103,7 +103,7 @@ export default async function ServicePage({ params }: Props) {
         {s.photos && photos.length > 0 && (
           <>
             <SubTitle>{s.photos.title}</SubTitle>
-            <GalleryGrid items={photos} />
+            <GalleryGrid items={photos} mobileScroll />
           </>
         )}
 
