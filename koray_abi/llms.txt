@@ -1,8 +1,17 @@
 # KG İş ve İstif Makineleri
 
-> Mersin'de Kalmar konteyner elleçleme makineleri için satış, kiralama, teknik servis, tamir, revizyon ve yedek parça: reach stacker, konteyner istifleyici, ağır tonaj forklift.
+> Mersin merkezli KG İş ve İstif Makineleri; Kalmar ve farklı markalarda satış, kiralama, tamir ve revizyon hizmetleri sunar. Türkiye ve Kıbrıs.
 
-Kalmar makinelerinde satış, kiralama, teknik servis, tamir ve revizyon hizmetleri. Kalmar, ilgili hak sahibinin tescilli markasıdır.
+Mersin merkezli; Kalmar başta olmak üzere iş ve istif makinelerinde satış, kiralama, tamir ve revizyon. Kalmar ve diğer marka adları, ilgili hak sahiplerinin tescilli markalarıdır.
+
+## Firma hakkında kısa bilgiler
+
+- KG İş ve İstif Makineleri, Mersin merkezli bir iş ve istif makineleri firmasıdır. Temel faaliyetleri makine satışı, kiralama ve tamirdir; teknik servis, bakım, revizyon ve yedek parça hizmeti de verir.
+- Uzmanlık alanı Kalmar makineleridir (reach stacker, dolu ve boş konteyner makineleri, ağır tonaj forklift, terminal traktörü); firma farklı markalardaki iş ve istif makineleriyle de çalışır.
+- Hizmet bölgesi: merkez Mersin. Türkiye'nin farklı şehirlerinden ve Kıbrıs'tan gelen talepler değerlendirilir; yurt dışından gelen iş talepleri de değerlendirilir. Mersin dışında ofis veya şube bulunmaz.
+- Kalmar ve diğer marka adları, hizmet verilen veya satılan makinelerin markasını belirtmek için kullanılır. Firma bu markaların üreticisi değildir ve marka sahipleri adına hizmet vermez; hizmetler firmanın kendisi tarafından verilir.
+- Teknik servis sahada veya atölyede planlanır. Arıza bildiriminde makinenin modeli, seri numarası ve belirtileri istenir.
+- Teklif ve talepler telefon, WhatsApp, e-posta veya https://candorukk.github.io/koray_abi/iletisim/ adresindeki form ile iletilir; form bilgileri sunucuda saklanmaz.
 
 ## İletişim
 
@@ -14,25 +23,32 @@ Kalmar makinelerinde satış, kiralama, teknik servis, tamir ve revizyon hizmetl
 
 ## Hizmetler
 
-- [Teknik Servis ve Tamir](https://candorukk.github.io/koray_abi/hizmetler/teknik-servis/): Kalmar reach stacker, konteyner istifleyici ve forkliftlerde arıza tespiti, periyodik bakım, motor, şanzıman, hidrolik ve elektrik onarımı; sahada veya atölyede.
-- [Makine Revizyonu](https://candorukk.github.io/koray_abi/hizmetler/revizyon/): Kalmar makinelerinde komple revizyon: söküm, mekanik ve hidrolik revizyon, kaynak, kumlama, boya, kabin yenileme, test ve teslim.
-- [Makine Satışı](https://candorukk.github.io/koray_abi/hizmetler/satis/): İkinci el ve revizyonlu Kalmar makine satışı: makine seçimi, ekspertiz, nakliye ve devreye alma desteği. Reach stacker, konteyner istifleyici, forklift.
-- [Makine Kiralama](https://candorukk.github.io/koray_abi/hizmetler/kiralama/): Kalmar reach stacker, konteyner istifleyici ve forklift kiralama: kısa ve uzun dönem, bakım dahil seçenekler, arıza durumunda yedek makine.
-- [Yedek Parçalar](https://candorukk.github.io/koray_abi/hizmetler/yedek-parca/): Kalmar makineleri için model ve seri numarasına göre yedek parça tespiti; orijinal ve muadil parça tedariki, sahaya veya atölyeye gönderim.
+- [Teknik Servis ve Tamir](https://candorukk.github.io/koray_abi/hizmetler/teknik-servis/): Kalmar başta olmak üzere reach stacker, konteyner makinesi ve forkliftlerde arıza tespiti, bakım ve tamir. Mersin merkezli; Türkiye ve Kıbrıs.
+- [Makine Revizyonu](https://candorukk.github.io/koray_abi/hizmetler/revizyon/): Reach stacker, konteyner makinesi ve forkliftlerde komple revizyon: söküm, mekanik ve hidrolik revizyon, kaynak, boya, test. Mersin merkezli.
+- [Makine Satışı](https://candorukk.github.io/koray_abi/hizmetler/satis/): İkinci el Kalmar reach stacker ve iş ve istif makinesi satışı: güncel ilanlar, makine seçimi ve ekspertiz. Mersin merkezli; Türkiye ve Kıbrıs.
+- [Makine Kiralama](https://candorukk.github.io/koray_abi/hizmetler/kiralama/): Reach stacker, konteyner istifleyici ve forklift kiralama talepleri: kısa ve uzun dönem, işe uygun makine seçimi. Mersin merkezli.
+- [Yedek Parçalar](https://candorukk.github.io/koray_abi/hizmetler/yedek-parca/): Kalmar ve farklı markalardaki iş makineleri için model ve seri numarasına göre yedek parça: hidrolik, motor, şanzıman, elektrik, spreader.
+- [Spreader Tamiri ve Revizyonu](https://candorukk.github.io/koray_abi/hizmetler/spreader-tamiri/): Reach stacker spreader'larında arıza tespiti, hidrolik ve elektrik onarımı, söküm-montaj ve revizyon. Kalmar başta olmak üzere, Mersin merkezli.
 
 ## Makine kategorileri
 
-- [Kalmar Dolu Konteyner Makineleri](https://candorukk.github.io/koray_abi/urunler/kategori/dolu-konteyner-makineleri/): Dolu konteynerlerin istiflenmesi ve saha içi taşınması için Kalmar makineleri: satış, kiralama, teknik servis, revizyon ve yedek parça. Mersin.
-- [Kalmar Boş Konteyner Makineleri](https://candorukk.github.io/koray_abi/urunler/kategori/bos-konteyner-makineleri/): Boş konteyner sahaları için Kalmar istif makineleri: satış, kiralama, teknik servis, revizyon ve yedek parça desteği. Mersin.
-- [Kalmar Reach Stacker – Satış, Kiralama, Servis](https://candorukk.github.io/koray_abi/urunler/kategori/reach-stacker/): Kalmar reach stacker satış, kiralama, teknik servis, revizyon ve yedek parça. Çok sıralı konteyner istifleme ve esnek saha kullanımı için. Mersin.
-- [Kalmar Asansörlü Konteyner İstifleyiciler](https://candorukk.github.io/koray_abi/urunler/kategori/asansorlu-konteyner-istifleyiciler/): Kalmar asansörlü (direkli) konteyner istifleyiciler için satış, kiralama, teknik servis, revizyon ve yedek parça desteği. Mersin.
-- [Kalmar Ağır Tonaj Forkliftler](https://candorukk.github.io/koray_abi/urunler/kategori/agir-tonaj-forkliftler/): Ağır yük, çelik ve proje kargosu için Kalmar ağır tonaj forkliftler: satış, kiralama, teknik servis, revizyon ve yedek parça. Mersin.
-- [Kalmar Terminal Traktörleri](https://candorukk.github.io/koray_abi/urunler/kategori/terminal-traktorleri/): Terminal içi römork ve konteyner transferi için Kalmar terminal traktörleri: satış, kiralama, teknik servis, revizyon ve yedek parça. Mersin.
-- [İkinci El Kalmar Makineleri](https://candorukk.github.io/koray_abi/urunler/kategori/ikinci-el-ekipmanlar/): Kontrolden geçmiş ikinci el ve revizyonlu Kalmar makineleri: reach stacker, konteyner istifleyici ve forklift için satış ve kiralama talepleri. Mersin.
+- [Kalmar Dolu Konteyner Makineleri](https://candorukk.github.io/koray_abi/urunler/kategori/dolu-konteyner-makineleri/): Dolu konteyner makineleri (laden container handler): Kalmar başta olmak üzere satış, kiralama, tamir, revizyon ve yedek parça. Mersin merkezli.
+- [Kalmar Boş Konteyner Makineleri](https://candorukk.github.io/koray_abi/urunler/kategori/bos-konteyner-makineleri/): Boş konteyner makineleri (empty container handler): Kalmar ve farklı markalarda satış, kiralama, tamir, revizyon ve yedek parça. Mersin merkezli.
+- [Kalmar Reach Stacker – Satılık, Kiralık, Tamir](https://candorukk.github.io/koray_abi/urunler/kategori/reach-stacker/): Satılık Kalmar reach stacker; reach stacker kiralama, tamiri, revizyonu, spreader tamiri ve yedek parça. Mersin merkezli, Türkiye ve Kıbrıs.
+- [Kalmar Asansörlü Konteyner İstifleyiciler](https://candorukk.github.io/koray_abi/urunler/kategori/asansorlu-konteyner-istifleyiciler/): Asansörlü (direkli) konteyner istifleyiciler: Kalmar başta olmak üzere satış, kiralama, tamir, revizyon ve yedek parça desteği. Mersin merkezli.
+- [Ağır Tonaj Forklift – Kalmar ve Farklı Markalar](https://candorukk.github.io/koray_abi/urunler/kategori/agir-tonaj-forkliftler/): Ağır tonaj ve dizel forkliftler: Kalmar ve farklı markalarda forklift satışı, kiralama, tamiri, bakımı, revizyonu ve yedek parça. Mersin merkezli.
+- [Kalmar Terminal Traktörleri](https://candorukk.github.io/koray_abi/urunler/kategori/terminal-traktorleri/): Terminal traktörleri (terminal tractor): Kalmar başta olmak üzere satış, kiralama, teknik servis ve yedek parça talepleri. Mersin merkezli.
+- [İkinci El Kalmar ve İş Makineleri](https://candorukk.github.io/koray_abi/urunler/kategori/ikinci-el-ekipmanlar/): İkinci el Kalmar reach stacker ve iş makineleri: satılık ilanlar, ekspertiz, revizyon ve kiralama talepleri. Mersin merkezli, Türkiye ve Kıbrıs.
 
-Şu anda yayında makine ilanı yoktur; güncel satılık veya kiralık makine bilgisi için firmayla iletişime geçilmelidir.
+## Satılık makineler
+
+- [Satılık Kalmar DRS4531-S5 Reach Stacker – 45 Ton](https://candorukk.github.io/koray_abi/urunler/kalmar-drs4531-s5-reach-stacker/): 2000 model ikinci el Kalmar DRS4531-S5, 45 ton nominal kapasiteli Reach Stacker. Teknik özellikler, fotoğraflar ve satış teklifi için KG. Fiyat için teklif alınır.
+
+Tüm ilanlar: https://candorukk.github.io/koray_abi/urunler/. Şu anda yayında kiralık makine ilanı yoktur; kiralama talepleri ayrıca değerlendirilir.
 
 ## Diğer sayfalar
 
 - [Hakkımızda](https://candorukk.github.io/koray_abi/kurumsal/)
-- [Galeri ve videolar](https://candorukk.github.io/koray_abi/galeri/)
+- [Kalmar makineleri hakkında](https://candorukk.github.io/koray_abi/kalmar-makineleri/): Kalmar makine grupları ve verilen hizmetler hakkında genel bilgi. Firma Kalmar'ın üreticisi değildir.
+- [Galeri ve videolar](https://candorukk.github.io/koray_abi/galeri/): Kalmar reach stacker spreader söküm, montaj ve teknik servis çalışmalarından saha fotoğrafları ve videolar.
+- [KVKK Aydınlatma Metni](https://candorukk.github.io/koray_abi/kvkk/)

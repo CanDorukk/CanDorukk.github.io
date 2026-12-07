@@ -6,6 +6,7 @@ export const routes = {
   category: (slug: string) => `/urunler/kategori/${slug}/`,
   product: (slug: string) => `/urunler/${slug}/`,
   service: (slug: string) => `/hizmetler/${slug}/`,
+  kalmar: "/kalmar-makineleri/",
   gallery: "/galeri/",
   contact: "/iletisim/",
   kvkk: "/kvkk/",

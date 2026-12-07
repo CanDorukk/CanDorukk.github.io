@@ -25,7 +25,8 @@
     "lighthouse": "node scripts/lighthouse.mjs",
     "content:report": "vitest run --config vitest.report.config.ts",
     "postbuild": "node scripts/fix-export-segments.mjs",
-    "test:release": "node scripts/test-release.mjs"
+    "test:release": "node scripts/test-release.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "next": "16.5.0",

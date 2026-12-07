@@ -1,11 +1,29 @@
 import type { Metadata } from "next";
+import type { ImageAsset, Product } from "@/data/types";
 import { categories } from "@/data/categories";
+import { images } from "@/data/images";
 import { seo } from "@/data/seo";
 import { services } from "@/data/services";
 import { site } from "@/data/site";
 import { withBase } from "./base-path";
 import { phoneDigits } from "./contact";
 import { routes } from "./routes";
+
+/**
+ * Kalmar ile aynı üretici çatısındaki markalar. SISU (Sisu Terminal Systems) 1997'de Kalmar ile
+ * birleşti (kalmar.fi tarihçe); gövdesinde SISU yazan makineler Kalmar ile çelişmez.
+ */
+export const KALMAR_GROUP_BRANDS = ["Kalmar", "SISU"];
+
+/**
+ * Paylaşım / yapılandırılmış veri görseli olarak kullanılabilir mi: yalnızca müşterinin gerçek
+ * fotoğrafı ve makinesi Kalmar grubu (veya markasız iş fotoğrafı). Stok görseller ile Hyster gibi
+ * başka marka makineler "Kalmar …" sayfalarını temsil etmez; bu durumda og.png kullanılır.
+ */
+export function shareImage(img?: ImageAsset): string | undefined {
+  if (!img || !img.client || img.placeholder) return undefined;
+  return !img.brand || KALMAR_GROUP_BRANDS.includes(img.brand) ? img.src : undefined;
+}
 
 /** Varsayılan paylaşım görseli (1200×630, logo ve hizmet özeti). */
 export const OG_IMAGE = { src: "/og.png", width: 1200, height: 630 } as const;
@@ -44,6 +62,16 @@ export function pageMetadata({
 
 const home = (siteUrl: string) => `${siteUrl}${withBase(routes.home)}`;
 const abs = (siteUrl: string, path: string) => `${siteUrl}${withBase(path)}`;
+/**
+ * Hizmet bölgesi (2026-12-07 müşteri teyidi): merkez Mersin; Türkiye geneli ve Kıbrıs'tan gelen
+ * talepler değerlendirilir. Kıbrıs'ta veya başka şehirde adres/şube yoktur; yalnızca hizmet bölgesidir.
+ * Yurt dışı talepler "değerlendirilir" (metinde); belirli ülkelerde servis ağı iddia edilmez.
+ */
+const areaServed = () => [
+  { "@type": "City", name: site.addressParts.city },
+  { "@type": "Country", name: "Türkiye" },
+  { "@type": "Place", name: "Kıbrıs" },
+];
 /** Firma düğümünün kimliği: diğer yapılandırılmış veriler buna bağlanır. */
 const orgId = (siteUrl: string) => `${home(siteUrl)}#firma`;
 
@@ -64,7 +92,8 @@ export function organizationLd(siteUrl: string) {
         name: site.brand.full,
         url: home(siteUrl),
         logo: abs(siteUrl, "/logo.png"),
-        image: abs(siteUrl, OG_IMAGE.src),
+        // Gerçek saha fotoğrafı (ana sayfa görseli) + paylaşım görseli.
+        image: [abs(siteUrl, images.hero.src), abs(siteUrl, OG_IMAGE.src)],
         description: seo.home.description,
         telephone: phoneDigits(site.phone),
         email: site.email,
@@ -83,7 +112,18 @@ export function organizationLd(siteUrl: string) {
           email: site.email,
           availableLanguage: "Turkish",
         },
-        knowsAbout: ["Kalmar", ...categories.map((c) => c.name)],
+        areaServed: areaServed(),
+        knowsLanguage: "tr",
+        knowsAbout: [
+          "Kalmar",
+          "İş ve istif makineleri",
+          "Konteyner elleçleme ekipmanları",
+          "Reach stacker",
+          "Forklift",
+          ...categories.map((c) => c.name),
+          ...services.map((s) => s.title),
+          "Spreader söküm, montaj ve tamiri",
+        ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Hizmetler",
@@ -110,10 +150,7 @@ export function organizationLd(siteUrl: string) {
 }
 
 /** Hizmet sayfası: Service, sağlayıcı firmaya bağlı. */
-export function serviceLd(
-  s: { slug: string; title: string; image: { src: string } },
-  siteUrl: string,
-) {
+export function serviceLd(s: { slug: string; title: string; image: ImageAsset }, siteUrl: string) {
   if (site.placeholder) return null;
   return {
     "@context": "https://schema.org",
@@ -122,8 +159,31 @@ export function serviceLd(
     serviceType: s.title,
     description: seo.services[s.slug]?.description,
     url: abs(siteUrl, routes.service(s.slug)),
-    image: abs(siteUrl, s.image.src),
+    image: abs(siteUrl, shareImage(s.image) ?? OG_IMAGE.src),
+    areaServed: areaServed(),
     provider: { "@id": orgId(siteUrl) },
+  };
+}
+
+/**
+ * Bilgi sayfası: konusu (about) bir marka olan WebPage; yayıncı firma. Marka ile firma arasında
+ * bayilik/üretici ilişkisi kurulmaz (brand/manufacturer kullanılmaz).
+ */
+export function brandInfoPageLd(
+  p: { name: string; description: string; path: string; brand: string },
+  siteUrl: string,
+) {
+  if (site.placeholder) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: p.name,
+    description: p.description,
+    url: abs(siteUrl, p.path),
+    inLanguage: "tr-TR",
+    about: { "@type": "Brand", name: p.brand },
+    isPartOf: { "@id": `${home(siteUrl)}#site` },
+    publisher: { "@id": orgId(siteUrl) },
   };
 }
 
@@ -141,25 +201,35 @@ export function breadcrumbLd(trail: { name: string; path: string }[], siteUrl: s
   };
 }
 
+/**
+ * Ürün yapılandırılmış verisi. Fiyat bilgisi olmadığı için Offer (ve sahte fiyat, puan, yorum)
+ * kullanılmaz; yalnızca doğrulanmış marka, model, yıl ve durum bilgisi verilir.
+ */
 export function productLd(
-  p: {
-    slug: string;
-    name: string;
-    model: string;
-    isSample: boolean;
-    images: { image: { src: string } }[];
-  },
+  p: Pick<
+    Product,
+    "slug" | "name" | "model" | "brand" | "year" | "condition" | "isSample" | "images" | "seo"
+  >,
   category: string,
   siteUrl: string,
 ) {
   if (p.isSample) return null;
+  const condition: Partial<Record<Product["condition"], string>> = {
+    new: "https://schema.org/NewCondition",
+    used: "https://schema.org/UsedCondition",
+    refurbished: "https://schema.org/RefurbishedCondition",
+  };
   return {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: `${p.name} – ${p.model}`,
+    name: p.name,
+    ...(p.seo ? { description: p.seo.description } : {}),
     model: p.model,
+    ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}),
+    ...(p.year ? { productionDate: String(p.year) } : {}),
+    ...(condition[p.condition] ? { itemCondition: condition[p.condition] } : {}),
     category,
-    url: `${siteUrl}${withBase(`/urunler/${p.slug}/`)}`,
-    image: p.images.map((i) => `${siteUrl}${withBase(i.image.src)}`),
+    url: abs(siteUrl, routes.product(p.slug)),
+    image: p.images.map((i) => abs(siteUrl, i.image.src)),
   };
 }

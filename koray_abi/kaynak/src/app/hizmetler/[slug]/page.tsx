@@ -7,10 +7,13 @@ import { CoverImage } from "@/components/ui/CoverImage";
 import { btnPrimary, Label, SubTitle } from "@/components/ui/typography";
 import { servicePage as t } from "@/data/pages";
 import { services } from "@/data/services";
+import { categories } from "@/data/categories";
+import { RichText } from "@/components/ui/RichText";
+import { LinkChips } from "@/components/ui/LinkChips";
 import { videosFor } from "@/lib/catalog";
 import { hasRealBeforeAfter, showCaption, showSection } from "@/lib/content";
 import { quoteHref, routes } from "@/lib/routes";
-import { pageMetadata, serviceLd } from "@/lib/seo";
+import { pageMetadata, serviceLd, shareImage } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { env } from "@/lib/env";
 import { seo } from "@/data/seo";
@@ -28,7 +31,7 @@ export async function generateMetadata({ params }: Props) {
     title: seo.services[s.slug]?.title ?? s.title,
     description: seo.services[s.slug]?.description ?? s.intro,
     path: routes.service(s.slug),
-    image: s.image.src,
+    image: shareImage(s.image),
   });
 }
 
@@ -43,6 +46,9 @@ export default async function ServicePage({ params }: Props) {
   const showBeforeAfter =
     !!s.beforeAfter?.length && showSection("beforeAfter", hasRealBeforeAfter(s));
   const others = services.filter((x) => x.slug !== s.slug);
+  const related = (s.relatedCategories ?? [])
+    .map((slug) => categories.find((c) => c.slug === slug))
+    .filter((c) => !!c);
   const photos = (s.photos?.items ?? []).filter((i) =>
     showSection("galleryImages", !i.image.placeholder),
   );
@@ -68,8 +74,9 @@ export default async function ServicePage({ params }: Props) {
         <div className="relative min-h-[280px] bg-line">
           <CoverImage
             image={s.image}
+            alt={s.image.alt}
             sizes="(min-width: 1180px) 40vw, (min-width: 760px) 50vw, 100vw"
-            preload
+            priority
             fit
           />
         </div>
@@ -97,10 +104,19 @@ export default async function ServicePage({ params }: Props) {
             <div className="max-w-[820px] leading-[1.75] text-fg-2">
               {s.body.map((p, i) => (
                 <p key={i} className="mt-0 mb-3.5 last:mb-0">
-                  {p}
+                  <RichText text={p} />
                 </p>
               ))}
             </div>
+          </>
+        )}
+
+        {related.length > 0 && (
+          <>
+            <SubTitle>{t.relatedCategoriesTitle}</SubTitle>
+            <LinkChips
+              links={related.map((c) => ({ href: routes.category(c.slug), label: c.name }))}
+            />
           </>
         )}
 

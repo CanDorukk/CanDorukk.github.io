@@ -18,8 +18,9 @@ export function Breadcrumb({
   current: string;
   path?: string;
   name?: string;
-  parent?: { name: string; path: string };
+  parent?: { name: string; path: string } | { name: string; path: string }[];
 }) {
+  const parents = parent ? (Array.isArray(parent) ? parent : [parent]) : [];
   return (
     <nav
       aria-label="Konum"
@@ -33,12 +34,7 @@ export function Breadcrumb({
         {current}
       </span>
       {path && (
-        <JsonLd
-          data={breadcrumbLd(
-            [...(parent ? [parent] : []), { name: name ?? current, path }],
-            env.siteUrl,
-          )}
-        />
+        <JsonLd data={breadcrumbLd([...parents, { name: name ?? current, path }], env.siteUrl)} />
       )}
     </nav>
   );

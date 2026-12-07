@@ -6,7 +6,7 @@ import type { SiteInfo } from "@/data/types";
  * bağlantıları devre dışıdır (null döner) — sahte numaraya yönlendirme yapılmaz.
  * Fonksiyonlar test için başka bir SiteInfo ile de çağrılabilir; sitede varsayılan `site` kullanılır.
  */
-type ContactInfo = Pick<SiteInfo, "placeholder" | "email" | "whatsapp">;
+type ContactInfo = Pick<SiteInfo, "placeholder" | "email" | "whatsapp" | "formSubmitId">;
 
 export const contactState = (info: ContactInfo = site) => ({
   phone: !info.placeholder,
@@ -73,4 +73,36 @@ export function buildQuoteMessage(q: QuoteInput): string {
 
 export function buildQuoteSubject(q: Pick<QuoteInput, "requestType" | "subject">): string {
   return ["Teklif talebi", q.requestType, q.subject].filter(Boolean).join(" – ");
+}
+
+/**
+ * Formun doğrudan e-posta gönderimi: FormSubmit (formsubmit.co, ücretsiz, sunucusuz).
+ * İlk gönderimde alıcı adrese bir aktivasyon e-postası gider; alıcı bağlantıya tıklayana kadar
+ * mesajlar iletilmez. Aktivasyondan sonra FormSubmit'in verdiği gizli kimlik (ör. "a1b2c3...")
+ * `site.formSubmitId` olarak yazılırsa e-posta adresi istek adresinde görünmez.
+ */
+export const FORM_SUBMIT_ORIGIN = "https://formsubmit.co";
+
+export function formSubmitUrl(info: ContactInfo = site): string | null {
+  if (!contactState(info).email) return null;
+  return `${FORM_SUBMIT_ORIGIN}/ajax/${encodeURIComponent(info.formSubmitId || info.email)}`;
+}
+
+/** FormSubmit'e gönderilecek alanlar. `_honey` dolu gelirse (bot) FormSubmit mesajı iletmez. */
+export function formSubmitPayload(q: QuoteInput, honey = "") {
+  return {
+    _subject: buildQuoteSubject(q),
+    _template: "box",
+    _captcha: "false",
+    _honey: honey,
+    ...(q.email ? { _replyto: q.email } : {}),
+    "Talep türü": q.requestType ?? "",
+    Konu: q.subject ?? "",
+    "Ad Soyad": q.name,
+    Firma: q.company ?? "",
+    Telefon: q.phone ?? "",
+    "E-posta": q.email ?? "",
+    "Makine modeli / seri no": q.machine ?? "",
+    Mesaj: q.message ?? "",
+  };
 }

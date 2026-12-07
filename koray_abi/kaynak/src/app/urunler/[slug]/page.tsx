@@ -17,7 +17,11 @@ import {
   relatedProducts,
 } from "@/lib/catalog";
 import { quoteHref, routes } from "@/lib/routes";
-import { pageMetadata, productLd } from "@/lib/seo";
+import { pageMetadata, productLd, shareImage } from "@/lib/seo";
+import { RichText } from "@/components/ui/RichText";
+import { LinkChips } from "@/components/ui/LinkChips";
+import { services } from "@/data/services";
+import { whatsappHref } from "@/lib/contact";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { env } from "@/lib/env";
 
@@ -43,10 +47,12 @@ export async function generateMetadata(props: Props) {
   const p = await find(props);
   if (!p) return { robots: { index: false, follow: false } };
   return pageMetadata({
-    title: `${p.name} – ${p.model}`,
-    description: `${categoryName(p.categorySlug)} · ${availabilityLabel(p)} · ${conditionLabels[p.condition]}${p.year ? ` · ${p.year}` : ""}`,
+    title: p.seo?.title ?? `${p.name} – ${p.model}`,
+    description:
+      p.seo?.description ??
+      `${categoryName(p.categorySlug)} · ${availabilityLabel(p)} · ${conditionLabels[p.condition]}${p.year ? ` · ${p.year}` : ""}`,
     path: routes.product(p.slug),
-    image: p.images[0]?.image.src,
+    image: p.images[0] ? shareImage(p.images[0].image) : undefined,
   });
 }
 
@@ -59,7 +65,8 @@ export default async function ProductPage(props: Props) {
   const rows: [string, string][] = [
     [t.rows.model, p.model],
     [t.rows.year, p.year ? String(p.year) : "—"],
-    [t.rows.hours, formatHours(p.hours)],
+    // Çalışma saati bilinmiyorsa satır gösterilmez (uydurulmaz).
+    ...(p.hours != null ? [[t.rows.hours, formatHours(p.hours)] as [string, string]] : []),
     [t.rows.capacity, formatCapacity(p.capacityTons)],
     [t.rows.condition, conditionLabels[p.condition]],
     [t.rows.availability, availabilityLabel(p)],
@@ -67,10 +74,23 @@ export default async function ProductPage(props: Props) {
   ];
   const forSale = p.sale === "available" || p.sale === "reserved";
   const forRent = p.rent === "available";
+  const wa = whatsappHref(t.whatsappText(p.name, `${env.siteUrl}${routes.product(p.slug)}`));
+  const relatedServices = (p.relatedServices ?? [])
+    .map((slug) => services.find((s) => s.slug === slug))
+    .filter((s) => !!s);
+  const listedIn = [p.categorySlug, ...(p.extraCategorySlugs ?? [])];
 
   return (
     <>
-      <Breadcrumb current={`Ürünler / ${cat}`} path={routes.product(p.slug)} />
+      <Breadcrumb
+        current={`Ürünler / ${cat}`}
+        path={routes.product(p.slug)}
+        name={p.name}
+        parent={[
+          { name: catalogPage.breadcrumb, path: routes.catalog },
+          { name: cat, path: routes.category(p.categorySlug) },
+        ]}
+      />
       <JsonLd data={productLd(p, cat, env.siteUrl)} />
       <section className="px-page pt-6 pb-16">
         <ProductGallery items={p.images} />
@@ -98,6 +118,75 @@ export default async function ProductPage(props: Props) {
               ))}
             </dl>
             {p.isSample && <p className="mt-3 mb-0 text-[12px] text-fg-4">{t.sampleNotice}</p>}
+            {p.description?.length ? (
+              <>
+                <h2 className="mt-9 mb-3 font-display text-[26px] font-bold text-white">
+                  {t.descriptionTitle}
+                </h2>
+                <div className="leading-[1.75] text-fg-2">
+                  {p.description.map((d, i) => (
+                    <p key={i} className="mt-0 mb-3.5 last:mb-0">
+                      <RichText text={d} />
+                    </p>
+                  ))}
+                </div>
+              </>
+            ) : null}
+            {p.catalogSpecs && (
+              <>
+                <h2 className="mt-9 mb-3 font-display text-[26px] font-bold text-white">
+                  {p.catalogSpecs.title}
+                </h2>
+                <p className="mt-0 mb-3.5 text-[14px] leading-[1.6] text-fg-3">
+                  {p.catalogSpecs.note}
+                </p>
+                <dl className="m-0 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-px border border-line bg-line">
+                  {p.catalogSpecs.rows.map((r) => (
+                    <div key={r.label} className="bg-bg px-3.5 py-3">
+                      <dt className="text-[12px] text-fg-4">{r.label}</dt>
+                      <dd className="m-0 font-medium text-white">{r.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-3 mb-0 text-[12px] text-fg-4">
+                  {t.sources}{" "}
+                  {p.catalogSpecs.sources.map((s, i) => (
+                    <span key={s.href}>
+                      {i > 0 && " · "}
+                      <a href={s.href} target="_blank" rel="noopener noreferrer nofollow">
+                        {s.label}
+                      </a>
+                    </span>
+                  ))}
+                </p>
+              </>
+            )}
+            {relatedServices.length > 0 && (
+              <>
+                <h2 className="mt-9 mb-3 font-display text-[26px] font-bold text-white">
+                  {t.relatedServicesTitle}
+                </h2>
+                <LinkChips
+                  links={relatedServices.map((s) => ({
+                    href: routes.service(s.slug),
+                    label: s.title,
+                  }))}
+                />
+              </>
+            )}
+            {listedIn.length > 1 && (
+              <>
+                <h2 className="mt-7 mb-3 text-[12px] font-normal tracking-[.2em] text-fg-4 uppercase">
+                  {t.categoriesTitle}
+                </h2>
+                <LinkChips
+                  links={listedIn.map((slug) => ({
+                    href: routes.category(slug),
+                    label: categoryName(slug),
+                  }))}
+                />
+              </>
+            )}
           </div>
           <div className="sticky top-5 flex flex-col gap-2.5 border border-t-[3px] border-line border-t-accent bg-side p-[22px]">
             <div className="font-semibold text-white">{t.boxTitle}</div>
@@ -122,6 +211,16 @@ export default async function ProductPage(props: Props) {
               <Link href={quoteHref({ product: p.slug })} className={`${cta} ${btnPrimary}`}>
                 {t.quoteCta}
               </Link>
+            )}
+            {wa && forSale && (
+              <a
+                href={wa}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${cta} py-[11px] ${btnOutline}`}
+              >
+                {t.whatsappCta}
+              </a>
             )}
             <div className="mt-1.5 text-[13px] text-fg-3">
               {t.quickInfo} <PhoneText phone={site.phone} className="text-white" />

@@ -23,7 +23,7 @@ export default function AboutPage() {
             image={t.image}
             alt={t.imageAlt}
             sizes="(min-width: 1180px) calc(100vw - 336px), 100vw"
-            preload
+            priority
           />
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-8">

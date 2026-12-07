@@ -6,8 +6,9 @@ export const aboutPage = {
   breadcrumb: "Kurumsal",
   title: "Hakkımızda",
   paragraphs: [
-    `${site.brand.full}, liman, terminal ve lojistik sahalarında kullanılan Kalmar makineleri üzerine satış, kiralama, teknik servis, tamir ve revizyon hizmetleri sunar.`,
+    `${site.brand.full}, Mersin merkezli bir iş ve istif makineleri firmasıdır. Liman, terminal ve lojistik sahalarında kullanılan makineler için satış, kiralama, teknik servis, tamir, revizyon ve yedek parça hizmetleri sunar. Uzmanlık alanımız Kalmar makineleridir; farklı markalardaki iş ve istif makineleri için de çalışırız.`,
     "Dolu ve boş konteyner makinelerinde arıza tespitinden komple revizyona kadar tüm süreci kendi ekibimizle planlar, makinelerin sahada güvenle çalışmasını hedefleriz.",
+    "Mersin dışından, Türkiye'nin farklı şehirlerinden ve Kıbrıs'tan gelen talepleri değerlendiriyoruz; yurt dışından gelen satış, kiralama ve servis talepleri de ayrıca ele alınır.",
   ],
   values: [
     { title: "İş Güvenliği", text: "Her işte güvenli çalışma önceliği." },
@@ -18,9 +19,32 @@ export const aboutPage = {
   imageAlt: images.about.alt,
 } as const;
 
+/**
+ * Kalmar makineleri bilgi sayfası (SEO Faz 1B). Kurumsal sayfa şablonunu kullanır.
+ * Firmanın üretici, bayi veya yetkili servis olduğu izlenimi verilmez; marka bilgisi geneldir.
+ * Paragraflarda [metin](/yol/) biçimi site içi bağlantıdır.
+ */
+export const kalmarPage = {
+  breadcrumb: "Kalmar Makineleri",
+  title: "Kalmar Makineleri",
+  paragraphs: [
+    "Kalmar, liman, terminal ve lojistik sahalarında kullanılan konteyner ve yük elleçleme makineleri üreten uluslararası bir markadır. [Reach stacker](/urunler/kategori/reach-stacker/)'lar, [dolu](/urunler/kategori/dolu-konteyner-makineleri/) ve [boş konteyner makineleri](/urunler/kategori/bos-konteyner-makineleri/), [ağır tonaj forkliftler](/urunler/kategori/agir-tonaj-forkliftler/) ve [terminal traktörleri](/urunler/kategori/terminal-traktorleri/) markanın bilinen makine grupları arasındadır.",
+    "Bu makineler yoğun vardiyalarda, ağır yüklerle ve açık sahalarda çalışır. Düzenli bakım, doğru arıza tespiti ve zamanında parça değişimi; makinenin kullanım ömrü, iş güvenliği ve operasyonun aksamaması açısından önemlidir. Reach stacker'larda konteyneri kavrayan spreader ünitesi ayrıca özen gerektirir.",
+    `${site.brand.full}, Mersin merkezli olarak Kalmar makineleri için [teknik servis ve tamir](/hizmetler/teknik-servis/), [makine revizyonu](/hizmetler/revizyon/), [spreader tamiri ve revizyonu](/hizmetler/spreader-tamiri/) ve [yedek parça](/hizmetler/yedek-parca/) hizmeti verir; ikinci el makine [satış](/hizmetler/satis/) ve [kiralama](/hizmetler/kiralama/) taleplerini değerlendirir. Güncel satılık makineler [ürünler](/urunler/) sayfasındadır.`,
+    "Gövdesinde SISU yazan Kalmar makineleri de görebilirsiniz: SISU, 1997'de Kalmar ile aynı çatı altında birleşmiştir. Kalmar dışındaki markalarda da iş ve istif makineleri için satış, kiralama ve tamir taleplerini değerlendiriyoruz.",
+    `${site.brand.full}, Kalmar makinelerinin üreticisi değildir. Kalmar adı bu sitede, hizmet verilen makinelerin markasını belirtmek için kullanılır; Kalmar, ilgili hak sahibinin tescilli markasıdır.`,
+  ],
+  machinesTitle: "Makine grupları",
+  image: images.spreaderSokumMontaj,
+  imageAlt: images.spreaderSokumMontaj.alt,
+} as const;
+
 export const catalogPage = {
   breadcrumb: "Ürünler ve Ekipmanlar",
-  allTitle: "Tüm Ürünler",
+  allTitle: "Satılık ve Kiralık İş Makineleri",
+  /** Tüm ürünler sayfası açıklaması ([metin](/yol/) bağlantıdır). */
+  allIntro:
+    "Kalmar başta olmak üzere iş ve istif makineleri: reach stacker, dolu ve boş konteyner makineleri, ağır tonaj forklift ve terminal traktörü. İlanlarda fiyat yerine teklif alınır; makinenin durumu ve güncel bilgisi için bizimle iletişime geçebilirsiniz. Marka hakkında genel bilgi: [Kalmar makineleri](/kalmar-makineleri/).",
   allButton: "Tümü",
   searchPlaceholder: "Model veya makine ara…",
   dealLabel: "İşlem türü",
@@ -32,7 +56,7 @@ export const catalogPage = {
   sampleBadge: "Örnek ilan",
   empty: "Aramanıza uygun ilan bulunamadı.",
   noListings:
-    "Şu anda yayında satılık veya kiralık makine ilanımız bulunmamaktadır. Detaylı bilgi ve talepleriniz için bizimle iletişime geçebilirsiniz.",
+    "Bu kategoride şu anda yayında ilan bulunmuyor. Aradığınız makine için bizimle iletişime geçebilirsiniz.",
   noListingsLink: "İletişime geçin →",
   clear: "Filtreleri temizle",
   detail: "Detay",
@@ -51,6 +75,14 @@ export const productPage = {
   rentCta: "Kiralama Teklifi Al",
   quoteCta: "Teklif Al",
   quickInfo: "Hızlı bilgi:",
+  whatsappCta: "WhatsApp ile Sor →",
+  /** WhatsApp mesajı: ürün adı ve sayfa adresi otomatik eklenir. */
+  whatsappText: (name: string, url: string) =>
+    `Merhaba, "${name}" hakkında bilgi ve teklif almak istiyorum. ${url}`,
+  descriptionTitle: "Makine hakkında",
+  sources: "Kaynak:",
+  relatedServicesTitle: "İlgili hizmetler",
+  categoriesTitle: "Listelendiği kategoriler",
   related: "Benzer makineler",
   boxTitle: "Bu makine için teklif alın",
   rows: {
@@ -77,6 +109,8 @@ export const servicePage = {
   beforeAfterPending: "· görseller eklenecek",
   videosTitle: "Videolar",
   othersTitle: "Diğer hizmetler",
+  relatedCategoriesTitle: "Hizmet verilen makineler",
+  relatedServicesTitle: "İlgili hizmetler",
 } as const;
 
 export const galleryPage = {
@@ -103,7 +137,8 @@ const contactLine = `Adres: ${site.address} · E-posta: ${site.email} · Telefon
 
 /**
  * Yasal sayfalar. Metinler bu sitenin gerçek işleyişine göre hazırlanmıştır: form verisi
- * sunucuda saklanmaz, çerez/analitik/üçüncü taraf gömülü içerik yoktur. Yayın kararı 2026-12-07.
+ * sitenin sunucusunda saklanmaz, FormSubmit (formsubmit.co) ile e-postaya iletilir;
+ * çerez/analitik/üçüncü taraf gömülü içerik yoktur. Yayın kararı 2026-12-07, form 2026-12-07.
  * `approved: false` yapılırsa yayın build'i durur.
  */
 export const legalPages = {
@@ -126,7 +161,7 @@ export const legalPages = {
         ],
       },
       { h: "Toplama yöntemi" },
-      "Web sitesindeki teklif formuna yazdığınız bilgiler sunucumuzda saklanmaz; form, bilgilerinizle kendi e-posta uygulamanızı açar ve mesajı siz gönderirsiniz. Kişisel verileriniz bu e-postalar, telefon ve yüz yüze görüşmeler aracılığıyla; sunucu kayıtları ise siteyi ziyaret ettiğinizde otomatik yolla toplanır.",
+      'Web sitesindeki teklif formunu "E-posta ile Gönder" ile gönderdiğinizde yazdığınız bilgiler, form iletim hizmeti FormSubmit (formsubmit.co) aracılığıyla e-posta adresimize iletilir; bilgiler web sitemizin sunucusunda saklanmaz. "WhatsApp ile Gönder" seçeneği ise mesajı WhatsApp uygulamanızda açar ve gönderimi siz yaparsınız. Kişisel verileriniz bu form, e-posta, WhatsApp, telefon ve yüz yüze görüşmeler aracılığıyla; sunucu kayıtları ise siteyi ziyaret ettiğinizde otomatik yolla toplanır.',
       { h: "İşleme amaçları ve hukuki sebepler" },
       {
         list: [
@@ -137,6 +172,7 @@ export const legalPages = {
       },
       { h: "Kişisel verilerin aktarılması" },
       "Kişisel verileriniz yalnızca yukarıdaki amaçlarla ve gerekli olduğu ölçüde; web sitesi barındırma hizmeti sağlayıcımıza, muhasebe ve hukuk danışmanlarımıza, talebiniz kapsamında nakliye ve hizmet tedarikçilerine ve kanunen yetkili kamu kurum ve kuruluşlarına aktarılabilir.",
+      "Teklif formu üzerinden gönderdiğiniz bilgiler, form iletim hizmeti FormSubmit ve e-posta hizmeti sağlayıcımız Google (Gmail) aracılığıyla iletildiği ve saklandığı için yurt dışındaki sunucularda işlenebilir. Formu gönderirken bu aktarıma açık rızanızı vermiş olursunuz; rıza vermek istemezseniz talebinizi telefon veya WhatsApp ile iletebilirsiniz.",
       { h: "Saklama süresi" },
       "Kişisel verileriniz, işleme amacının gerektirdiği süre ve ilgili mevzuatta öngörülen saklama süreleri boyunca saklanır; bu sürelerin sonunda silinir, yok edilir veya anonim hale getirilir.",
       { h: "Haklarınız" },
@@ -157,9 +193,9 @@ export const legalPages = {
       {
         list: [
           "Sitede üyelik, hesap veya çevrim içi ödeme yoktur.",
-          "Teklif formuna yazdığınız bilgiler sunucumuza gönderilmez ve saklanmaz; form yalnızca kendi e-posta uygulamanızda gönderilmeye hazır bir mesaj oluşturur.",
+          'Teklif formuna yazdığınız bilgiler web sitemizin sunucusunda saklanmaz; "E-posta ile Gönder" seçildiğinde form iletim hizmeti FormSubmit (formsubmit.co) aracılığıyla e-posta adresimize iletilir.',
           "Sitede ziyaretçi takibi yapan analitik, reklam veya sosyal medya araçları kullanılmaz.",
-          "Yazı tipleri, fotoğraflar ve videolar kendi sunucumuzdan yüklenir; ziyaretiniz sırasında üçüncü taraf sitelere bilgi gönderilmez.",
+          "Yazı tipleri, fotoğraflar ve videolar kendi sunucumuzdan yüklenir; formu göndermediğiniz sürece ziyaretiniz sırasında üçüncü taraf sitelere bilgi gönderilmez.",
           "Barındırma sunucusu, güvenlik ve teknik işletim amacıyla IP adresi, tarih-saat, tarayıcı bilgisi ve istenen sayfa gibi standart erişim kayıtlarını tutar.",
         ],
       },

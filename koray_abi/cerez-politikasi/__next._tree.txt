@@ -1,7 +1,7 @@
-:HL["/koray_abi/_next/static/chunks/3gk9o5th9xah7.css","style"]
+:HL["/koray_abi/_next/static/chunks/0wl7ug2vs75_6.css","style"]
 :HL["/koray_abi/fonts/saira-400-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/koray_abi/fonts/saira-500-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/koray_abi/fonts/saira-condensed-700-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"cerez-politikasi","h":64,"c":"$Q2"}]]
-0:{"b":"NFCZeaHDb3TeE3ba_Zj_S","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"7m82n4p2KDP-AetHP4zJH","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

@@ -9,6 +9,7 @@ import { products as liveProducts } from "@/data/products";
 import { services } from "@/data/services";
 import { videos } from "@/data/videos";
 import { availabilityLabel, formatCapacity, formatHours } from "@/lib/catalog";
+import { visibleProducts } from "@/lib/content";
 import { releaseReport } from "@/lib/release-guard";
 import { sampleProducts } from "./fixtures/sample-products";
 
@@ -49,8 +50,8 @@ describe("veri bütünlüğü", () => {
     for (const s of srcs) expect(publicFile(s), s).toBe(true);
   });
 
-  it("ürün görsellerinde alt metin var, ürün en az bir görsele sahip", () => {
-    for (const p of products) {
+  it("ürün görsellerinde alt metin var, yayındaki ürün en az bir görsele sahip", () => {
+    for (const p of products.filter((x) => x.published)) {
       expect(p.images.length).toBeGreaterThan(0);
       for (const i of p.images) expect(i.alt.trim()).not.toBe("");
     }
@@ -100,8 +101,10 @@ describe("müşteri fotoğrafları", () => {
     }
   });
 
-  it("ilan veya öncesi/sonrası olarak kullanılmaz", () => {
-    for (const p of products) for (const i of p.images) expect(i.image.client, p.slug).toBeFalsy();
+  it("saha fotoğrafları ilan veya öncesi/sonrası olarak kullanılmaz; ilan görselleri ürün klasöründen", () => {
+    for (const p of products)
+      for (const i of p.images.filter((x) => x.image.client))
+        expect(i.image.src, p.slug).toMatch(/^\/images\/urunler\//);
     for (const s of services)
       for (const b of s.beforeAfter ?? []) expect(b.before?.client || b.after?.client).toBeFalsy();
   });
@@ -119,5 +122,24 @@ describe("müşteri fotoğrafları", () => {
         blockers.some((b) => b.includes(i.src)),
         i.src,
       ).toBe(true);
+  });
+});
+
+describe("gerçek ilanlar (2026-12-07)", () => {
+  it("Kalmar DRS4531-S5: etiket değerleri, fiyat/saat uydurulmaz, katalog ayrı", () => {
+    const p = products.find((x) => x.slug === "kalmar-drs4531-s5-reach-stacker")!;
+    expect(p).toMatchObject({ year: 2000, capacityTons: 45, brand: "Kalmar", published: true });
+    expect(p.hours).toBeUndefined();
+    const specs = JSON.stringify(p.specs);
+    expect(specs).toContain("69.500 kg");
+    expect(specs).toContain("45419");
+    expect(specs).not.toMatch(/68\.?500|garanti|saat/i);
+    expect(p.catalogSpecs?.note).toMatch(/bu makineye özel ölçüm değildir/);
+    expect(p.catalogSpecs?.sources.length).toBeGreaterThan(0);
+  });
+  it("taslak ilanlar yayında listelenmez", () => {
+    const draft = products.filter((x) => !x.published).map((x) => x.slug);
+    expect(draft).toContain("kalmar-reach-stacker-taslak");
+    for (const slug of draft) expect(visibleProducts(true).map((x) => x.slug)).not.toContain(slug);
   });
 });

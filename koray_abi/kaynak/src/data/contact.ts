@@ -33,11 +33,16 @@ export const contactPage = {
     message: "Mesajınız",
     kvkkBefore: "",
     kvkkLink: "KVKK aydınlatma metnini",
-    kvkkAfter: " okudum, kabul ediyorum.",
+    kvkkAfter:
+      " okudum; talebimin iletilmesi için bilgilerimin yurt dışındaki hizmet sağlayıcılarda işlenmesine açık rıza veriyorum.",
     whatsapp: "WhatsApp ile Gönder →",
     email_: "E-posta ile Gönder →",
+    sending: "Gönderiliyor…",
+    sent: "Talebiniz bize iletildi. En kısa sürede sizinle iletişime geçeceğiz.",
+    sendFailed:
+      "Talebiniz şu anda otomatik gönderilemedi; e-posta uygulamanızda hazır mesaj olarak açılıyor. Telefon veya WhatsApp ile de ulaşabilirsiniz.",
     howItWorks:
-      "Gönder'e bastığınızda talebiniz WhatsApp veya e-posta uygulamanızda hazır mesaj olarak açılır; gönderimi siz onaylarsınız. Bu sayfa bilgilerinizi kaydetmez.",
+      "E-posta ile Gönder'e bastığınızda talebiniz doğrudan e-posta adresimize iletilir; WhatsApp ile Gönder ise WhatsApp'ta hazır mesaj açar. Bilgileriniz bu sitede saklanmaz.",
     disabled:
       "İletişim kanalları henüz tanımlanmadı. Gerçek telefon, WhatsApp ve e-posta bilgileri eklendiğinde gönderim aktif olacaktır.",
     errorName: "Lütfen adınızı ve soyadınızı yazın.",

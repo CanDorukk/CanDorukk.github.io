@@ -71,3 +71,36 @@ describe("gerçek bilgiler girildiğinde (test verisi)", () => {
     expect(whatsappHref("x", { ...real, whatsapp: null })).toBeNull();
   });
 });
+
+describe("FormSubmit", () => {
+  it("firma e-postasına ajax adresi üretir, gizli kimlik varsa onu kullanır", async () => {
+    const { formSubmitUrl } = await import("@/lib/contact");
+    expect(formSubmitUrl()).toBe("https://formsubmit.co/ajax/koraygulec002%40gmail.com");
+    expect(
+      formSubmitUrl({
+        placeholder: false,
+        email: "a@b.co",
+        whatsapp: null,
+        formSubmitId: "abc123",
+      }),
+    ).toBe("https://formsubmit.co/ajax/abc123");
+    expect(formSubmitUrl({ placeholder: true, email: "a@b.co", whatsapp: null })).toBeNull();
+  });
+
+  it("konu, yanıt adresi, bot tuzağı ve Türkçe alan adlarıyla gönderir", async () => {
+    const { formSubmitPayload } = await import("@/lib/contact");
+    const p = formSubmitPayload(
+      { name: "Çağrı", email: "c@x.co", requestType: "Teknik Servis", message: "Şanzıman" },
+      "",
+    );
+    expect(p).toMatchObject({
+      _subject: "Teklif talebi – Teknik Servis",
+      _replyto: "c@x.co",
+      _honey: "",
+      _captcha: "false",
+      "Ad Soyad": "Çağrı",
+      Mesaj: "Şanzıman",
+    });
+    expect(formSubmitPayload({ name: "A" })).not.toHaveProperty("_replyto");
+  });
+});

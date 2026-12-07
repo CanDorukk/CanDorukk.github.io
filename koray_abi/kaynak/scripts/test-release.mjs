@@ -113,11 +113,9 @@ try {
     "örnek içeriktir",
     "Satılık ve kiralık makineler", // ana sayfa ilan bölümü başlığı
     "Öncesi ve sonrası",
-    "Hizmet kapsamı",
     "Rıhtımda Konteyner Elleçleme",
     "Sahada Reach Stacker",
     "Terminalde Konteyner Yükleme",
-    "WhatsApp ile Gönder",
     "geçici içeriktir",
     "henüz tanımlanmadı",
     "Rıhtım Makina",
@@ -127,9 +125,29 @@ try {
   for (const t of forbidden)
     for (const [f, h] of html) check(!h.includes(t), `"${t}" yayında görünüyor (${f})`);
   check(!page("galeri/index.html").includes("images-placeholder"), "Galeride geçici fotoğraf var");
+  // 2026-12-07: gerçek satılık ilan yayında; boş kategoride kategoriye özel boş durum mesajı.
   check(
-    page("urunler/index.html").includes("Şu anda yayında satılık veya kiralık makine ilanımız"),
-    "Boş katalog mesajı yok",
+    page("urunler/kategori/bos-konteyner-makineleri/index.html").includes(
+      "Bu kategoride şu anda yayında ilan bulunmuyor",
+    ),
+    "Boş kategori mesajı yok",
+  );
+  const product = page("urunler/kalmar-drs4531-s5-reach-stacker/index.html");
+  check(
+    product.includes('"@type":"Product"') &&
+      product.includes("UsedCondition") &&
+      !/"offers"|"price"|aggregateRating/.test(product),
+    "Ürün sayfası yok veya Product verisinde fiyat/teklif/puan var",
+  );
+  check(
+    sitemap.includes("/urunler/kalmar-drs4531-s5-reach-stacker/") &&
+      !sitemap.includes("taslak") &&
+      !existsSync(path.join(out, "urunler/kalmar-reach-stacker-taslak/index.html")),
+    "Ürün sitemap'te yok veya taslak ilan yayında",
+  );
+  check(
+    !readdirSync(path.join(out)).includes("yeni-urun-gorselleri"),
+    "Ham müşteri fotoğraf klasörü yayında",
   );
   check(
     page("index.html").includes("KG İş ve İstif Makineleri") &&
@@ -137,10 +155,43 @@ try {
       page("iletisim/index.html").includes('href="mailto:koraygulec002@gmail.com"'),
     "Firma adı veya telefon/e-posta bağlantıları yayında yok",
   );
+  // WhatsApp 2026-12-07'de eklendi (telefonla aynı numara).
   check(
-    !html.some(([, h]) => h.includes("wa.me")),
-    "WhatsApp bağlantısı müşteri onayı olmadan yayında",
+    page("iletisim/index.html").includes("https://wa.me/905550644964") &&
+      page("iletisim/index.html").includes("WhatsApp ile Gönder"),
+    "WhatsApp bağlantısı veya butonu yayında yok",
   );
+  check(
+    !readFileSync(path.join(out, "sitemap.xml"), "utf8").includes("<lastmod>"),
+    "Sitemap'te build zamanı lastmod var",
+  );
+  check(
+    readdirSync(out).some((f) => /^[0-9a-f]{32}\.txt$/.test(f)),
+    "IndexNow anahtar dosyası yayında yok",
+  );
+  // SEO Faz 1B: hizmet kapsamı metinleri yayında; Spreader ve Kalmar sayfaları var ama menüde yok.
+  check(
+    page("hizmetler/teknik-servis/index.html").includes("Hizmet kapsamı"),
+    "Hizmet kapsamı yok",
+  );
+  check(
+    existsSync(path.join(out, "hizmetler/spreader-tamiri/index.html")) &&
+      existsSync(path.join(out, "kalmar-makineleri/index.html")),
+    "Spreader veya Kalmar sayfası yok",
+  );
+  // 2026-12-07 onayı: Spreader Hizmetler menüsünde/footer'da, Kalmar sayfası footer'da.
+  check(
+    page("index.html").includes('href="/hizmetler/spreader-tamiri/"') &&
+      page("index.html").includes('href="/kalmar-makineleri/"'),
+    "Spreader veya Kalmar sayfasına footer bağlantısı yok",
+  );
+  for (const [f, h] of html) {
+    const text = h.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
+    check(
+      !/yetkili (servis|bayi)|garanti|stokta|stoklarımız|yedek makine|bakım dahil/i.test(text),
+      `Doğrulanmamış iddia (${f})`,
+    );
+  }
   check(
     existsSync(path.join(out, "urunler/kategori/reach-stacker/index.html")),
     "Kategori sayfası yok",

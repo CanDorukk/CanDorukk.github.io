@@ -12,6 +12,8 @@ import {
   buildQuoteMessage,
   buildQuoteSubject,
   contactEnabled,
+  formSubmitPayload,
+  formSubmitUrl,
   mailtoHref,
   whatsappHref,
 } from "@/lib/contact";
@@ -30,8 +32,9 @@ const btn =
 const requestFromParam: Record<string, RequestTypeKey> = { satis: "satis", kiralama: "kiralama" };
 
 /**
- * Demo 6 teklif formu. Sunucuya gönderim YOK: "Gönder" kullanıcının WhatsApp veya e-posta
- * uygulamasında hazır mesaj açar. Başarı mesajı gösterilmez.
+ * Demo 6 teklif formu. "E-posta ile Gönder" talebi FormSubmit üzerinden doğrudan firmanın
+ * e-posta adresine iletir; hata olursa ziyaretçinin e-posta uygulamasında hazır mesaj açılır.
+ * "WhatsApp ile Gönder" WhatsApp'ta hazır mesaj açar. Sitenin kendi sunucusu veri saklamaz.
  */
 export function QuoteForm({ products, services }: { products: Ref[]; services: Ref[] }) {
   const [search] = useLocationSearch();
@@ -48,15 +51,18 @@ export function QuoteForm({ products, services }: { products: Ref[]; services: R
   const [subjectCleared, setSubjectCleared] = useState(false);
   const [reqOverride, setReqOverride] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const subject = subjectCleared ? "" : ctx.subject;
   const req = reqOverride ?? ctx.req;
   const disabled = !contactEnabled.whatsapp && !contactEnabled.email;
   // Gerçek firma bilgisi varken WhatsApp numarası yoksa buton hiç gösterilmez.
   const showWhatsapp = site.placeholder || contactEnabled.whatsapp;
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = new FormData(e.currentTarget);
+    if (status === "sending") return;
+    const el = e.currentTarget;
+    const form = new FormData(el);
     const val = (k: string) => String(form.get(k) ?? "").trim();
     const channel = (e.nativeEvent as SubmitEvent).submitter?.getAttribute("value");
     const requestType = requestTypes.find((r) => r.key === req)?.label;
@@ -64,6 +70,7 @@ export function QuoteForm({ products, services }: { products: Ref[]; services: R
     if (!requestType && !val("message") && !subject) return setError(t.errorMessage);
     if (!form.get("kvkk")) return setError(t.errorKvkk);
     setError("");
+    setStatus("idle");
     const input = {
       requestType,
       subject,
@@ -75,11 +82,32 @@ export function QuoteForm({ products, services }: { products: Ref[]; services: R
       message: val("message"),
     };
     const body = buildQuoteMessage(input);
-    const href =
-      channel === "whatsapp" ? whatsappHref(body) : mailtoHref(buildQuoteSubject(input), body);
-    if (!href) return;
-    if (channel === "whatsapp") window.open(href, "_blank", "noopener,noreferrer");
-    else window.location.href = href;
+    if (channel === "whatsapp") {
+      const href = whatsappHref(body);
+      if (href) window.open(href, "_blank", "noopener,noreferrer");
+      return;
+    }
+    const mailto = mailtoHref(buildQuoteSubject(input), body);
+    const url = formSubmitUrl();
+    if (!url) return;
+    setStatus("sending");
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(formSubmitPayload(input, val("_honey"))),
+      });
+      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean };
+      if (!res.ok || String(data.success) !== "true") throw new Error("gönderilemedi");
+      setStatus("sent");
+      el.reset();
+      setSubjectCleared(true);
+      setReqOverride("");
+    } catch {
+      setStatus("idle");
+      setError(t.sendFailed);
+      if (mailto) window.location.href = mailto;
+    }
   }
 
   return (
@@ -161,16 +189,33 @@ export function QuoteForm({ products, services }: { products: Ref[]; services: R
         aria-label={t.message}
         className={`${input} col-span-full resize-y`}
       />
+      {/* Bot tuzağı: görünmez; doluysa FormSubmit mesajı iletmez. */}
+      <input
+        type="text"
+        name="_honey"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
       <label className="col-span-full flex gap-2 text-[13px] text-fg-4">
         <input type="checkbox" name="kvkk" className="m-[3px_3px_3px_4px]" />
         <span>
           {t.kvkkBefore}
-          <Link href={routes.kvkk} target="_blank">
+          <Link href={routes.kvkk} target="_blank" className="underline underline-offset-2">
             {t.kvkkLink}
           </Link>
           {t.kvkkAfter}
         </span>
       </label>
+      {status === "sent" && (
+        <div
+          role="status"
+          className="col-span-full border-l-2 border-accent bg-side px-3.5 py-2.5 text-[14px] text-fg"
+        >
+          {t.sent}
+        </div>
+      )}
       {error && (
         <div
           role="alert"
@@ -193,10 +238,10 @@ export function QuoteForm({ products, services }: { products: Ref[]; services: R
         <button
           type="submit"
           value="email"
-          disabled={!contactEnabled.email}
+          disabled={!contactEnabled.email || status === "sending"}
           className={`${btn} border border-accent bg-transparent py-[13px] text-accent enabled:hover:bg-accent enabled:hover:text-bg`}
         >
-          {t.email_}
+          {status === "sending" ? t.sending : t.email_}
         </button>
       </div>
       <p className="col-span-full m-0 text-[13px] leading-[1.5] text-fg-4">

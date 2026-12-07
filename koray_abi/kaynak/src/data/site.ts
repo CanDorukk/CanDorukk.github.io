@@ -24,7 +24,8 @@ export const site: SiteInfo = {
   // WhatsApp, telefonla aynı numara (2026-12-07, kullanıcı iletti).
   whatsapp: "+90 555 064 49 64",
   phoneLines: [{ label: "Koray Güleç", phone: "0555 064 49 64" }],
-  footerText: "Kalmar makinelerinde satış, kiralama, teknik servis, tamir ve revizyon hizmetleri.",
+  footerText:
+    "Mersin merkezli; Kalmar başta olmak üzere iş ve istif makinelerinde satış, kiralama, tamir ve revizyon.",
   copyrightNote:
-    "© 2026 KG İş ve İstif Makineleri. Kalmar, ilgili hak sahibinin tescilli markasıdır.",
+    "© 2026 KG İş ve İstif Makineleri. Kalmar ve diğer marka adları, ilgili hak sahiplerinin tescilli markalarıdır.",
 };

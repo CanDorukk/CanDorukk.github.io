@@ -30,11 +30,17 @@ export function CatalogView({
   categories,
   activeCategory,
   title,
+  noListingsText,
+  intro,
 }: {
   products: Product[];
   categories: Cat[];
   activeCategory: string | null;
   title: string;
+  /** İlan yokken gösterilen metin; kategori sayfaları kendi açıklamasını ekler. */
+  noListingsText?: string;
+  /** Başlığın altındaki açıklama (kategori sayfaları; sunucuda üretilir). */
+  intro?: React.ReactNode;
 }) {
   const [search, setSearch] = useLocationSearch();
   const filter = useMemo(() => parseFilter(search, activeCategory), [search, activeCategory]);
@@ -47,8 +53,14 @@ export function CatalogView({
     setSearch(filterToSearch({ ...filter, ...patch }));
   const hasSample = list.some((p) => p.isSample);
   const query = filterToSearch({ ...filter, q: "" });
-  // Hiç ilan yoksa arama/filtreler ve ilan sayısı gösterilmez; ilan eklenince kendiliğinden görünür.
-  const hasListings = products.length > 0;
+  // Bu sayfada (kategoride) hiç ilan yoksa arama/filtreler ve ilan sayısı gösterilmez; boş durum
+  // kutusu iletişim bağlantısıyla görünür. İlan eklenince kendiliğinden değişir.
+  const hasListings = products.some(
+    (p) =>
+      !activeCategory ||
+      p.categorySlug === activeCategory ||
+      !!p.extraCategorySlugs?.includes(activeCategory),
+  );
 
   return (
     <section className="px-page pt-8 pb-16">
@@ -95,6 +107,8 @@ export function CatalogView({
         )}
       </div>
 
+      {intro}
+
       <nav
         aria-label="Kategoriler"
         className="mb-1.5 no-scrollbar flex overflow-x-auto border-b border-line"
@@ -132,7 +146,9 @@ export function CatalogView({
         <div className={`bg-side p-8 text-center text-fg-3 ${hasListings ? "" : "mt-4"}`}>
           {!hasListings ? (
             <>
-              <p className="mx-auto mt-0 mb-4 max-w-[560px] leading-[1.7]">{t.noListings}</p>
+              <p className="mx-auto mt-0 mb-4 max-w-[560px] leading-[1.7]">
+                {noListingsText ?? t.noListings}
+              </p>
               <Link
                 href={routes.contact}
                 className="on-accent inline-block bg-accent px-5 py-3 font-semibold text-bg hover:bg-white hover:text-bg"

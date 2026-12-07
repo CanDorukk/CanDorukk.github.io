@@ -41,3 +41,9 @@ ilgili veri dosyası güncellenir. Yayın build'inde boş "Öncesi ve sonrası" 
 4. **İçerik:**
    - Gerçek iş fotoğrafları ve ilanlar eklendikçe sıralama güçlenir.
    - Müşterinin onaylayacağı sık sorulan sorular eklenebilir (FAQ verisiyle birlikte).
+
+## Faz 1A (2026-12-07)
+
+Başlık ve açıklama kısaltmaları, kategori H1 ve metinleri, JSON-LD `areaServed`, llms.txt firma bölümü, LCP önceliği, WebP video kapakları, sitemap `lastmod` kaldırma ve IndexNow hazırlığı yapıldı. Ayrıntılar: `docs/SEO_PHASE_1A_REPORT.md`.
+
+IndexNow: canlıya yükledikten sonra `npm run indexnow` (deneme), ardından `npm run indexnow -- --gonder`.

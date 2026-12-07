@@ -3,7 +3,7 @@ import { VerticalVideo } from "@/components/media/VerticalVideo";
 import { ScrollStrip } from "@/components/ui/ScrollStrip";
 import { SectionTitle } from "@/components/ui/typography";
 import { home } from "@/data/home";
-import { services } from "@/data/services";
+import { listedServices as services } from "@/data/services";
 import { videosFor } from "@/lib/catalog";
 import { showCaption, showSection } from "@/lib/content";
 import { routes } from "@/lib/routes";

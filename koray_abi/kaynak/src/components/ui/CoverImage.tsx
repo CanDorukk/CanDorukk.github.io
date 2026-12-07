@@ -10,13 +10,14 @@ export function CoverImage({
   image,
   alt = "",
   sizes,
-  preload = false,
+  priority = false,
   fit = false,
 }: {
   image: ImageAsset;
   alt?: string;
   sizes: string;
-  preload?: boolean;
+  /** Ekranın üstündeki LCP görseli: tembel yükleme kapalı, fetchpriority="high". */
+  priority?: boolean;
   fit?: boolean;
 }) {
   if (fit)
@@ -28,7 +29,7 @@ export function CoverImage({
           aria-hidden
           fill
           sizes={sizes}
-          preload={preload}
+          loading={priority ? "eager" : undefined}
           className="scale-110 object-cover opacity-45 blur-2xl"
         />
         <Image
@@ -36,7 +37,8 @@ export function CoverImage({
           alt={alt}
           fill
           sizes={sizes}
-          preload={preload}
+          loading={priority ? "eager" : undefined}
+          fetchPriority={priority ? "high" : undefined}
           className="object-contain"
         />
       </span>
@@ -47,7 +49,8 @@ export function CoverImage({
       alt={alt}
       fill
       sizes={sizes}
-      preload={preload}
+      loading={priority ? "eager" : undefined}
+      fetchPriority={priority ? "high" : undefined}
       className="object-cover object-center"
       style={image.position ? { objectPosition: image.position } : undefined}
     />

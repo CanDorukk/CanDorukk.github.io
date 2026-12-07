@@ -6,13 +6,17 @@ import type { MachineCondition, Product, VideoPlacement } from "@/data/types";
 /** Sitede gösterilen ilanlar (yayın build'inde örnek ilanlar hariç; bkz. lib/content.ts). */
 export const publishedProducts = (): Product[] => visibleProducts();
 
+/** Ürün bu kategoride listeleniyor mu (ana kategori veya ek kategoriler). */
+export const inCategory = (p: Pick<Product, "categorySlug" | "extraCategorySlugs">, slug: string) =>
+  p.categorySlug === slug || !!p.extraCategorySlugs?.includes(slug);
+
 export const categoryName = (slug: string): string =>
   categories.find((c) => c.slug === slug)?.name ?? "";
 
 export const categoriesWithCount = () =>
   categories.map((c) => ({
     ...c,
-    count: publishedProducts().filter((p) => p.categorySlug === c.slug).length,
+    count: publishedProducts().filter((p) => inCategory(p, c.slug)).length,
   }));
 
 /** Ana sayfa ilanları: önce öne çıkanlar, yetmezse diğer ilanlar (veri sırasıyla). */
@@ -51,8 +55,7 @@ export function relatedProducts(p: Product, limit = 3): Product[] {
   const featured = new Set(categories.filter((c) => c.featured).map((c) => c.slug));
   return publishedProducts()
     .filter(
-      (x) =>
-        x.slug !== p.slug && (x.categorySlug === p.categorySlug || featured.has(x.categorySlug)),
+      (x) => x.slug !== p.slug && (inCategory(x, p.categorySlug) || featured.has(x.categorySlug)),
     )
     .slice(0, limit);
 }

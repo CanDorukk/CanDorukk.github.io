@@ -6,7 +6,7 @@ export const videos: Video[] = [
   {
     id: "video-1",
     src: "/videos/video-1.mp4",
-    poster: "/videos/poster-1.jpg",
+    poster: "/videos/poster-1.webp",
     width: 478,
     height: 850,
     durationSec: 30.5,
@@ -18,7 +18,7 @@ export const videos: Video[] = [
   {
     id: "video-2",
     src: "/videos/video-2.mp4",
-    poster: "/videos/poster-2.jpg",
+    poster: "/videos/poster-2.webp",
     width: 478,
     height: 850,
     durationSec: 21.7,
@@ -30,7 +30,7 @@ export const videos: Video[] = [
   {
     id: "video-3",
     src: "/videos/video-3.mp4",
-    poster: "/videos/poster-3.jpg",
+    poster: "/videos/poster-3.webp",
     width: 478,
     height: 850,
     durationSec: 47.9,

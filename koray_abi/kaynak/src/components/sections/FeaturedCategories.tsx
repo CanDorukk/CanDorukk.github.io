@@ -52,7 +52,7 @@ export function FeaturedCategories() {
               <div className="relative aspect-video bg-line">
                 <CoverImage
                   image={c.image}
-                  sizes="(min-width: 1180px) 20vw, (min-width: 760px) 33vw, 100vw"
+                  sizes="(max-width: 559px) 70vw, (min-width: 1180px) 20vw, (min-width: 760px) 33vw, 50vw"
                 />
               </div>
               <div className="px-3.5 py-3 text-[14px] font-semibold">{c.name}</div>

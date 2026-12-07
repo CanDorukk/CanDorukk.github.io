@@ -18,12 +18,12 @@ export function Hero() {
         image={h.image}
         alt={h.imageAlt}
         sizes="(min-width: 1180px) calc(100vw - 256px), 100vw"
-        preload
+        priority
       />
       <div className="absolute inset-0 bg-[rgba(14,15,16,.78)]" />
       <div className="relative mx-auto w-full max-w-[880px] px-page py-16 text-center">
         <div className="mb-4 text-[12px] tracking-[.3em] text-accent uppercase">{h.eyebrow}</div>
-        <h1 className="mt-0 mb-3.5 font-display text-[clamp(34px,4.4vw,48px)] leading-[1.05] font-bold text-white">
+        <h1 className="mt-0 mb-3.5 font-display text-[clamp(34px,4.4vw,48px)] leading-[1.05] font-bold text-balance text-white">
           {h.titleLine1} {h.titleLine2}
         </h1>
         <p className="mx-auto mt-0 mb-7 max-w-[560px] leading-[1.6] text-fg-2">{h.text}</p>

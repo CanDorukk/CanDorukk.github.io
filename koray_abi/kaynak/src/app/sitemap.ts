@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     routes.home,
     routes.about,
+    routes.kalmar,
     routes.catalog,
     ...categories.map((c) => routes.category(c.slug)),
     ...publishedProducts().map((p) => routes.product(p.slug)),
@@ -22,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     routes.privacy,
     routes.cookies,
   ];
-  // lastModified: build tarihi (site her yüklemede yeniden üretilir).
-  const lastModified = new Date();
-  return paths.map((p) => ({ url: `${env.siteUrl}${withBase(p)}`, lastModified }));
+  // lastModified verilmez: her build'de tüm sayfalara aynı tarihi yazmak yanlış sinyal olur
+  // (Google, tutarlı ve doğru olmayan lastmod değerini yok sayar).
+  return paths.map((p) => ({ url: `${env.siteUrl}${withBase(p)}` }));
 }

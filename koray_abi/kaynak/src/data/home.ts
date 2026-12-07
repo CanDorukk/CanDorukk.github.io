@@ -6,10 +6,10 @@ export const home = {
   hero: {
     image: images.hero,
     imageAlt: "Sahada Kalmar reach stacker spreader'ı üzerinde teknik çalışma",
-    eyebrow: "Kalmar Makineleri · Satış · Kiralama · Servis",
-    titleLine1: "Kalmar makinelerinde",
-    titleLine2: "tamir, revizyon ve satış",
-    text: "Dolu ve boş konteyner makineleri, reach stacker ve ağır tonaj forkliftler için satış, kiralama, teknik servis ve komple revizyon hizmetleri.",
+    eyebrow: "Kalmar ve Farklı Markalar · Satış · Kiralama · Servis",
+    titleLine1: "Kalmar ve iş makinelerinde",
+    titleLine2: "satış, kiralama ve tamir",
+    text: "Mersin merkezli; reach stacker, dolu ve boş konteyner makineleri ve ağır tonaj forkliftler için satış, kiralama, teknik servis ve revizyon. Türkiye geneli ve Kıbrıs'tan gelen talepler değerlendirilir.",
     searchPlaceholder: "Model, kategori veya makine adı…",
     searchButton: "Ara",
   },
@@ -27,13 +27,13 @@ export const home = {
     text: "Saha ve Makine Görüntüleri",
   },
   listings: {
-    title: "Satılık ve kiralık makineler",
+    title: "Satılık makineler",
     link: "Kataloğa git →",
   },
   about: {
     image: images.about,
     title: "Kalmar makinelerinde uzmanlaşmış ekip",
-    text: `${site.brand.full}, Kalmar marka konteyner elleçleme makinelerinin satışı, kiralanması, tamiri ve revizyonu üzerine çalışır.`,
+    text: `${site.brand.full}, Mersin merkezli olarak Kalmar başta olmak üzere farklı markalardaki konteyner elleçleme ve istif makinelerinin satışı, kiralanması, tamiri ve revizyonu üzerine çalışır.`,
     cta: "Hakkımızda →",
   },
 } as const;

@@ -6,6 +6,7 @@ import { publishedProducts } from "@/lib/catalog";
 import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { seo } from "@/data/seo";
+import { RichText } from "@/components/ui/RichText";
 
 export const metadata = pageMetadata({
   ...seo.catalog,
@@ -21,6 +22,11 @@ export default function CatalogPage() {
         categories={categories.map(({ slug, name }) => ({ slug, name }))}
         activeCategory={null}
         title={t.allTitle}
+        intro={
+          <p className="mt-0 mb-6 max-w-[820px] leading-[1.75] text-fg-2">
+            <RichText text={t.allIntro} />
+          </p>
+        }
       />
     </>
   );

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { home } from "@/data/home";
-import { services } from "@/data/services";
+import { listedServices as services } from "@/data/services";
 import { routes } from "@/lib/routes";
 
 /** Demo 6: öne çıkan iki hizmet, numaralı madde ızgarasıyla. */

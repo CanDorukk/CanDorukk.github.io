@@ -48,13 +48,14 @@ test("masaüstü sol menü: açılır gruplar, klavye, Esc, sabit kalır ve kaya
   await expect(page.getByRole("button", { name: "Menüyü aç" })).toBeVisible();
 });
 
-test("ilan yokken: ana sayfada ilan bölümü ve arama kutusu yok, kategoriler duruyor", async ({
+test("ilan varken: ana sayfada satılık makineler bölümü ürüne bağlanır, kategoriler duruyor", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page.getByRole("search")).toHaveCount(0);
-  await expect(page.getByText("Satılık ve kiralık makineler")).toHaveCount(0);
-  await expect(page.getByText(/\d+ ilan →/)).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Satılık makineler" })).toBeVisible();
+  await expect(
+    page.locator('main a[href="/urunler/kalmar-drs4531-s5-reach-stacker/"]').first(),
+  ).toBeVisible();
   await expect(page.getByRole("link", { name: "Reach Stacker" }).first()).toBeVisible();
 });
 
@@ -92,30 +93,35 @@ test("mobil menü açılır, bağlantı ile gezinir", async ({ page }) => {
 });
 
 for (const width of [375, 1440])
-  test(`katalog ilan yokken (${width}px): mesaj, iletişim bağlantısı, kategoriler; filtre ve sayı yok`, async ({
+  test(`katalog (${width}px): ilan çok kategoride listelenir, boş kategoride mesaj ve iletişim`, async ({
     page,
   }) => {
     const errors = collectErrors(page);
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ["/urunler/", "/urunler/kategori/reach-stacker/"]) {
+    const product = 'main a[href="/urunler/kalmar-drs4531-s5-reach-stacker/"]';
+    for (const path of [
+      "/urunler/",
+      "/urunler/kategori/reach-stacker/",
+      "/urunler/kategori/dolu-konteyner-makineleri/",
+      "/urunler/kategori/ikinci-el-ekipmanlar/",
+    ]) {
       await page.goto(path);
-      const msg = page.getByText(
-        "Şu anda yayında satılık veya kiralık makine ilanımız bulunmamaktadır. Detaylı bilgi ve talepleriniz için bizimle iletişime geçebilirsiniz.",
-      );
-      await expect(msg).toBeVisible();
-      await expect(page.getByRole("searchbox")).toHaveCount(0);
-      await expect(page.getByRole("combobox")).toHaveCount(0);
-      await expect(page.getByText(/ilan listeleniyor/)).toHaveCount(0);
-      await expect(page.locator("table, main ul")).toHaveCount(0);
-      const box = (await msg.boundingBox())!;
-      expect(box.x + box.width).toBeLessThanOrEqual(width);
+      await expect(page.locator(`${product} >> visible=true`).first(), path).toBeVisible();
+      await expect(page.getByText("1 ilan listeleniyor")).toBeVisible();
     }
+    await page.goto("/urunler/kategori/bos-konteyner-makineleri/");
+    const msg = page.getByText("Bu kategoride şu anda yayında ilan bulunmuyor", { exact: false });
+    await expect(msg).toBeVisible();
+    await expect(page.getByRole("searchbox")).toHaveCount(0);
+    await expect(page.getByText(/ilan listeleniyor/)).toHaveCount(0);
+    const box = (await msg.boundingBox())!;
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
     await page
       .getByRole("navigation", { name: "Kategoriler" })
       .getByRole("link", { name: "Terminal Traktörleri" })
       .click();
     await expect(page).toHaveURL(/\/urunler\/kategori\/terminal-traktorleri\/$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Terminal Traktörleri");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Kalmar Terminal Traktörleri");
     await page.getByRole("link", { name: "İletişime geçin →" }).click();
     await expect(page).toHaveURL(/\/iletisim\/$/);
     expect(errors).toEqual([]);
@@ -143,7 +149,7 @@ test("iletişim: gerçek telefon ve e-posta bağlantıları, WhatsApp aktif", as
 test("firma adı ve logo: menü, mobil üst çubuk, footer", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await expect(page).toHaveTitle(/KG İş ve İstif Makineleri/);
+  await expect(page).toHaveTitle(/– KG$/);
   await expect(page.locator("aside").getByRole("link").first()).toHaveAccessibleName(
     "KG İş ve İstif Makineleri",
   );
@@ -324,4 +330,44 @@ test("ana sayfa hero: müşteri fotoğrafı, eski lisanssız görsel yok", async
     /spreader-teknik-calisma/,
   );
   expect((await request.get("/images/hero.jpg")).status()).toBe(404);
+});
+
+test("iletişim formu: e-posta FormSubmit ile doğrudan gönderilir, hata olursa mailto açılır", async ({
+  page,
+}) => {
+  const bodies: Record<string, string>[] = [];
+  let fail = false;
+  await page.route("https://formsubmit.co/**", async (route) => {
+    bodies.push(route.request().postDataJSON());
+    expect(route.request().url()).toBe("https://formsubmit.co/ajax/koraygulec002%40gmail.com");
+    await route.fulfill(
+      fail
+        ? { status: 500, body: "{}" }
+        : { json: { success: "true", message: "The form was submitted successfully." } },
+    );
+  });
+  await page.goto("/iletisim/?hizmet=teknik-servis");
+  const form = page.locator("form");
+  await form.getByLabel("Ad Soyad").fill("Test Kişi");
+  await form.getByLabel("E-posta").fill("test@example.com");
+  await form.getByLabel("Mesajınız").fill("Spreader arızası");
+  await form.getByRole("checkbox").check();
+  await form.getByRole("button", { name: /E-posta ile Gönder/ }).click();
+  await expect(form.getByRole("status")).toContainText("Talebiniz bize iletildi");
+  expect(bodies[0]).toMatchObject({
+    "Ad Soyad": "Test Kişi",
+    "E-posta": "test@example.com",
+    _replyto: "test@example.com",
+    Konu: "Teknik Servis ve Tamir",
+    _honey: "",
+  });
+  await expect(form.getByLabel("Ad Soyad")).toHaveValue("");
+
+  // Hata: ziyaretçinin e-posta uygulaması (mailto) yedek olarak açılır
+  fail = true;
+  await form.getByLabel("Ad Soyad").fill("Test Kişi");
+  await form.getByLabel("Mesajınız").fill("Tekrar");
+  await form.getByRole("checkbox").check();
+  await form.getByRole("button", { name: /E-posta ile Gönder/ }).click();
+  await expect(form.getByRole("alert")).toContainText("otomatik gönderilemedi");
 });

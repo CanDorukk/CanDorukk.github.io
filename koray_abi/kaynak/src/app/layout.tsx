@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Footer } from "@/components/layout/Footer";
 import { MobileNav, SideNav } from "@/components/layout/Navigation";
-import { services } from "@/data/services";
+import { listedServices as services } from "@/data/services";
 import { site } from "@/data/site";
 import { categories } from "@/data/categories";
 import { env } from "@/lib/env";

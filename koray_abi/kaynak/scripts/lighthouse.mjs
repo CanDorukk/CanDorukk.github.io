@@ -10,10 +10,11 @@ const base = `http://localhost:${PORT}`;
 const pages = [
   "/",
   "/urunler/",
-  "/urunler/reach-stacker-drg450/",
+  "/urunler/kategori/reach-stacker/",
   "/hizmetler/revizyon/",
   "/galeri/",
   "/iletisim/",
+  "/urunler/kalmar-drs4531-s5-reach-stacker/",
 ];
 const shell = process.platform === "win32";
 mkdirSync("lighthouse", { recursive: true });

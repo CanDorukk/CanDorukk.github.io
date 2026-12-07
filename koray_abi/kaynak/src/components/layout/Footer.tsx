@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PhoneText } from "@/components/contact/PhoneText";
-import { services } from "@/data/services";
+import { listedServices as services } from "@/data/services";
 import { site } from "@/data/site";
 import { contactEnabled } from "@/lib/contact";
 import { routes } from "@/lib/routes";
@@ -36,6 +36,9 @@ export function Footer() {
           </Link>
           <Link href={routes.category("ikinci-el-ekipmanlar")} className={link}>
             İkinci El
+          </Link>
+          <Link href={routes.kalmar} className={link}>
+            Kalmar Makineleri
           </Link>
           <Link href={routes.gallery} className={link}>
             Galeri

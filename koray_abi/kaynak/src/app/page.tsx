@@ -4,14 +4,13 @@ import { Hero } from "@/components/sections/Hero";
 import { Listings } from "@/components/sections/Listings";
 import { ServicesBlock } from "@/components/sections/ServicesBlock";
 import { VideoStrip } from "@/components/sections/VideoStrip";
-import { site } from "@/data/site";
 import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { seo } from "@/data/seo";
 
 export const metadata = {
-  ...pageMetadata({ description: seo.home.description, path: routes.home }),
-  title: { absolute: `${seo.home.title} | ${site.brand.full}` },
+  ...pageMetadata({ title: seo.home.title, description: seo.home.description, path: routes.home }),
+  title: { absolute: seo.home.title },
 };
 
 /** Bölüm sırası Demo 6 ile aynı. */
