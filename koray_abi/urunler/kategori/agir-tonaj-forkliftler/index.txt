@@ -1,7 +1,7 @@
 1:"$Sreact.fragment"
 e:"/koray_abi/_next/static/chunks/2d1spmkv44ege.js"
 f:I[68027,["$e"],"default",1]
-:HL["/koray_abi/_next/static/chunks/0wl7ug2vs75_6.css","style"]
+:HL["/koray_abi/_next/static/chunks/2s1cj_kozlxn2.css","style"]
 :HL["/koray_abi/fonts/saira-400-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/koray_abi/fonts/saira-500-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/koray_abi/fonts/saira-condensed-700-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -10,7 +10,7 @@ b:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Lc","p":false,"v":null}}]]
 9:[["children",{"s":{"n":"slug","t":"d","k":"agir-tonaj-forkliftler","s":[]},"h":131584,"d":{"r":"$La","p":false,"v":"$6"},"c":"$Qb"}]]
 7:[["children",{"s":"kategori","h":262656,"d":{"r":"$L8","p":false,"v":"$6"},"c":"$Q9"}]]
 4:[["children",{"s":"urunler","h":262656,"d":{"r":"$L5","p":false,"v":"$6"},"c":"$Q7"}]]
-0:{"P":null,"c":["","urunler","kategori","agir-tonaj-forkliftler",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/koray_abi/_next/static/chunks/0wl7ug2vs75_6.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/koray_abi/_next/static/chunks/2d1spmkv44ege.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"tr","children":[["$","head",null,{"children":[[["$","link","saira-400-latin",{"rel":"preload","href":"/koray_abi/fonts/saira-400-latin.woff2","as":"font","type":"font/woff2","crossOrigin":""}],["$","link","saira-500-latin",{"rel":"preload","href":"/koray_abi/fonts/saira-500-latin.woff2","as":"font","type":"font/woff2","crossOrigin":""}],["$","link","saira-condensed-700-latin",{"rel":"preload","href":"/koray_abi/fonts/saira-condensed-700-latin.woff2","as":"font","type":"font/woff2","crossOrigin":""}]],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],"$L3"]}]]}],"p":false,"v":null},"c":"$Q4"},"h":{"r":"$Ld","p":false,"v":null}},"m":"$undefined","G":["$f",["$L10"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"7m82n4p2KDP-AetHP4zJH"}
+0:{"P":null,"c":["","urunler","kategori","agir-tonaj-forkliftler",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/koray_abi/_next/static/chunks/2s1cj_kozlxn2.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/koray_abi/_next/static/chunks/2d1spmkv44ege.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"tr","children":[["$","head",null,{"children":[[["$","link","saira-400-latin",{"rel":"preload","href":"/koray_abi/fonts/saira-400-latin.woff2","as":"font","type":"font/woff2","crossOrigin":""}],["$","link","saira-500-latin",{"rel":"preload","href":"/koray_abi/fonts/saira-500-latin.woff2","as":"font","type":"font/woff2","crossOrigin":""}],["$","link","saira-condensed-700-latin",{"rel":"preload","href":"/koray_abi/fonts/saira-condensed-700-latin.woff2","as":"font","type":"font/woff2","crossOrigin":""}]],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],"$L3"]}]]}],"p":false,"v":null},"c":"$Q4"},"h":{"r":"$Ld","p":false,"v":null}},"m":"$undefined","G":["$f",["$L10"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"P7HePvrM_7ezKPbmIa2EH"}
 11:I[28127,["$e"],"SideNav"]
 12:I[28127,["$e"],"MobileNav"]
 13:I[39756,["$e"],"default"]
@@ -29,7 +29,7 @@ b:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Lc","p":false,"v":null}}]]
 a:["$","$1","c",{"children":[null,["$","$L13",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L14",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
 c:["$","$1","c",{"children":["$L1e",[["$","script","script-0",{"src":"/koray_abi/_next/static/chunks/3l3up2edvldsg.js","async":true,"nonce":"$undefined"}]],["$","$L1f",null,{"children":["$","$20",null,{"name":"Next.MetadataOutlet","children":"$@21"}]}]]}]
 d:["$","$1","h",{"children":[null,["$","$L23",null,{"children":"$L24"}],["$","$L26",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":"$L27"}]}],null]}],null]}]
-10:["$","link","0",{"rel":"stylesheet","href":"/koray_abi/_next/static/chunks/0wl7ug2vs75_6.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+10:["$","link","0",{"rel":"stylesheet","href":"/koray_abi/_next/static/chunks/2s1cj_kozlxn2.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
 6:C
 17:["$","$L16","kiralama",{"href":"/hizmetler/kiralama/","className":"block text-fg-3 hover:text-white","children":"Makine Kiralama"}]
 18:["$","$L16","yedek-parca",{"href":"/hizmetler/yedek-parca/","className":"block text-fg-3 hover:text-white","children":"Yedek Parçalar"}]
