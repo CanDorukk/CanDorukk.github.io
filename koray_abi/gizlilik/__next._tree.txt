@@ -4,4 +4,4 @@
 :HL["/koray_abi/fonts/saira-condensed-700-latin.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"gizlilik","h":64,"c":"$Q2"}]]
-0:{"b":"P7HePvrM_7ezKPbmIa2EH","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"3SIMAaKmT2JYeh3fexpHM","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

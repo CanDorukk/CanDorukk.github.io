@@ -10,11 +10,9 @@ import {
 } from "@/data/contact";
 import {
   buildQuoteMessage,
-  buildQuoteSubject,
   contactEnabled,
   formSubmitPayload,
   formSubmitUrl,
-  mailtoHref,
   whatsappHref,
 } from "@/lib/contact";
 import { routes } from "@/lib/routes";
@@ -29,11 +27,15 @@ const input =
 const btn =
   "cursor-pointer border-0 p-3.5 font-semibold disabled:cursor-not-allowed disabled:opacity-50";
 
+/** FormSubmit yanıtı bu süreyi aşarsa istek kesilir; ziyaretçi tekrar deneyebilir. */
+const SEND_TIMEOUT_MS = 30_000;
+
 const requestFromParam: Record<string, RequestTypeKey> = { satis: "satis", kiralama: "kiralama" };
 
 /**
  * Demo 6 teklif formu. "E-posta ile Gönder" talebi FormSubmit üzerinden doğrudan firmanın
- * e-posta adresine iletir; hata olursa ziyaretçinin e-posta uygulamasında hazır mesaj açılır.
+ * e-posta adresine iletir. Gönderilemezse (hata, zaman aşımı, form aktive edilmemiş) Türkçe hata
+ * mesajı gösterilir, form verileri korunur ve tekrar denenebilir; e-posta uygulaması açılmaz.
  * "WhatsApp ile Gönder" WhatsApp'ta hazır mesaj açar. Sitenin kendi sunucusu veri saklamaz.
  */
 export function QuoteForm({ products, services }: { products: Ref[]; services: Ref[] }) {
@@ -81,22 +83,24 @@ export function QuoteForm({ products, services }: { products: Ref[]; services: R
       machine: val("machine"),
       message: val("message"),
     };
-    const body = buildQuoteMessage(input);
     if (channel === "whatsapp") {
-      const href = whatsappHref(body);
+      const href = whatsappHref(buildQuoteMessage(input));
       if (href) window.open(href, "_blank", "noopener,noreferrer");
       return;
     }
-    const mailto = mailtoHref(buildQuoteSubject(input), body);
     const url = formSubmitUrl();
     if (!url) return;
     setStatus("sending");
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), SEND_TIMEOUT_MS);
     try {
       const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(formSubmitPayload(input, val("_honey"))),
+        signal: controller.signal,
       });
+      // FormSubmit hata durumunda da HTTP 200 dönebilir; asıl sonuç gövdedeki "success" alanıdır.
       const data = (await res.json().catch(() => ({}))) as { success?: string | boolean };
       if (!res.ok || String(data.success) !== "true") throw new Error("gönderilemedi");
       setStatus("sent");
@@ -104,9 +108,11 @@ export function QuoteForm({ products, services }: { products: Ref[]; services: R
       setSubjectCleared(true);
       setReqOverride("");
     } catch {
+      // Form verileri korunur; ziyaretçi tekrar gönderebilir.
       setStatus("idle");
-      setError(t.sendFailed);
-      if (mailto) window.location.href = mailto;
+      setError(controller.signal.aborted ? t.sendTimeout : t.sendFailed);
+    } finally {
+      window.clearTimeout(timer);
     }
   }
 

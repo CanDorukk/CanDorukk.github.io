@@ -332,27 +332,47 @@ test("ana sayfa hero: müşteri fotoğrafı, eski lisanssız görsel yok", async
   expect((await request.get("/images/hero.jpg")).status()).toBe(404);
 });
 
-test("iletişim formu: e-posta FormSubmit ile doğrudan gönderilir, hata olursa mailto açılır", async ({
+test("iletişim formu: e-posta FormSubmit ile doğrudan gönderilir, mailto hiç açılmaz", async ({
   page,
 }) => {
   const bodies: Record<string, string>[] = [];
-  let fail = false;
+  let mode: "ok" | "activation" | "server" | "network" | "hang" = "ok";
+  const mailtoRequests: string[] = [];
+  page.on("request", (r) => {
+    if (r.url().startsWith("mailto:")) mailtoRequests.push(r.url());
+  });
   await page.route("https://formsubmit.co/**", async (route) => {
     bodies.push(route.request().postDataJSON());
     expect(route.request().url()).toBe("https://formsubmit.co/ajax/koraygulec002%40gmail.com");
-    await route.fulfill(
-      fail
-        ? { status: 500, body: "{}" }
-        : { json: { success: "true", message: "The form was submitted successfully." } },
-    );
+    if (mode === "ok")
+      return route.fulfill({
+        json: { success: "true", message: "The form was submitted successfully." },
+      });
+    // Aktive edilmemiş form: FormSubmit HTTP 200 + text/html içinde success:"false" döner
+    if (mode === "activation")
+      return route.fulfill({
+        status: 200,
+        contentType: "text/html; charset=UTF-8",
+        body: JSON.stringify({ success: "false", message: "This form needs Activation." }),
+      });
+    if (mode === "server") return route.fulfill({ status: 500, body: "{}" });
+    if (mode === "network") return route.abort("failed");
+    // "hang": yanıt hiç gelmez; formun zaman aşımı devreye girer
   });
+  await page.clock.install();
   await page.goto("/iletisim/?hizmet=teknik-servis");
   const form = page.locator("form");
-  await form.getByLabel("Ad Soyad").fill("Test Kişi");
-  await form.getByLabel("E-posta").fill("test@example.com");
-  await form.getByLabel("Mesajınız").fill("Spreader arızası");
-  await form.getByRole("checkbox").check();
-  await form.getByRole("button", { name: /E-posta ile Gönder/ }).click();
+  const send = form.getByRole("button", { name: /E-posta ile Gönder|Gönderiliyor/ });
+  const fill = async (msg: string) => {
+    await form.getByLabel("Ad Soyad").fill("Test Kişi");
+    await form.getByLabel("E-posta").fill("test@example.com");
+    await form.getByLabel("Mesajınız").fill(msg);
+    await form.getByRole("checkbox").check();
+  };
+
+  // Başarı: Türkçe onay mesajı, form temizlenir
+  await fill("Spreader arızası");
+  await send.click();
   await expect(form.getByRole("status")).toContainText("Talebiniz bize iletildi");
   expect(bodies[0]).toMatchObject({
     "Ad Soyad": "Test Kişi",
@@ -362,12 +382,38 @@ test("iletişim formu: e-posta FormSubmit ile doğrudan gönderilir, hata olursa
     _honey: "",
   });
   await expect(form.getByLabel("Ad Soyad")).toHaveValue("");
+  await expect(form.getByRole("checkbox")).not.toBeChecked();
 
-  // Hata: ziyaretçinin e-posta uygulaması (mailto) yedek olarak açılır
-  fail = true;
-  await form.getByLabel("Ad Soyad").fill("Test Kişi");
-  await form.getByLabel("Mesajınız").fill("Tekrar");
-  await form.getByRole("checkbox").check();
-  await form.getByRole("button", { name: /E-posta ile Gönder/ }).click();
-  await expect(form.getByRole("alert")).toContainText("otomatik gönderilemedi");
+  // Hatalar: Türkçe hata mesajı, form verileri korunur, buton tekrar kullanılabilir
+  for (const m of ["activation", "server", "network"] as const) {
+    mode = m;
+    await fill(`Tekrar ${m}`);
+    await send.click();
+    await expect(form.getByRole("alert")).toContainText("gönderilemedi");
+    await expect(form.getByRole("status")).toHaveCount(0);
+    await expect(form.getByLabel("Ad Soyad")).toHaveValue("Test Kişi");
+    await expect(form.getByLabel("Mesajınız")).toHaveValue(`Tekrar ${m}`);
+    await expect(form.getByRole("checkbox")).toBeChecked();
+    await expect(send).toBeEnabled();
+    await expect(send).toHaveText(/E-posta ile Gönder/);
+  }
+
+  // Zaman aşımı: gönderim sürerken buton kilitli; 30 sn sonra hata mesajı ve buton yeniden aktif
+  mode = "hang";
+  await send.click();
+  await expect(send).toBeDisabled();
+  await expect(send).toHaveText(/Gönderiliyor/);
+  await page.clock.fastForward(31_000);
+  await expect(form.getByRole("alert")).toContainText("zaman aşımına uğradı");
+  await expect(send).toBeEnabled();
+  await expect(form.getByLabel("Mesajınız")).toHaveValue("Tekrar network");
+
+  // Tekrar gönderim başarılı olur
+  mode = "ok";
+  await send.click();
+  await expect(form.getByRole("status")).toContainText("Talebiniz bize iletildi");
+  await expect(form.getByRole("alert")).toHaveCount(0);
+
+  expect(page.url()).toContain("/iletisim/");
+  expect(mailtoRequests).toEqual([]);
 });

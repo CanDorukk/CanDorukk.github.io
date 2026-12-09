@@ -218,7 +218,7 @@ Galeri düzeltmesi:
 | Yayın build'i + `test:release` | Geçti |
 | `test:release` yeni kontrolleri | Ürün sayfası ve Product verisinde fiyat yok; taslak yayında değil; ham fotoğraf klasörü yayında değil; boş kategori mesajı var; Spreader ve Kalmar'a footer bağlantısı var; "yetkili servis/bayi, garanti, stokta, yedek makine, bakım dahil" hiçbir sayfada yok |
 | GitHub Pages build'i (`build:pages`) | Başarılı (push edilmedi) |
-| Mail entegrasyonu | FormSubmit isteği, başarı mesajı, hata durumunda mailto yedeği ve CSP `connect-src formsubmit.co` testlerde doğrulandı |
+| Mail entegrasyonu | FormSubmit isteği, başarı mesajı, hata ve zaman aşımı (30 sn) durumunda form verilerini koruyan Türkçe hata mesajı (mailto yedeği 2026-12-09’da kaldırıldı) ve CSP `connect-src formsubmit.co` testlerde doğrulandı |
 
 ### Lighthouse (yerel, yayın build'i)
 
@@ -311,4 +311,4 @@ Galeri düzeltmesi:
 | Canlıda sorun | cPanel'de yüklemeden önce alınan `public_html` yedeği geri yüklenir; ya da `koray_abi_yedekler\canli-build_pre-seo-v1_*.zip` (Faz öncesi canlı) açılır |
 | Belirli bir aşamaya dönmek | Kaynak etiketleri hazır: `pre-seo-v1`, `seo-faz-1a`; Faz 1B `4ba8fbf`, form `6413331`. İlgili commit'ten `build:release` alınır |
 | İlan kaldırılmalı | `src/data/products.ts` → `published: false` (veya satıldıysa `sale: "sold"`), yayın build'i, yükleme |
-| Form sorunu | FormSubmit çalışmazsa form kendiliğinden ziyaretçinin e-posta uygulamasını açar (mailto yedeği); WhatsApp ve telefon etkilenmez |
+| Form sorunu | FormSubmit çalışmazsa (ör. form aktive edilmemiş: HTTP 200 + `success:"false"`, yanıt ~70 sn) form Türkçe hata mesajı gösterir, veriler korunur; e-posta uygulaması açılmaz. WhatsApp ve telefon etkilenmez |

@@ -40,7 +40,9 @@ export const contactPage = {
     sending: "Gönderiliyor…",
     sent: "Talebiniz bize iletildi. En kısa sürede sizinle iletişime geçeceğiz.",
     sendFailed:
-      "Talebiniz şu anda otomatik gönderilemedi; e-posta uygulamanızda hazır mesaj olarak açılıyor. Telefon veya WhatsApp ile de ulaşabilirsiniz.",
+      "Talebiniz şu anda gönderilemedi. Bilgileriniz formda duruyor; lütfen biraz sonra tekrar deneyin veya bize telefon ya da WhatsApp ile ulaşın.",
+    sendTimeout:
+      "Gönderim zaman aşımına uğradı. Bilgileriniz formda duruyor; lütfen tekrar deneyin veya bize telefon ya da WhatsApp ile ulaşın.",
     howItWorks:
       "E-posta ile Gönder'e bastığınızda talebiniz doğrudan e-posta adresimize iletilir; WhatsApp ile Gönder ise WhatsApp'ta hazır mesaj açar. Bilgileriniz bu sitede saklanmaz.",
     disabled:

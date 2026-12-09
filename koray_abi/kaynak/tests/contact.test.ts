@@ -104,3 +104,13 @@ describe("FormSubmit", () => {
     expect(formSubmitPayload({ name: "A" })).not.toHaveProperty("_replyto");
   });
 });
+
+describe("teklif formu", () => {
+  it("e-posta gönderiminde mailto yedeği yok; istek zaman aşımıyla sınırlı", async () => {
+    const { readFileSync } = await import("node:fs");
+    const src = readFileSync("src/components/contact/QuoteForm.tsx", "utf8");
+    expect(src).not.toMatch(/mailto|window\.location/);
+    expect(src).toMatch(/AbortController/);
+    expect(src).toMatch(/signal: controller\.signal/);
+  });
+});
