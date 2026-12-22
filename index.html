@@ -1,991 +1,780 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Semahattin Can Doruk — Software Developer</title>
-<meta name="description" content="Semahattin Can Doruk — Software Developer (Flutter · C# · Embedded Systems). From mobile apps to the embedded boards underneath them: a story told in five chapters."/>
-<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)"/>
-<meta name="theme-color" content="#0c0b09" media="(prefers-color-scheme: dark)"/>
-<link rel="canonical" href="https://candorukk.github.io/"/>
-<meta property="og:title" content="Semahattin Can Doruk — Software Developer"/>
-<meta property="og:description" content="Screen to circuit — mobile, desktop, web, and embedded systems, told as one story."/>
-<meta property="og:type" content="website"/>
-<meta property="og:url" content="https://candorukk.github.io/"/>
-<meta property="og:image" content="https://candorukk.github.io/assets/img/hero.png"/>
+<meta name="description" content="Semahattin Can Doruk — Software Developer building mobile, web and industrial software: Flutter, ASP.NET Core, Next.js, C# / WPF and ESP32. Projects, experience and CV.">
+<meta name="author" content="Semahattin Can Doruk">
+<link rel="canonical" href="https://candorukk.github.io/">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0b09" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Semahattin Can Doruk — Software Developer">
+<meta property="og:description" content="Mobile, web and industrial software: projects, experience and CV.">
+<meta property="og:url" content="https://candorukk.github.io/">
+<meta property="og:image" content="https://candorukk.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
 
 <script>
-  // Set theme before paint to avoid flash.
+  // Language and theme are set before first paint to avoid a flash.
   (function () {
-    try {
-      var stored = localStorage.getItem('scd-theme');
-      var dark = stored ? stored === 'dark' : true; // dark by default
-      document.documentElement.classList.toggle('dark', dark);
-    } catch (e) {}
+    var d = document.documentElement, lang, dark;
+    try { lang = localStorage.getItem('scd-lang'); } catch (e) {}
+    if (lang !== 'tr' && lang !== 'en') {
+      var nl = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+      lang = /^tr\b/i.test(nl) ? 'tr' : 'en';
+    }
+    d.lang = lang;
+    try { dark = localStorage.getItem('scd-theme'); } catch (e) {}
+    d.classList.toggle('dark', dark ? dark === 'dark' : !(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches));
   })();
 </script>
 
-<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
 
-<script id="tailwind-config">
-tailwind.config = {
-  darkMode: "class",
-  theme: {
-    extend: {
-      colors: {
-        bg: "var(--bg)",
-        surface: "var(--surface)",
-        line: "var(--line)",
-        ink: "var(--ink)",
-        muted: "var(--muted)",
-        accent: "var(--accent)",
-        "accent-ink": "var(--accent-ink)"
-      },
-      fontFamily: {
-        sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Arial", "sans-serif"],
-        display: ["Fraunces", "ui-serif", "Georgia", "serif"],
-        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"]
-      },
-      maxWidth: { content: "1180px" }
-    }
-  }
-};
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Semahattin Can Doruk",
+  "jobTitle": "Software Developer",
+  "url": "https://candorukk.github.io/",
+  "sameAs": ["https://github.com/CanDorukk", "https://www.linkedin.com/in/candorukk"],
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Muş Alparslan University" },
+  "knowsLanguage": ["tr", "en"],
+  "knowsAbout": ["Flutter", "ASP.NET Core", "Next.js", "PostgreSQL", "C#", "WPF", "ESP32", "ROS"]
+}
 </script>
-
-<style>
-  :root {
-    --bg: #f7f5f0;
-    --surface: #ffffff;
-    --line: #e6e1d6;
-    --ink: #18150f;
-    --muted: #6b6255;
-    --accent: #d1560d;
-    --accent-ink: #fff8f0;
-  }
-  html.dark {
-    --bg: #0c0b09;
-    --surface: #15130f;
-    --line: #2a2620;
-    --ink: #f4efe4;
-    --muted: #a49a89;
-    --accent: #ff8a3d;
-    --accent-ink: #0c0b09;
-  }
-
-  html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--ink); }
-  ::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
-
-  /* Faint circuit-board texture used behind the hero and section dividers */
-  .circuit-bg {
-    background-image:
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 42px 42px;
-    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 85%);
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 85%);
-    opacity: .55;
-  }
-
-  .kicker { font-family: 'JetBrains Mono', monospace; letter-spacing: .06em; }
-
-  .link-underline {
-    background-image: linear-gradient(var(--accent), var(--accent));
-    background-size: 0% 1px;
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    transition: background-size 0.3s ease;
-  }
-  .link-underline:hover { background-size: 100% 1px; }
-
-  .card { transition: border-color 0.25s ease, transform 0.25s ease; }
-  .card:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); transform: translateY(-3px); }
-
-  .chip {
-    border: 1px solid var(--line);
-    color: var(--muted);
-    padding: 3px 10px;
-    border-radius: 9999px;
-    font-size: 13px;
-    white-space: nowrap;
-  }
-
-  .filter-btn {
-    padding: 5px 14px; border-radius: 9999px; border: 1px solid var(--line);
-    font-size: 13px; color: var(--muted);
-    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-  }
-  .filter-btn:hover { color: var(--ink); }
-  .filter-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .hide { display: none !important; }
-
-  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
-  .reveal.visible { opacity: 1; transform: none; }
-
-  /* Chapter rail (desktop) */
-  #chapter-rail { position: fixed; left: 22px; top: 50%; transform: translateY(-50%); z-index: 40; }
-  #chapter-rail ol { display: flex; flex-direction: column; gap: 18px; align-items: center; }
-  #chapter-rail button {
-    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted);
-    width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
-    border-radius: 9999px; border: 1px solid transparent; transition: all .25s ease;
-  }
-  #chapter-rail button:hover { color: var(--ink); }
-  #chapter-rail button.active { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
-  #chapter-rail .rail-line { width: 1px; height: 34px; background: var(--line); margin: -8px auto; }
-  /* Üzerine gelince numaranın yanından kayarak açılan bölüm adı */
-  #chapter-rail li { position: relative; }
-  #chapter-rail:hover { padding-right: 150px; }
-  #chapter-rail .rail-label {
-    position: absolute; left: 38px; top: 50%;
-    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .04em; white-space: nowrap;
-    color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 9999px;
-    padding: 5px 12px 5px 10px; box-shadow: 0 6px 18px rgba(0,0,0,.08);
-    opacity: 0; pointer-events: none;
-    transform: translate(-10px, -50%);
-    clip-path: inset(0 100% 0 0 round 9999px);
-    transition: opacity .2s ease, transform .35s cubic-bezier(.2,.8,.2,1), clip-path .4s cubic-bezier(.2,.8,.2,1);
-  }
-  #chapter-rail .rail-label::before {
-    content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 9999px;
-    background: var(--accent); vertical-align: 1px; transform: scale(0); transition: transform .3s ease .12s;
-  }
-  #chapter-rail:hover .rail-label,
-  #chapter-rail:focus-within .rail-label {
-    opacity: 1; transform: translate(0, -50%); clip-path: inset(0 0 0 0 round 9999px);
-    transition-delay: calc(var(--i, 0) * 45ms);
-  }
-  #chapter-rail:hover .rail-label::before,
-  #chapter-rail:focus-within .rail-label::before { transform: scale(1); transition-delay: calc(var(--i, 0) * 45ms + .12s); }
-  /* Üzerinde durulan bölüm ve şu an bulunulan bölüm belirgin */
-  #chapter-rail li:hover .rail-label { border-color: var(--accent); }
-  #chapter-rail button.active + .rail-label { color: var(--accent); }
-
-  /* Scroll progress */
-  #scroll-progress { position: fixed; top: 0; left: 0; height: 2px; background: var(--accent); z-index: 60; width: 0%; }
-
-  /* Marquee stats belt */
-  .marquee { overflow: hidden; white-space: nowrap; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .marquee-track { display: inline-flex; animation: marquee 32s linear infinite; }
-  .marquee:hover .marquee-track { animation-play-state: paused; }
-  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-  /* Timeline rail */
-  .tl-line { position: relative; }
-  .tl-line::before {
-    content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 1px;
-    background: var(--line);
-  }
-  .tl-dot {
-    position: absolute; left: 0; top: 6px; width: 11px; height: 11px; border-radius: 9999px;
-    background: var(--bg); border: 2px solid var(--accent);
-  }
-
-  #mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
-  #mobile-menu.open { max-height: 640px; }
-
-  #cv-modal { display: none; position: fixed; inset: 0; z-index: 100; align-items: center; justify-content: center; padding: 20px; background: color-mix(in srgb, var(--ink) 45%, transparent); backdrop-filter: blur(4px); }
-  #cv-modal.open { display: flex; }
-
-  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9999px; overflow: hidden; }
-  .seg button { padding: 5px 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); }
-  .seg button.active { background: var(--ink); color: var(--bg); }
-
-  ::-webkit-scrollbar { width: 9px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 5px; }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .reveal { opacity: 1; transform: none; transition: none; }
-    .marquee-track { animation: none; }
-    #chapter-rail .rail-label, #chapter-rail .rail-label::before { transition: opacity .15s linear; transform: translate(0, -50%); clip-path: none; }
-    #chapter-rail .rail-label::before { transform: none; }
-  }
-
-  @media (max-width: 1023px) {
-    #chapter-rail { display: none; }
-  }
-</style>
 </head>
-<body class="font-sans antialiased selection:bg-accent/25">
+<body>
 
-<div id="scroll-progress"></div>
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path class="icon-fill" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path class="icon-fill" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 3.5v17l14-8.5-14-8.5Z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4M10 10h4v4h-4z"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11Z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h4l3-7 4 14 3-7h6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+</svg>
 
-<!-- Chapter rail (desktop only) -->
-<nav id="chapter-rail" aria-label="Chapters">
-  <ol>
-    <li><button type="button" data-rail="top" aria-label="About">00</button><span class="rail-label" aria-hidden="true" style="--i:0" data-i18n="nav.about">About</span></li>
-    <li class="rail-line"></li>
-    <li><button type="button" data-rail="story" aria-label="Background">01</button><span class="rail-label" aria-hidden="true" style="--i:1" data-i18n="nav.story">Background</span></li>
-    <li class="rail-line"></li>
-    <li><button type="button" data-rail="craft" aria-label="Skills">02</button><span class="rail-label" aria-hidden="true" style="--i:2" data-i18n="nav.craft">Skills</span></li>
-    <li class="rail-line"></li>
-    <li><button type="button" data-rail="work" aria-label="Projects">03</button><span class="rail-label" aria-hidden="true" style="--i:3" data-i18n="work.title">Projects</span></li>
-    <li class="rail-line"></li>
-    <li><button type="button" data-rail="journey" aria-label="Experience">04</button><span class="rail-label" aria-hidden="true" style="--i:4" data-i18n="nav.journey">Experience</span></li>
-    <li class="rail-line"></li>
-    <li><button type="button" data-rail="contact" aria-label="Contact">05</button><span class="rail-label" aria-hidden="true" style="--i:5" data-i18n="nav.contact">Contact</span></li>
-  </ol>
-</nav>
+<a class="skip-link" href="#main"><span data-l="en">Skip to content</span><span data-l="tr">İçeriğe geç</span></a>
 
-<!-- Top bar -->
-<header class="fixed top-0 inset-x-0 z-50 bg-bg/80 backdrop-blur border-b border-line">
-  <div class="max-w-content mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
-    <a href="#top" class="font-display font-semibold tracking-tight text-[16px]">Can Doruk</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="brand">Can Doruk</a>
 
-    <div class="hidden md:flex items-center gap-6 text-sm text-muted">
-      <div class="seg" role="group" aria-label="Language">
-        <button type="button" data-lang="tr">TR</button>
-        <button type="button" class="active" data-lang="en">EN</button>
+    <nav class="nav" aria-label="Primary">
+      <a href="#projects"><span data-l="en">Projects</span><span data-l="tr">Projeler</span></a>
+      <a href="#experience"><span data-l="en">Experience</span><span data-l="tr">Deneyim</span></a>
+      <a href="#skills"><span data-l="en">Skills</span><span data-l="tr">Yetkinlikler</span></a>
+      <a href="#education"><span data-l="en">Education</span><span data-l="tr">Eğitim</span></a>
+      <a href="#contact"><span data-l="en">Contact</span><span data-l="tr">İletişim</span></a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="seg" role="group" aria-label="Language / Dil">
+        <button type="button" data-set-lang="tr" aria-pressed="false" lang="tr">TR</button>
+        <button type="button" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
       </div>
-      <button type="button" id="theme-toggle" class="text-muted hover:text-ink transition-colors" aria-label="Toggle theme">
-        <span class="material-symbols-outlined text-[20px] align-middle" id="theme-icon">dark_mode</span>
+      <button type="button" class="icon-btn" id="theme-toggle" data-en-aria-label="Switch colour theme" data-tr-aria-label="Renk temasını değiştir" aria-label="Switch colour theme">
+        <svg class="icon" aria-hidden="true"><use href="#i-sun" id="theme-icon"/></svg>
       </button>
-      <div class="relative" id="settings-wrap">
-        <button type="button" id="settings-toggle" class="text-muted hover:text-ink transition-colors" aria-label="Settings" aria-haspopup="true" aria-expanded="false">
-          <span class="material-symbols-outlined text-[20px] align-middle">settings</span>
-        </button>
-        <div id="settings-menu" class="hidden absolute right-0 mt-3 w-56 bg-bg border border-line rounded-xl p-1.5 shadow-lg">
-          <p class="px-3 py-2 text-xs font-mono text-muted" data-i18n="ver.label">Site version</p>
-          <a href="./" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm hover:bg-surface">
-            <span>v.3 <span class="text-muted" data-i18n="ver.current">— this version</span></span>
-            <span class="material-symbols-outlined text-[18px] text-accent">check</span>
-          </a>
-          <a href="v2/" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm hover:bg-surface">
-            <span>v.2 <span class="text-muted" data-i18n="ver.old">— previous site</span></span>
-            <span class="material-symbols-outlined text-[18px] text-muted">arrow_outward</span>
-          </a>
-          <a href="v1/" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm hover:bg-surface">
-            <span>v.1 <span class="text-muted" data-i18n="ver.old">— previous site</span></span>
-            <span class="material-symbols-outlined text-[18px] text-muted">arrow_outward</span>
-          </a>
-        </div>
-      </div>
-      <button type="button" id="resume-btn" class="text-ink border border-line rounded-full px-4 py-1.5 hover:border-accent transition-colors" data-i18n="nav.resume">Résumé</button>
-      <a href="#contact" class="bg-accent text-accent-ink rounded-full px-4 py-1.5 font-medium hover:opacity-90 transition-opacity" data-i18n="nav.contact">Contact</a>
+      <a href="#cv" class="btn btn-sm header-cv" data-open-cv>
+        <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+        <span data-l="en">CV</span><span data-l="tr">CV</span>
+      </a>
+      <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" data-en-aria-label="Menu" data-tr-aria-label="Menü" aria-label="Menu">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu" id="menu-icon"/></svg>
+      </button>
     </div>
-
-    <button id="menu-toggle" class="md:hidden p-2 -mr-2" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
-      <span class="material-symbols-outlined" id="menu-icon">menu</span>
-    </button>
   </div>
 
-  <div id="mobile-menu" class="md:hidden border-t border-line bg-bg">
-    <div class="flex flex-col px-5 py-4 gap-1 text-sm">
-      <a href="#story" data-mobile-link class="py-2.5 flex items-baseline gap-3"><span class="kicker text-accent text-xs">01</span><span data-i18n="nav.story">Background</span></a>
-      <a href="#craft" data-mobile-link class="py-2.5 flex items-baseline gap-3"><span class="kicker text-accent text-xs">02</span><span data-i18n="nav.craft">Skills</span></a>
-      <a href="#work" data-mobile-link class="py-2.5 flex items-baseline gap-3"><span class="kicker text-accent text-xs">03</span><span data-i18n="nav.work">Work</span></a>
-      <a href="#journey" data-mobile-link class="py-2.5 flex items-baseline gap-3"><span class="kicker text-accent text-xs">04</span><span data-i18n="nav.journey">Experience</span></a>
-      <a href="#contact" data-mobile-link class="py-2.5 flex items-baseline gap-3"><span class="kicker text-accent text-xs">05</span><span data-i18n="nav.contact">Contact</span></a>
-      <button type="button" id="resume-btn-mobile" class="text-left text-ink py-2.5" data-i18n="nav.resume">Résumé</button>
-      <a href="v2/" class="text-left text-muted hover:text-ink transition-colors py-2.5"><span data-i18n="ver.old">— previous site</span> (v.2)</a>
-      <a href="v1/" class="text-left text-muted hover:text-ink transition-colors py-2.5"><span data-i18n="ver.old">— previous site</span> (v.1)</a>
-      <div class="flex items-center justify-between pt-3 mt-2 border-t border-line">
-        <div class="seg" role="group" aria-label="Language">
-          <button type="button" data-lang="tr">TR</button>
-          <button type="button" class="active" data-lang="en">EN</button>
-        </div>
-        <button type="button" id="theme-toggle-mobile" class="text-muted" aria-label="Toggle theme">
-          <span class="material-symbols-outlined text-[20px]">contrast</span>
-        </button>
-      </div>
-    </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav class="container" aria-label="Mobile">
+      <a href="#projects" data-close-menu><span data-l="en">Projects</span><span data-l="tr">Projeler</span></a>
+      <a href="#experience" data-close-menu><span data-l="en">Experience</span><span data-l="tr">Deneyim</span></a>
+      <a href="#skills" data-close-menu><span data-l="en">Skills</span><span data-l="tr">Yetkinlikler</span></a>
+      <a href="#education" data-close-menu><span data-l="en">Education</span><span data-l="tr">Eğitim</span></a>
+      <a href="#contact" data-close-menu><span data-l="en">Contact</span><span data-l="tr">İletişim</span></a>
+      <a href="#cv" class="btn btn-primary" data-open-cv data-close-menu>
+        <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+        <span data-l="en">View or download CV</span><span data-l="tr">CV'yi görüntüle veya indir</span>
+      </a>
+    </nav>
   </div>
 </header>
 
-<main id="top" class="pt-16">
+<main id="main">
 
-  <!-- 00 — Hero -->
-  <section class="relative max-w-content mx-auto px-5 md:px-8 pt-6 pb-20 md:pt-8 md:pb-32 overflow-hidden" id="hero">
-    <div class="circuit-bg absolute inset-0 -z-10 pointer-events-none"></div>
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container">
+      <p class="kicker">
+        <span data-l="en">Software Developer · Mobile, Web and Industrial Software</span>
+        <span data-l="tr">Yazılım Geliştirici · Mobil, Web ve Endüstriyel Yazılım</span>
+      </p>
+      <h1>
+        <span data-l="en">I build mobile, web and industrial software.</span>
+        <span data-l="tr">Mobil, web ve endüstriyel yazılım geliştiriyorum.</span>
+      </h1>
+      <p class="lead">
+        <span data-l="en">I'm Semahattin Can Doruk. At ESB I develop the earthquake-safety app ZATU and corporate websites; as a freelancer I build client websites. Before that I worked on an industrial bioreactor control system, an ESP32-based IoT product and autonomous agricultural robots.</span>
+        <span data-l="tr">Ben Semahattin Can Doruk. ESB'de deprem güvenliği uygulaması ZATU'yu ve kurumsal web sitelerini geliştiriyorum; freelance olarak müşteri web siteleri hazırlıyorum. Öncesinde endüstriyel biyoreaktör kontrol sistemi, ESP32 tabanlı bir IoT ürünü ve otonom tarım robotları üzerinde çalıştım.</span>
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary"><span data-l="en">View projects</span><span data-l="tr">Projeleri incele</span></a>
+        <a href="#cv" class="btn" data-open-cv><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span data-l="en">CV</span><span data-l="tr">CV</span></a>
+        <a href="#contact" class="btn"><span data-l="en">Get in touch</span><span data-l="tr">İletişime geç</span></a>
+      </div>
 
-    <p class="kicker text-sm text-accent mb-6" data-i18n="hero.kicker">Software Developer</p>
-
-    <h1 class="font-display font-medium tracking-tight leading-[1.05] text-5xl md:text-7xl max-w-4xl">
-      <span class="block reveal" data-i18n="hero.h1a">Building end-to-end software across</span>
-      <span class="block text-muted reveal" data-i18n="hero.h1b">mobile, desktop, web, and embedded systems.</span>
-    </h1>
-
-    <p class="mt-7 text-lg text-muted max-w-2xl reveal" data-i18n="hero.lead">
-      I design and ship products from UI to hardware — with a focus on system design, multithreading, and reliable hardware–software integration.
-    </p>
-
-    <div class="mt-9 flex flex-wrap gap-3 reveal">
-      <a href="#work" class="bg-ink text-bg rounded-full px-5 py-2.5 text-sm font-medium hover:opacity-90 transition-opacity" data-i18n="hero.ctaWork">View projects</a>
-      <a href="#contact" class="border border-line rounded-full px-5 py-2.5 text-sm font-medium hover:border-accent transition-colors" data-i18n="hero.ctaContact">Get in touch</a>
+      <dl class="facts">
+        <div>
+          <dt><span data-l="en">Currently</span><span data-l="tr">Şu an</span></dt>
+          <dd><span data-l="en">Software Developer at ESB</span><span data-l="tr">ESB'de Yazılım Geliştirici</span></dd>
+        </div>
+        <div>
+          <dt><span data-l="en">Also</span><span data-l="tr">Ayrıca</span></dt>
+          <dd><span data-l="en">Freelance web projects</span><span data-l="tr">Freelance web projeleri</span></dd>
+        </div>
+        <div>
+          <dt><span data-l="en">Education</span><span data-l="tr">Eğitim</span></dt>
+          <dd><span data-l="en">B.Sc. · GPA 3.03 / 4.00</span><span data-l="tr">Lisans · GNO 3.03 / 4.00</span></dd>
+        </div>
+        <div>
+          <dt><span data-l="en">Languages</span><span data-l="tr">Diller</span></dt>
+          <dd><span data-l="en">Turkish · English B2–C1</span><span data-l="tr">Türkçe · İngilizce B2–C1</span></dd>
+        </div>
+      </dl>
     </div>
-
-    <div class="mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted reveal">
-      <a class="link-underline hover:text-ink transition-colors" href="https://github.com/CanDorukk" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a class="link-underline hover:text-ink transition-colors" href="https://www.linkedin.com/in/candorukk" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a class="link-underline hover:text-ink transition-colors" href="mailto:semahattincandoruk@gmail.com">semahattincandoruk@gmail.com</a>
-    </div>
-
-    <button type="button" id="scroll-cue" class="mt-16 flex items-center gap-2 text-xs text-muted kicker hover:text-ink transition-colors reveal">
-      <span data-i18n="hero.scroll">Scroll to start the story</span>
-      <span class="material-symbols-outlined text-[16px] animate-bounce">south</span>
-    </button>
   </section>
 
-  <!-- Stats marquee -->
-  <div class="marquee text-sm text-muted py-3">
-    <div class="marquee-track kicker">
-      <span class="px-6" data-i18n="marquee.1">10+ Projects</span>
-      <span class="px-6 text-accent">/</span>
-      <span class="px-6" data-i18n="marquee.2">5 Roles &amp; internships</span>
-      <span class="px-6 text-accent">/</span>
-      <span class="px-6" data-i18n="marquee.3">Mobile · Desktop · Embedded · Web</span>
-      <span class="px-6 text-accent">/</span>
-      <span class="px-6" data-i18n="marquee.4">English C1</span>
-      <span class="px-6 text-accent">/</span>
-      <span class="px-6" data-i18n="marquee.5">Erasmus+ — Portugal, Spring 2026</span>
-      <span class="px-6 text-accent">/</span>
-      <span class="px-6" data-i18n="marquee.1">10+ Projects</span>
-      <span class="px-6 text-accent">/</span>
-      <span class="px-6" data-i18n="marquee.2">5 Roles &amp; internships</span>
-      <span class="px-6 text-accent">/</span>
-      <span class="px-6" data-i18n="marquee.3">Mobile · Desktop · Embedded · Web</span>
-      <span class="px-6 text-accent">/</span>
-      <span class="px-6" data-i18n="marquee.4">English C1</span>
-      <span class="px-6 text-accent">/</span>
-      <span class="px-6" data-i18n="marquee.5">Erasmus+ — Portugal, Spring 2026</span>
+  <!-- Projects -->
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">01</p>
+          <h2 class="section-title" id="projects-title"><span data-l="en">Selected projects</span><span data-l="tr">Öne çıkan projeler</span></h2>
+          <p class="section-lead">
+            <span data-l="en">What each project is, what I did on it, its current status, and where you can see it. Client source code is private, so client projects link to the live site when there is one.</span>
+            <span data-l="tr">Her projenin ne olduğu, projedeki rolüm, güncel durumu ve nereden incelenebileceği. Müşteri kaynak kodları gizli olduğu için müşteri projelerinde, varsa yalnızca canlı siteye bağlantı veriyorum.</span>
+          </p>
+        </div>
+        <div class="filters" role="group" data-en-aria-label="Filter projects" data-tr-aria-label="Projeleri filtrele" aria-label="Filter projects">
+          <button type="button" data-filter="all" aria-pressed="true"><span data-l="en">All</span><span data-l="tr">Tümü</span></button>
+          <button type="button" data-filter="mobile" aria-pressed="false"><span data-l="en">Mobile</span><span data-l="tr">Mobil</span></button>
+          <button type="button" data-filter="web" aria-pressed="false">Web</button>
+          <button type="button" data-filter="industrial" aria-pressed="false"><span data-l="en">Industrial &amp; IoT</span><span data-l="tr">Endüstriyel &amp; IoT</span></button>
+        </div>
+      </div>
+      <p class="sr-only" aria-live="polite" id="filter-status"></p>
+
+      <div class="projects">
+
+        <!-- Habitly Daily -->
+        <article class="project wide" data-cat="mobile">
+          <div class="project-media">
+            <img src="assets/img/projects/habitly.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                 data-en-alt="Habitly Daily app screens" data-tr-alt="Habitly Daily uygulama ekranları" alt="Habitly Daily app screens">
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <div>
+                <h3>Habitly Daily</h3>
+                <p class="context"><span data-l="en">Personal project · Mobile app</span><span data-l="tr">Kişisel proje · Mobil uygulama</span></p>
+              </div>
+              <span class="status live"><span data-l="en">Live on Google Play</span><span data-l="tr">Google Play'de yayında</span></span>
+            </div>
+            <p class="desc">
+              <span data-l="en">Habit-tracking app with reminders, focus sessions and offline-first local storage.</span>
+              <span data-l="tr">Hatırlatıcı, odak seansı ve offline-first yerel veri saklama özelliklerine sahip alışkanlık takip uygulaması.</span>
+            </p>
+            <p class="role">
+              <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
+              <span data-l="en">Design and development, Google AdMob and in-app purchase integration, and the Google Play release process end to end.</span>
+              <span data-l="tr">Tasarım ve geliştirme, Google AdMob ve uygulama içi satın alma entegrasyonu, Google Play yayın sürecinin baştan sona yürütülmesi.</span>
+            </p>
+            <div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Riverpod</span><span class="chip">Hive</span><span class="chip">AdMob</span><span class="chip">In-App Purchase</span></div>
+            <div class="project-links">
+              <a class="btn btn-sm" href="https://play.google.com/store/apps/details?id=com.drkapps.habitlydaily" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Google Play<span class="sr-only"> (<span data-l="en">opens in a new tab</span><span data-l="tr">yeni sekmede açılır</span>)</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ZATU -->
+        <article class="project" data-cat="mobile web">
+          <div class="project-band">
+            <span class="glyph" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
+            <p><span data-l="en">Flutter app · ASP.NET Core API · React admin panel</span><span data-l="tr">Flutter uygulaması · ASP.NET Core API · React yönetim paneli</span></p>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <div>
+                <h3><span data-l="en">ZATU — Mobile App &amp; Admin Panel</span><span data-l="tr">ZATU — Mobil Uygulama ve Yönetim Paneli</span></h3>
+                <p class="context"><span data-l="en">ESB · Earthquake and disaster safety</span><span data-l="tr">ESB · Deprem ve afet güvenliği</span></p>
+              </div>
+              <span class="status dev"><span data-l="en">In development</span><span data-l="tr">Geliştirme aşamasında</span></span>
+            </div>
+            <p class="desc">
+              <span data-l="en">Hold-to-alert emergency notifications, a mutual trusted-contact network, live location sharing during emergencies, photo damage reports and offline preparedness guides. The admin panel has TOTP MFA, role-based access and audit logging.</span>
+              <span data-l="tr">Basılı tutarak acil durum bildirimi, karşılıklı yakın ağı, acil durumda canlı konum paylaşımı, fotoğraflı hasar bildirimi ve çevrimdışı hazırlık rehberleri. Yönetim panelinde TOTP MFA, rol tabanlı yetkilendirme ve audit log.</span>
+            </p>
+            <p class="role">
+              <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
+              <span data-l="en">Starting from the product idea, designed the UI/UX and system architecture; developing every layer: mobile app, backend, background service and admin panel. Verified with integration tests, CI and load tests.</span>
+              <span data-l="tr">Ürün fikrinden yola çıkarak UI/UX tasarımını ve sistem mimarisini oluşturdum; mobil uygulama, backend, arka plan servisi ve yönetim paneli dahil tüm katmanları geliştiriyorum. Entegrasyon testleri, CI ve yük testleriyle doğrulama.</span>
+            </p>
+            <div class="chips"><span class="chip">Flutter</span><span class="chip">Riverpod</span><span class="chip">ASP.NET Core</span><span class="chip">EF Core</span><span class="chip">PostgreSQL / PostGIS</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Docker</span></div>
+            <div class="project-links">
+              <span class="private"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-l="en">Not yet released · company project, code is private</span><span data-l="tr">Henüz yayında değil · şirket projesi, kod gizli</span></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Akkayalar -->
+        <article class="project" data-cat="web">
+          <div class="project-media">
+            <img src="assets/img/projects/akkayalar.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                 data-en-alt="Akkayalar corporate website home page" data-tr-alt="Akkayalar kurumsal web sitesi ana sayfası" alt="Akkayalar corporate website home page">
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <div>
+                <h3><span data-l="en">Akkayalar Corporate Website &amp; CMS</span><span data-l="tr">Akkayalar Kurumsal Web Sitesi ve CMS</span></h3>
+                <p class="context"><span data-l="en">ESB · Client project</span><span data-l="tr">ESB · Müşteri projesi</span></p>
+              </div>
+              <span class="status dev"><span data-l="en">Under maintenance</span><span data-l="tr">Bakımda</span></span>
+            </div>
+            <p class="desc">
+              <span data-l="en">Corporate website with an admin panel for news, documents, the board of directors, org chart, committees and a media library, plus role-based user management, audit logging and a maintenance mode.</span>
+              <span data-l="tr">Haber, doküman, yönetim kurulu, organizasyon şeması, komite ve medya kütüphanesi yönetimi; rol tabanlı kullanıcı yönetimi, audit log ve bakım modu içeren yönetim paneliyle kurumsal web sitesi.</span>
+            </p>
+            <p class="role">
+              <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
+              <span data-l="en">Built the website and the CMS / admin panel at ESB.</span>
+              <span data-l="tr">ESB bünyesinde web sitesini ve CMS / yönetim panelini geliştirdim.</span>
+            </p>
+            <div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">Supabase</span></div>
+            <div class="project-links">
+              <a class="btn btn-sm" href="https://akkayalar.net" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>akkayalar.net<span class="sr-only"> (<span data-l="en">opens in a new tab</span><span data-l="tr">yeni sekmede açılır</span>)</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- KG İş ve İstif -->
+        <article class="project" data-cat="web">
+          <div class="project-media">
+            <img src="assets/img/projects/kgisveistif.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                 data-en-alt="KG İş ve İstif website on desktop and mobile" data-tr-alt="KG İş ve İstif web sitesi, masaüstü ve mobil görünüm" alt="KG İş ve İstif website on desktop and mobile">
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <div>
+                <h3><span data-l="en">KG İş ve İstif Makineleri</span><span data-l="tr">KG İş ve İstif Makineleri</span></h3>
+                <p class="context"><span data-l="en">Freelance · Corporate website</span><span data-l="tr">Freelance · Kurumsal web sitesi</span></p>
+              </div>
+              <span class="status live"><span data-l="en">Live</span><span data-l="tr">Yayında</span></span>
+            </div>
+            <p class="desc">
+              <span data-l="en">Corporate website for a company that sells, rents and services construction and container-handling machinery.</span>
+              <span data-l="tr">İş ve istif makineleri satış, kiralama ve servis hizmeti veren bir firmanın kurumsal web sitesi.</span>
+            </p>
+            <p class="role">
+              <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
+              <span data-l="en">Developed and launched the site, including responsive design and technical SEO.</span>
+              <span data-l="tr">Siteyi geliştirip canlıya aldım; responsive tasarım ve teknik SEO uygulamalarını yaptım.</span>
+            </p>
+            <div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS</span></div>
+            <div class="project-links">
+              <a class="btn btn-sm" href="https://kgisveistif.tr" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>kgisveistif.tr<span class="sr-only"> (<span data-l="en">opens in a new tab</span><span data-l="tr">yeni sekmede açılır</span>)</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- AFKOR -->
+        <article class="project" data-cat="web">
+          <div class="project-media">
+            <img src="assets/img/projects/afkor.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                 data-en-alt="AFKOR website on desktop and mobile" data-tr-alt="AFKOR web sitesi, masaüstü ve mobil görünüm" alt="AFKOR website on desktop and mobile">
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <div>
+                <h3><span data-l="en">AFKOR Corporate Website</span><span data-l="tr">AFKOR Kurumsal Web Sitesi</span></h3>
+                <p class="context"><span data-l="en">ESB · Disaster-coordination NGO</span><span data-l="tr">ESB · Afet koordinasyon derneği</span></p>
+              </div>
+              <span class="status off"><span data-l="en">Not live</span><span data-l="tr">Yayında değil</span></span>
+            </div>
+            <p class="desc">
+              <span data-l="en">Multi-page website for a national disaster-coordination NGO: about pages, projects, media, and volunteer and donation sections.</span>
+              <span data-l="tr">Ulusal bir afet koordinasyon sivil toplum kuruluşu için çok sayfalı web sitesi: kurumsal sayfalar, projeler, medya, gönüllü ve bağış bölümleri.</span>
+            </p>
+            <p class="role">
+              <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
+              <span data-l="en">Built the website at ESB. Screenshot taken from the source code on GitHub.</span>
+              <span data-l="tr">Web sitesini ESB bünyesinde geliştirdim. Ekran görüntüsü GitHub'daki kaynak koddan alındı.</span>
+            </p>
+            <div class="chips"><span class="chip">HTML</span><span class="chip">Tailwind CSS</span><span class="chip">JavaScript</span><span class="chip">Python</span></div>
+            <div class="project-links">
+              <a class="btn btn-sm" href="https://github.com/CanDorukk/afkorwebsite" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub<span class="sr-only"> (<span data-l="en">opens in a new tab</span><span data-l="tr">yeni sekmede açılır</span>)</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Voice2Note AI -->
+        <article class="project" data-cat="mobile">
+          <div class="project-band">
+            <span class="glyph" aria-hidden="true"><svg class="icon"><use href="#i-mic"/></svg></span>
+            <p><span data-l="en">Android app + transcription server</span><span data-l="tr">Android uygulaması + transkripsiyon sunucusu</span></p>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <div>
+                <h3>Voice2 Note AI</h3>
+                <p class="context"><span data-l="en">Personal project · Mobile app</span><span data-l="tr">Kişisel proje · Mobil uygulama</span></p>
+              </div>
+              <span class="status"><span data-l="en">On GitHub</span><span data-l="tr">GitHub'da</span></span>
+            </div>
+            <p class="desc">
+              <span data-l="en">Flutter Android app that transcribes voice recordings, generates TextRank-based summaries and exports notes as PDF. Transcription runs on a separate server built with faster-whisper and FastAPI.</span>
+              <span data-l="tr">Ses kayıtlarını metne dönüştüren, TextRank tabanlı özet çıkaran ve notları PDF olarak dışa aktaran Flutter tabanlı Android uygulaması. Transkripsiyon, faster-whisper ve FastAPI ile çalışan ayrı bir sunucuda yapılır.</span>
+            </p>
+            <p class="role">
+              <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
+              <span data-l="en">Built the mobile app and designed the separate transcription server.</span>
+              <span data-l="tr">Mobil uygulamayı geliştirdim ve ayrı çalışan transkripsiyon sunucusunu tasarladım.</span>
+            </p>
+            <div class="chips"><span class="chip">Flutter</span><span class="chip">Riverpod</span><span class="chip">SQLite</span><span class="chip">FastAPI</span><span class="chip">faster-whisper</span></div>
+            <div class="project-links">
+              <a class="btn btn-sm" href="https://github.com/CanDorukk/Voice2Note-AI" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub<span class="sr-only"> (<span data-l="en">opens in a new tab</span><span data-l="tr">yeni sekmede açılır</span>)</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sancaktar -->
+        <article class="project" data-cat="industrial">
+          <div class="project-band">
+            <span class="glyph" aria-hidden="true"><svg class="icon"><use href="#i-flask"/></svg></span>
+            <p><span data-l="en">Desktop app ↔ UART ↔ embedded control system</span><span data-l="tr">Masaüstü uygulama ↔ UART ↔ gömülü kontrol sistemi</span></p>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <div>
+                <h3><span data-l="en">Bioreactor Control &amp; Monitoring System</span><span data-l="tr">Biyoreaktör Kontrol ve İzleme Sistemi</span></h3>
+                <p class="context"><span data-l="en">SANCAKTAR Mekatronik · Jul 2025 – Mar 2026</span><span data-l="tr">SANCAKTAR Mekatronik · Tem 2025 – Mar 2026</span></p>
+              </div>
+              <span class="status field"><span data-l="en">Company project</span><span data-l="tr">Şirket projesi</span></span>
+            </div>
+            <p class="desc">
+              <span data-l="en">Control and monitoring software for an industrial bioreactor. It processes pH, redox, pO2, turbidity, stirrer, gas-mix and total-flow data, calculates control values and sends them back to the embedded system; interlocks keep the system within its safe operating range.</span>
+              <span data-l="tr">Endüstriyel bir biyoreaktör için kontrol ve izleme yazılımı. pH, redoks, pO2, bulanıklık, karıştırıcı, gaz karışımı ve toplam akış verilerini işler, kontrol değerlerini hesaplayıp gömülü sisteme geri gönderir; kilit mekanizmaları sistemi güvenli çalışma aralığında tutar.</span>
+            </p>
+            <p class="role">
+              <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
+              <span data-l="en">Led development from start to finish: the C# / WPF desktop app, its rebuild in Flutter Desktop, bidirectional UART communication, Supabase integration and hardening of the on-site Linux device.</span>
+              <span data-l="tr">Geliştirme sürecini baştan sona yürüttüm: C# / WPF masaüstü uygulaması, Flutter Desktop ile yeniden yazım, çift yönlü UART haberleşmesi, Supabase entegrasyonu ve sahadaki Linux cihazının güvenliği.</span>
+            </p>
+            <div class="chips"><span class="chip">C#</span><span class="chip">WPF</span><span class="chip">MVVM</span><span class="chip">Flutter Desktop</span><span class="chip">UART</span><span class="chip">Supabase</span><span class="chip">Linux</span></div>
+            <div class="project-links">
+              <span class="private"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-l="en">No public screenshots or code</span><span data-l="tr">Herkese açık görsel veya kod yok</span></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- UGF Smart Sprinkler -->
+        <article class="project" data-cat="industrial mobile">
+          <div class="project-band">
+            <span class="glyph" aria-hidden="true"><svg class="icon"><use href="#i-drop"/></svg></span>
+            <p><span data-l="en">ESP32 firmware · Flutter app · Supabase</span><span data-l="tr">ESP32 firmware · Flutter uygulaması · Supabase</span></p>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <div>
+                <h3>Smart Sprinkler (IoT)</h3>
+                <p class="context"><span data-l="en">UGF Makine · Jul 2025 – Jan 2026</span><span data-l="tr">UGF Makine · Tem 2025 – Oca 2026</span></p>
+              </div>
+              <span class="status field"><span data-l="en">Company project</span><span data-l="tr">Şirket projesi</span></span>
+            </div>
+            <p class="desc">
+              <span data-l="en">ESP32-based smart irrigation product. Through the device's Wi-Fi Access Point mode, users connect from the mobile app and configure local network settings without technical support.</span>
+              <span data-l="tr">ESP32 tabanlı akıllı sulama ürünü. Cihazın Wi-Fi Access Point modu sayesinde kullanıcılar mobil uygulamadan cihaza bağlanıp yerel ağ ayarlarını teknik desteğe ihtiyaç duymadan yapabiliyor.</span>
+            </p>
+            <p class="role">
+              <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
+              <span data-l="en">Designed and developed the complete product on my own: ESP32 firmware, Flutter mobile app and a Supabase / PostgreSQL backend with Row-Level Security, authentication and realtime data.</span>
+              <span data-l="tr">Ürünün tamamını tek başıma tasarlayıp geliştirdim: ESP32 firmware, Flutter mobil uygulaması ve Row-Level Security, kimlik doğrulama ve realtime veri akışı içeren Supabase / PostgreSQL backend.</span>
+            </p>
+            <div class="chips"><span class="chip">ESP32</span><span class="chip">Flutter</span><span class="chip">Supabase</span><span class="chip">PostgreSQL</span></div>
+            <div class="project-links">
+              <span class="private"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-l="en">No public screenshots or code</span><span data-l="tr">Herkese açık görsel veya kod yok</span></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- BITalino -->
+        <article class="project" data-cat="industrial">
+          <div class="project-band">
+            <span class="glyph" aria-hidden="true"><svg class="icon"><use href="#i-pulse"/></svg></span>
+            <p><span data-l="en">BITalino EMG → Python → UDP → Unity</span><span data-l="tr">BITalino EMG → Python → UDP → Unity</span></p>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <div>
+                <h3><span data-l="en">BITalino EMG Runner Game</span><span data-l="tr">BITalino EMG Koşu Oyunu</span></h3>
+                <p class="context"><span data-l="en">Erasmus+ · Universidade da Beira Interior, Spring 2026</span><span data-l="tr">Erasmus+ · Universidade da Beira Interior, 2026 Bahar</span></p>
+              </div>
+              <span class="status"><span data-l="en">Prototype</span><span data-l="tr">Prototip</span></span>
+            </div>
+            <p class="desc">
+              <span data-l="en">EMG-controlled 3D runner prototype for paediatric physiotherapy. Arm muscle signals from a BITalino device are processed in Python and streamed to Unity over UDP; the player steers by activating the left or right arm.</span>
+              <span data-l="tr">Çocuk fizyoterapisi için EMG kontrollü 3D koşu oyunu prototipi. BITalino cihazından alınan kol kası sinyalleri Python'da işlenip UDP ile Unity'ye aktarılıyor; oyuncu sol veya sağ kolunu kasarak karakteri yönlendiriyor.</span>
+            </p>
+            <p class="role">
+              <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
+              <span data-l="en">Built the EMG layer: signal processing and calibration in Python, and the Unity components for input, calibration screens, live graphs and session reports.</span>
+              <span data-l="tr">EMG katmanını geliştirdim: Python'da sinyal işleme ve kalibrasyon; Unity tarafında giriş, kalibrasyon ekranları, canlı grafikler ve oturum raporu bileşenleri.</span>
+            </p>
+            <div class="chips"><span class="chip">Python</span><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">BITalino</span><span class="chip">UDP</span></div>
+            <div class="project-links">
+              <a class="btn btn-sm" href="https://github.com/CanDorukk/projectGame-Bitalino" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub<span class="sr-only"> (<span data-l="en">opens in a new tab</span><span data-l="tr">yeni sekmede açılır</span>)</span>
+              </a>
+              <a class="btn btn-sm" href="https://drive.google.com/file/d/1tnBmxs96qQ-lpmGkyMPE0hn4EoF1c6Wj/view" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-l="en">Demo video</span><span data-l="tr">Demo videosu</span><span class="sr-only"> (Google Drive, <span data-l="en">opens in a new tab</span><span data-l="tr">yeni sekmede açılır</span>)</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Secondary projects -->
+      <div class="secondary">
+        <h3><span data-l="en">Earlier projects</span><span data-l="tr">Önceki projeler</span></h3>
+        <div class="secondary-list">
+          <a href="https://github.com/CanDorukk/QuizArea" target="_blank" rel="noopener noreferrer">
+            <span><span class="name">QuizArea</span>
+              <span class="what"><span data-l="en">Flutter + Firebase app for learning English vocabulary</span><span data-l="tr">İngilizce kelime öğrenmek için Flutter + Firebase uygulaması</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+          </a>
+          <a href="https://github.com/CanDorukk/MaunSosyal" target="_blank" rel="noopener noreferrer">
+            <span><span class="name">MaunSosyal</span>
+              <span class="what"><span data-l="en">Social app for university students · team project</span><span data-l="tr">Üniversite öğrencileri için sosyal uygulama · ekip projesi</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+          </a>
+          <a href="https://github.com/CanDorukk/agromora" target="_blank" rel="noopener noreferrer">
+            <span><span class="name">AgroMora</span>
+              <span class="what"><span data-l="en">E-commerce app prototype with cart, orders and wishlist · Flutter, Supabase</span><span data-l="tr">Sepet, sipariş ve favoriler içeren e-ticaret uygulaması prototipi · Flutter, Supabase</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+          </a>
+          <a href="https://github.com/CanDorukk/BagisYap" target="_blank" rel="noopener noreferrer">
+            <span><span class="name">BağışYap</span>
+              <span class="what"><span data-l="en">Lists donation organisations and their campaigns · Flutter</span><span data-l="tr">Bağış kuruluşlarını ve kampanyalarını listeler · Flutter</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+          </a>
+          <a href="https://github.com/CanDorukk/CrestBalanceW-Web-Introduction" target="_blank" rel="noopener noreferrer">
+            <span><span class="name">CrestBalance</span>
+              <span class="what"><span data-l="en">Budget app for Erasmus students · promo website</span><span data-l="tr">Erasmus öğrencileri için bütçe uygulaması · tanıtım sitesi</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+          </a>
+          <a href="https://github.com/CanDorukk?tab=repositories" target="_blank" rel="noopener noreferrer">
+            <span><span class="name"><span data-l="en">All repositories</span><span data-l="tr">Tüm repolar</span></span>
+              <span class="what">github.com/CanDorukk</span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="section" id="experience" aria-labelledby="experience-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">02</p>
+          <h2 class="section-title" id="experience-title"><span data-l="en">Experience</span><span data-l="tr">Deneyim</span></h2>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <article class="job current">
+          <p class="date"><span data-l="en">Aug 2026 – Present</span><span data-l="tr">Ağu 2026 – Günümüz</span></p>
+          <h3><span data-l="en">Software Developer</span><span data-l="tr">Yazılım Geliştirici</span> <span class="org">ESB (Elektronik Sistem Blokları)</span></h3>
+          <ul>
+            <li><span data-l="en"><strong>ZATU mobile app and admin panel (in development):</strong> UI/UX, system architecture and every layer, from the Flutter app and ASP.NET Core / PostgreSQL-PostGIS backend to the React / TypeScript admin panel.</span><span data-l="tr"><strong>ZATU mobil uygulaması ve yönetim paneli (geliştirme aşamasında):</strong> UI/UX, sistem mimarisi ve Flutter uygulamasından ASP.NET Core / PostgreSQL-PostGIS backend'e, React / TypeScript yönetim paneline kadar tüm katmanlar.</span></li>
+            <li><span data-l="en">Testcontainers integration tests, GitHub Actions CI, k6 load tests and backup-restore drills; the environment starts with a single Docker command.</span><span data-l="tr">Testcontainers entegrasyon testleri, GitHub Actions CI, k6 yük testleri ve yedekten geri yükleme tatbikatları; Docker ile tek komutla ayağa kalkan ortam.</span></li>
+            <li><span data-l="en"><strong>Websites:</strong> Akkayalar A.Ş. corporate website and CMS (akkayalar.net), the AFKOR corporate website and the ZATU promotional website.</span><span data-l="tr"><strong>Web siteleri:</strong> Akkayalar A.Ş. kurumsal web sitesi ve CMS (akkayalar.net), AFKOR kurumsal web sitesi ve ZATU tanıtım sitesi.</span></li>
+          </ul>
+        </article>
+
+        <article class="job current">
+          <p class="date"><span data-l="en">Dec 2026 – Present</span><span data-l="tr">Ara 2026 – Günümüz</span></p>
+          <h3><span data-l="en">Independent Software Developer</span><span data-l="tr">Bağımsız Yazılım Geliştirici</span> <span class="org">Freelance</span></h3>
+          <ul>
+            <li><span data-l="en"><strong>KG İş ve İstif Makineleri (kgisveistif.tr):</strong> developed and launched the client's corporate website with Next.js, TypeScript and Tailwind CSS, including responsive design and technical SEO.</span><span data-l="tr"><strong>KG İş ve İstif Makineleri (kgisveistif.tr):</strong> müşterinin kurumsal web sitesini Next.js, TypeScript ve Tailwind CSS ile geliştirip canlıya aldım; responsive tasarım ve teknik SEO.</span></li>
+            <li><span data-l="en"><strong>Solvera Global (in development):</strong> corporate website for a client in the fresh fruit and vegetable import-export sector.</span><span data-l="tr"><strong>Solvera Global (geliştirme aşamasında):</strong> yaş sebze ve meyve ithalat-ihracat sektöründe faaliyet gösteren müşteri için kurumsal web sitesi.</span></li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <p class="date"><span data-l="en">Jul 2025 – Mar 2026</span><span data-l="tr">Tem 2025 – Mar 2026</span></p>
+          <h3><span data-l="en">Software Developer (Volunteer, Project-Based)</span><span data-l="tr">Yazılım Geliştirici (Gönüllü, Proje Bazlı)</span> <span class="org">SANCAKTAR Mekatronik Sistemler</span></h3>
+          <ul>
+            <li><span data-l="en">Led the development of an industrial bioreactor control and monitoring system: a C# / WPF desktop app with a web version for remote monitoring, later rebuilt as a single cross-platform Flutter Desktop codebase.</span><span data-l="tr">Endüstriyel biyoreaktör kontrol ve izleme sisteminin geliştirmesini yürüttüm: uzaktan izleme için web sürümü de olan C# / WPF masaüstü uygulaması, ardından tek bir cross-platform Flutter Desktop kod tabanına yeniden yazım.</span></li>
+            <li><span data-l="en">Bidirectional UART communication with the embedded control system, sensor data processing and interlocks; MVVM and background multithreading to keep the UI responsive.</span><span data-l="tr">Gömülü kontrol sistemiyle çift yönlü UART haberleşmesi, sensör verisi işleme ve kilit mekanizmaları; arayüzün akıcı kalması için MVVM ve arka planda multithreading.</span></li>
+            <li><span data-l="en">Secured the on-site Linux device with a custom boot screen, kiosk mode and an external-device lock; coordinated a 2-person team with Git and GitHub.</span><span data-l="tr">Sahadaki Linux cihazını özel açılış ekranı, kiosk modu ve harici cihaz kilidiyle güvenli hale getirdim; 2 kişilik ekipte Git ve GitHub ile koordinasyon.</span></li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <p class="date"><span data-l="en">Jul 2025 – Jan 2026</span><span data-l="tr">Tem 2025 – Oca 2026</span></p>
+          <h3><span data-l="en">Software Developer (Volunteer, Project-Based)</span><span data-l="tr">Yazılım Geliştirici (Gönüllü, Proje Bazlı)</span> <span class="org">UGF Makine Sanayi ve Ticaret A.Ş.</span></h3>
+          <ul>
+            <li><span data-l="en"><strong>Smart Sprinkler (IoT):</strong> designed and developed the complete product on my own: ESP32 firmware, Flutter mobile app and Supabase backend.</span><span data-l="tr"><strong>Smart Sprinkler (IoT):</strong> ESP32 firmware, Flutter mobil uygulaması ve Supabase backend'den oluşan ürünün tamamını tek başıma geliştirdim.</span></li>
+            <li><span data-l="en"><strong>Weeding robot:</strong> software integration and the operator control interface for an autonomous agricultural robot.</span><span data-l="tr"><strong>Çapalama robotu:</strong> otonom tarım robotunun yazılım entegrasyonu ve operatör kontrol arayüzü.</span></li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <p class="date"><span data-l="en">Jun 2025 – Aug 2025</span><span data-l="tr">Haz 2025 – Ağu 2025</span></p>
+          <h3><span data-l="en">Software Developer Intern</span><span data-l="tr">Yazılım Geliştirici Stajyeri</span> <span class="org">Nefel Hassas Tarım</span></h3>
+          <ul>
+            <li><span data-l="en">Robot control software for autonomous agricultural robots and a solar-panel cleaning robot; ROS on NVIDIA Jetson Orin Nano and Raspberry Pi, CMake and serial protocols.</span><span data-l="tr">Otonom tarım robotları ve güneş paneli temizleme robotu için kontrol yazılımı; NVIDIA Jetson Orin Nano ve Raspberry Pi üzerinde ROS, CMake ve seri haberleşme protokolleri.</span></li>
+            <li><span data-l="en">Sensor-based headland (U-turn) navigation logic for autonomous field operation, plus installation documentation for field deployments.</span><span data-l="tr">Tarla içi otonom çalışma için sensör tabanlı U dönüşü navigasyon mantığı ve saha kurulumları için dokümantasyon.</span></li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <p class="date"><span data-l="en">Apr 2024 – Jul 2024</span><span data-l="tr">Nis 2024 – Tem 2024</span></p>
+          <h3><span data-l="en">Python Instructor (Part-Time)</span><span data-l="tr">Python Eğitmeni (Yarı Zamanlı)</span> <span class="org">Kodland</span></h3>
+          <ul>
+            <li><span data-l="en">Taught Python, algorithmic thinking and software fundamentals to 5 students across 2 groups.</span><span data-l="tr">2 grupta toplam 5 öğrenciye Python, algoritma mantığı ve yazılım temellerini öğrettim.</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">03</p>
+          <h2 class="section-title" id="skills-title"><span data-l="en">Technical skills</span><span data-l="tr">Teknik yetkinlikler</span></h2>
+        </div>
+      </div>
+
+      <div class="skills">
+        <div class="skill">
+          <div class="skill-head"><span class="num">01</span><h3><span data-l="en">Mobile</span><span data-l="tr">Mobil</span></h3></div>
+          <p><span data-l="en">Flutter apps from architecture to store release.</span><span data-l="tr">Mimariden mağaza yayınına kadar Flutter uygulamaları.</span></p>
+          <div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Riverpod</span><span class="chip">go_router</span><span class="chip">Hive</span><span class="chip">Material 3</span><span class="chip">Android</span><span class="chip">iOS</span><span class="chip">Google AdMob</span><span class="chip">In-App Purchase</span><span class="chip"><span data-l="en">Google Play publishing</span><span data-l="tr">Google Play yayınlama</span></span></div>
+        </div>
+        <div class="skill">
+          <div class="skill-head"><span class="num">02</span><h3>Web</h3></div>
+          <p><span data-l="en">Corporate websites and admin panels, built responsive and SEO-ready.</span><span data-l="tr">Responsive ve SEO'ya hazır kurumsal web siteleri ve yönetim panelleri.</span></p>
+          <div class="chips"><span class="chip">HTML / CSS</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">Tailwind CSS</span><span class="chip">WordPress</span><span class="chip"><span data-l="en">Responsive design</span><span data-l="tr">Responsive tasarım</span></span><span class="chip"><span data-l="en">Technical SEO</span><span data-l="tr">Teknik SEO</span></span></div>
+        </div>
+        <div class="skill">
+          <div class="skill-head"><span class="num">03</span><h3><span data-l="en">Backend &amp; Databases</span><span data-l="tr">Backend ve Veritabanı</span></h3></div>
+          <p><span data-l="en">APIs, data models, auth and the testing and CI around them.</span><span data-l="tr">API'ler, veri modelleri, kimlik doğrulama ve bunları çevreleyen test ve CI.</span></p>
+          <div class="chips"><span class="chip">ASP.NET Core</span><span class="chip">Entity Framework Core</span><span class="chip">FastAPI</span><span class="chip">REST API</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">PostGIS</span><span class="chip">Supabase</span><span class="chip">Firebase</span><span class="chip">SQLite</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">Testcontainers</span><span class="chip">k6</span></div>
+        </div>
+        <div class="skill">
+          <div class="skill-head"><span class="num">04</span><h3><span data-l="en">Industrial Software &amp; IoT</span><span data-l="tr">Endüstriyel Yazılım ve IoT</span></h3></div>
+          <p><span data-l="en">Desktop and embedded software that talks to real hardware.</span><span data-l="tr">Gerçek donanımla konuşan masaüstü ve gömülü yazılım.</span></p>
+          <div class="chips"><span class="chip">C#</span><span class="chip">.NET</span><span class="chip">WPF</span><span class="chip">MVVM</span><span class="chip">Multithreading</span><span class="chip">Flutter Desktop</span><span class="chip">UART</span><span class="chip">ESP32</span><span class="chip">ROS</span><span class="chip">Jetson Orin Nano</span><span class="chip">Raspberry Pi</span><span class="chip">CMake</span><span class="chip">Linux</span><span class="chip">Python</span></div>
+        </div>
+      </div>
+      <p class="skill-extra">
+        <span data-l="en"><strong>Also:</strong> Git, GitHub, automated testing, UI/UX design, technical documentation, AI-assisted development.</span>
+        <span data-l="tr"><strong>Ayrıca:</strong> Git, GitHub, otomatik test, UI/UX tasarımı, teknik dokümantasyon, yapay zekâ destekli geliştirme.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="section" id="education" aria-labelledby="education-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">04</p>
+          <h2 class="section-title" id="education-title"><span data-l="en">Education &amp; languages</span><span data-l="tr">Eğitim ve diller</span></h2>
+        </div>
+      </div>
+      <div class="edu-grid">
+        <ul class="edu-list">
+          <li>
+            <p class="date">2022 – 2026</p>
+            <h3><span data-l="en">B.Sc. in Information Systems and Technologies</span><span data-l="tr">Bilişim Sistemleri ve Teknolojileri (Lisans)</span></h3>
+            <p><span data-l="en">Muş Alparslan University, Türkiye · GPA 3.03 / 4.00</span><span data-l="tr">Muş Alparslan Üniversitesi, Türkiye · GNO 3.03 / 4.00</span></p>
+          </li>
+          <li>
+            <p class="date"><span data-l="en">Spring 2026</span><span data-l="tr">2026 Bahar Dönemi</span></p>
+            <h3><span data-l="en">Erasmus+ Exchange Programme</span><span data-l="tr">Erasmus+ Değişim Programı</span></h3>
+            <p><span data-l="en">Universidade da Beira Interior, Portugal</span><span data-l="tr">Universidade da Beira Interior, Portekiz</span></p>
+          </li>
+          <li>
+            <p class="date">2016 – 2020</p>
+            <h3><span data-l="en">Web Design and Programming</span><span data-l="tr">Web Tasarım ve Programlama</span></h3>
+            <p><span data-l="en">Yahya Günsür Vocational and Technical Anatolian High School</span><span data-l="tr">Yahya Günsür Mesleki ve Teknik Anadolu Lisesi</span></p>
+          </li>
+        </ul>
+        <div class="info-card">
+          <dl>
+            <div>
+              <dt><span data-l="en">Languages</span><span data-l="tr">Diller</span></dt>
+              <dd><span data-l="en">Turkish (native), English (B2–C1)</span><span data-l="tr">Türkçe (ana dil), İngilizce (B2–C1)</span></dd>
+            </div>
+            <div>
+              <dt><span data-l="en">Community</span><span data-l="tr">Topluluk</span></dt>
+              <dd><span data-l="en">TEDx Muş Alparslan University, Team Member: event operations and inter-community coordination</span><span data-l="tr">TEDx Muş Alparslan Üniversitesi, Ekip Üyesi: etkinlik operasyonları ve topluluklar arası koordinasyon</span></dd>
+            </div>
+            <div>
+              <dt><span data-l="en">Location &amp; work</span><span data-l="tr">Konum ve çalışma</span></dt>
+              <dd><span data-l="en">Türkiye · Remote, hybrid or on-site</span><span data-l="tr">Türkiye · Remote, hibrit veya ofis</span></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact + CV -->
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <p class="kicker">05</p>
+          <h2 class="section-title" id="contact-title"><span data-l="en">Let's talk</span><span data-l="tr">İletişim</span></h2>
+          <p class="section-lead">
+            <span data-l="en">Open to new roles and project work. Email is the fastest way to reach me.</span>
+            <span data-l="tr">Yeni pozisyonlara ve proje çalışmalarına açığım. Bana en hızlı e-postayla ulaşabilirsiniz.</span>
+          </p>
+          <div class="contact-links">
+            <a href="mailto:semahattincandoruk@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>semahattincandoruk@gmail.com</span></a>
+            <a href="https://www.linkedin.com/in/candorukk" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg><span>linkedin.com/in/candorukk</span></a>
+            <a href="https://github.com/CanDorukk" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>github.com/CanDorukk</span></a>
+          </div>
+
+          <div id="cv" style="margin-top:40px">
+            <h3 style="font-size:17px;font-weight:650;margin-bottom:14px"><span data-l="en">CV (PDF)</span><span data-l="tr">CV (PDF)</span></h3>
+            <div class="cv-grid" id="cv-cards">
+  <div class="cv-card">
+    <p class="cv-name"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+      <span>Türkçe CV<span class="cv-meta">PDF · 2 <span data-l="en">pages</span><span data-l="tr">sayfa</span></span></span></p>
+    <div class="cv-actions">
+      <a class="btn btn-sm" href="assets/cv/Semahattin_Can_Doruk_Software_Developer_TR.pdf" target="_blank" rel="noopener" lang="tr">
+        <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span data-l="en">View</span><span data-l="tr">Görüntüle</span></a>
+      <a class="btn btn-sm btn-primary" href="assets/cv/Semahattin_Can_Doruk_Software_Developer_TR.pdf" download="Semahattin_Can_Doruk_CV_TR.pdf">
+        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-l="en">Download</span><span data-l="tr">İndir</span></a>
     </div>
   </div>
-
-  <!-- 01 — Background -->
-  <section class="max-w-content mx-auto px-5 md:px-8 py-20 md:py-28" id="story">
-    <p class="kicker text-sm text-accent mb-4 reveal" data-i18n="story.kicker">01 — Background</p>
-    <div class="grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-16">
-      <h2 class="font-display font-medium text-3xl md:text-4xl tracking-tight reveal" data-i18n="story.title">Background</h2>
-      <div class="space-y-5 text-lg text-muted">
-        <p class="reveal" data-i18n="story.p1">B.Sc. in Information Systems and Technologies from Muş Alparslan University (GPA 3.03 / 4.00), including an Erasmus+ exchange at the University of Beira Interior, Portugal.</p>
-
-        <div class="pt-6 tl-line space-y-8 text-sm">
-          <div class="relative pl-8 reveal">
-            <span class="tl-dot"></span>
-            <span class="kicker text-xs text-accent" data-i18n="story.tl1.date">2016 – 2020</span>
-            <p class="text-ink font-medium mt-0.5" data-i18n="story.tl1.title">Web Design &amp; Programming</p>
-            <p class="text-muted" data-i18n="story.tl1.place">Yahya Günsür Vocational and Technical Anatolian High School</p>
-          </div>
-          <div class="relative pl-8 reveal">
-            <span class="tl-dot"></span>
-            <span class="kicker text-xs text-accent" data-i18n="story.tl2.date">2022 – 2026</span>
-            <p class="text-ink font-medium mt-0.5" data-i18n="story.tl2.title">B.Sc. Information Systems &amp; Technologies</p>
-            <p class="text-muted" data-i18n="story.tl2.place">Muş Alparslan University — GPA 3.03 / 4.00</p>
-          </div>
-          <div class="relative pl-8 reveal">
-            <span class="tl-dot"></span>
-            <span class="kicker text-xs text-accent" data-i18n="story.tl3.date">Spring 2026</span>
-            <p class="text-ink font-medium mt-0.5" data-i18n="story.tl3.title">Erasmus+ Exchange Program</p>
-            <p class="text-muted" data-i18n="story.tl3.place">University of Beira Interior, Portugal</p>
-          </div>
-        </div>
-      </div>
+  <div class="cv-card">
+    <p class="cv-name"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+      <span>English CV<span class="cv-meta">PDF · 2 <span data-l="en">pages</span><span data-l="tr">sayfa</span></span></span></p>
+    <div class="cv-actions">
+      <a class="btn btn-sm" href="assets/cv/Semahattin_Can_Doruk_Software_Developer_EN.pdf" target="_blank" rel="noopener" lang="en">
+        <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span data-l="en">View</span><span data-l="tr">Görüntüle</span></a>
+      <a class="btn btn-sm btn-primary" href="assets/cv/Semahattin_Can_Doruk_Software_Developer_EN.pdf" download="Semahattin_Can_Doruk_CV_EN.pdf">
+        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-l="en">Download</span><span data-l="tr">İndir</span></a>
     </div>
-  </section>
-
-  <div class="border-t border-line"></div>
-
-  <!-- 02 — Skills -->
-  <section class="max-w-content mx-auto px-5 md:px-8 py-20 md:py-28" id="craft">
-    <p class="kicker text-sm text-accent mb-4 reveal" data-i18n="craft.kicker">02 — Skills</p>
-    <h2 class="font-display font-medium text-3xl md:text-4xl tracking-tight max-w-2xl reveal" data-i18n="craft.title">Skills</h2>
-    <p class="mt-4 text-lg text-muted max-w-2xl reveal" data-i18n="craft.lead">Technologies and tools I use across mobile, desktop, backend, and embedded work.</p>
-
-    <div class="mt-12 divide-y divide-line border-y border-line">
-      <div class="grid grid-cols-1 md:grid-cols-[80px_1fr_1fr] gap-3 md:gap-8 py-8 reveal">
-        <span class="kicker text-2xl text-muted">01</span>
-        <div>
-          <h3 class="font-display text-xl font-medium" data-i18n="craft.1.title">Mobile &amp; Cross-platform</h3>
-          <p class="text-muted mt-2" data-i18n="craft.1.desc">Flutter apps with real architecture behind them — state management, local storage, monetization, and a UI that holds up.</p>
-        </div>
-        <div class="flex flex-wrap gap-2 content-start md:justify-end">
-          <span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Riverpod</span><span class="chip">go_router</span><span class="chip">Hive</span><span class="chip">AdMob</span><span class="chip">In-App Purchase</span>
-        </div>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-[80px_1fr_1fr] gap-3 md:gap-8 py-8 reveal">
-        <span class="kicker text-2xl text-muted">02</span>
-        <div>
-          <h3 class="font-display text-xl font-medium" data-i18n="craft.2.title">Desktop &amp; Embedded Systems</h3>
-          <p class="text-muted mt-2" data-i18n="craft.2.desc">Bridging software and hardware: serial protocols, control interfaces, and cross-platform desktop apps that talk to real devices.</p>
-        </div>
-        <div class="flex flex-wrap gap-2 content-start md:justify-end">
-          <span class="chip">C# WPF</span><span class="chip">Flutter Desktop</span><span class="chip">ESP32</span><span class="chip">Raspberry Pi</span><span class="chip">Jetson Orin Nano</span><span class="chip">ROS</span><span class="chip">UART/Serial</span>
-        </div>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-[80px_1fr_1fr] gap-3 md:gap-8 py-8 reveal">
-        <span class="kicker text-2xl text-muted">03</span>
-        <div>
-          <h3 class="font-display text-xl font-medium" data-i18n="craft.3.title">Backend &amp; Data</h3>
-          <p class="text-muted mt-2" data-i18n="craft.3.desc">Schemas, auth, and real-time data that keep every client in sync — without becoming the bottleneck.</p>
-        </div>
-        <div class="flex flex-wrap gap-2 content-start md:justify-end">
-          <span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">SQLite</span><span class="chip">REST APIs</span><span class="chip">Firebase</span><span class="chip">Firestore</span>
-        </div>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-[80px_1fr_1fr] gap-3 md:gap-8 py-8 reveal">
-        <span class="kicker text-2xl text-muted">04</span>
-        <div>
-          <h3 class="font-display text-xl font-medium" data-i18n="craft.4.title">Design &amp; Tools</h3>
-          <p class="text-muted mt-2" data-i18n="craft.4.desc">Interface design and documentation, alongside everyday office tools.</p>
-        </div>
-        <div class="flex flex-wrap gap-2 content-start md:justify-end">
-          <span class="chip">UI/UX Design</span><span class="chip">Canva</span><span class="chip">Photoshop</span><span class="chip">MS Excel</span><span class="chip">MS Word</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="border-t border-line"></div>
-
-  <!-- 03 — Work -->
-  <section class="max-w-content mx-auto px-5 md:px-8 py-20 md:py-28" id="work">
-    <p class="kicker text-sm text-accent mb-4 reveal" data-i18n="work.kicker">03 — Work</p>
-    <div class="mb-8">
-      <div class="flex items-baseline justify-between">
-        <h2 class="font-display font-medium text-3xl md:text-4xl tracking-tight reveal" data-i18n="work.title">Projects</h2>
-        <span class="text-sm text-muted"><span id="work-count">11</span> <span data-i18n="work.unit">projects</span></span>
-      </div>
-      <div class="mt-5 flex flex-wrap gap-2" id="work-filters" role="group" aria-label="Filter projects">
-        <button type="button" class="filter-btn active" data-filter="all" data-i18n="filter.all">All</button>
-        <button type="button" class="filter-btn" data-filter="web" data-i18n="filter.web">Web</button>
-        <button type="button" class="filter-btn" data-filter="mobile" data-i18n="filter.mobile">Mobile</button>
-        <button type="button" class="filter-btn" data-filter="iot" data-i18n="filter.iot">IoT</button>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-
-      <a href="https://akkayalar.net" target="_blank" rel="noopener noreferrer" data-cat="web" class="card border border-line rounded-xl overflow-hidden flex flex-col reveal bg-surface">
-        <div class="aspect-video overflow-hidden bg-bg">
-          <img class="w-full h-full object-cover" alt="AKKAYALAR A.Ş. website" src="assets/img/projects/akkayalar.jpg" loading="lazy"/>
-        </div>
-        <div class="p-5 flex flex-col flex-grow">
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold">AKKAYALAR A.Ş.</h3>
-            <span class="material-symbols-outlined text-[18px] text-muted">arrow_outward</span>
-          </div>
-          <p class="text-sm text-muted mt-2 flex-grow" data-i18n="p.akkayalar">A full corporate CMS and website for a holding company, built with a complete admin panel — news, documents, board members, org chart, committees, a media library, role-based user management, an audit log, and a maintenance mode.</p>
-          <div class="flex flex-wrap gap-2 mt-4">
-            <span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">Tailwind</span><span class="chip">NextAuth</span><span class="chip">Supabase</span>
+  </div>
+            </div>
           </div>
         </div>
-      </a>
 
-      <a href="https://zatu.com.tr" target="_blank" rel="noopener noreferrer" data-cat="web" class="card border border-line rounded-xl overflow-hidden flex flex-col reveal bg-surface">
-        <div class="aspect-video overflow-hidden bg-bg">
-          <img class="w-full h-full object-cover" alt="ZATU website" src="assets/img/projects/zatu.png" loading="lazy"/>
-        </div>
-        <div class="p-5 flex flex-col flex-grow">
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold">ZATU</h3>
-            <span class="material-symbols-outlined text-[18px] text-muted">arrow_outward</span>
-          </div>
-          <p class="text-sm text-muted mt-2 flex-grow" data-i18n="p.zatu">The public site for ZATU, an earthquake-preparedness mobile app made with the AFKOR disaster-coordination NGO. It introduces the app, explains how it helps people stay safe and reach their family during a disaster, answers common questions, and links out to the App Store and Google Play.</p>
-          <div class="flex flex-wrap gap-2 mt-4">
-            <span class="chip">HTML</span><span class="chip">Tailwind</span><span class="chip">WordPress</span>
-          </div>
-        </div>
-      </a>
-
-      <div data-cat="web" class="card border border-line rounded-xl overflow-hidden flex flex-col reveal bg-surface">
-        <div class="aspect-video overflow-hidden bg-bg">
-          <img class="w-full h-full object-cover" alt="AFKOR website" src="assets/img/projects/afkor.png" loading="lazy"/>
-        </div>
-        <div class="p-5 flex flex-col flex-grow">
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold">AFKOR</h3>
-            <span class="text-[11px] font-mono text-muted border border-line rounded-full px-2 py-0.5" data-i18n="badge.soon">Launching soon</span>
-          </div>
-          <p class="text-sm text-muted mt-2 flex-grow" data-i18n="p.afkor">The corporate website for a national disaster-coordination NGO — introducing the organization's mission and work, its projects, a press and media area, and volunteer and donation sections.</p>
-          <div class="flex flex-wrap gap-2 mt-4">
-            <span class="chip">HTML</span><span class="chip">Tailwind</span><span class="chip">Vanilla JS</span><span class="chip">Python</span>
-          </div>
-        </div>
-      </div>
-
-      <div data-cat="mobile" class="card border border-line rounded-xl overflow-hidden flex flex-col reveal bg-surface">
-        <div class="aspect-video overflow-hidden bg-bg">
-          <img class="w-full h-full object-cover" alt="ZATU mobile app" src="assets/img/projects/zatu-mobile.png" loading="lazy"/>
-        </div>
-        <div class="p-5 flex flex-col flex-grow">
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold">ZATU <span data-i18n="p.zatuMobileTitle">Mobile App</span></h3>
-            <span class="text-[11px] font-mono text-muted border border-line rounded-full px-2 py-0.5" data-i18n="badge.dev">In development</span>
-          </div>
-          <p class="text-sm text-muted mt-2 flex-grow" data-i18n="p.zatuMobile">ESB's earthquake and disaster-safety mobile app. Working from the company's product idea, I designed the UI/UX and system architecture and developed the entire app, including the admin panel the company requested. Developed emergency alerts to trusted contacts, a mutual contact network, live location sharing, photo damage reporting, offline preparedness guides, and cross-device sync. The backend runs on ASP.NET Core with PostgreSQL/PostGIS, alongside a React admin panel with MFA, role-based access, and audit logging — covered by integration tests, CI, and load tests.</p>
-          <div class="flex flex-wrap gap-2 mt-4">
-            <span class="chip">Flutter</span><span class="chip">Riverpod</span><span class="chip">ASP.NET Core</span><span class="chip">PostgreSQL</span><span class="chip">PostGIS</span><span class="chip">React</span><span class="chip">Docker</span>
-          </div>
-        </div>
-      </div>
-
-      <a href="https://play.google.com/store/apps/details?id=com.drkapps.habitlydaily" target="_blank" rel="noopener noreferrer" data-cat="mobile" class="card border border-line rounded-xl overflow-hidden flex flex-col reveal bg-surface">
-        <div class="aspect-video overflow-hidden bg-bg">
-          <img class="w-full h-full object-cover" alt="Habitly Daily" src="assets/img/projects/HabitlyDailyMockup.png" loading="lazy"/>
-        </div>
-        <div class="p-5 flex flex-col flex-grow">
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold">Habitly Daily</h3>
-            <span class="material-symbols-outlined text-[18px] text-muted">arrow_outward</span>
-          </div>
-          <p class="text-sm text-muted mt-2 flex-grow" data-i18n="p.habitly">A habit and routine tracker with built-in alarms. Set daily goals for things like water, coffee, or medication, keep your streaks going, and get smart or interval reminders with custom alarm sounds and quiet hours. Detailed analytics show your progress over time. Published on Google Play.</p>
-          <div class="flex flex-wrap gap-2 mt-4">
-            <span class="chip">Flutter</span><span class="chip">Riverpod</span><span class="chip">Hive</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="https://github.com/CanDorukk/QuizArea" target="_blank" rel="noopener noreferrer" data-cat="mobile" class="card border border-line rounded-xl overflow-hidden flex flex-col reveal bg-surface">
-        <div class="aspect-video overflow-hidden bg-bg">
-          <img class="w-full h-full object-cover" alt="QuizArea" src="assets/img/projects/quizarea.jpg" loading="lazy"/>
-        </div>
-        <div class="p-5 flex flex-col flex-grow">
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold">QuizArea</h3>
-            <span class="material-symbols-outlined text-[18px] text-muted">arrow_outward</span>
-          </div>
-          <p class="text-sm text-muted mt-2 flex-grow" data-i18n="p.quizarea">A playful app for learning English vocabulary through quizzes, with progress tracking and personal accounts.</p>
-          <div class="flex flex-wrap gap-2 mt-4">
-            <span class="chip">Flutter</span><span class="chip">Firebase</span><span class="chip">Firestore</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="https://github.com/CanDorukk/agromora" target="_blank" rel="noopener noreferrer" data-cat="mobile" class="card border border-line rounded-xl overflow-hidden flex flex-col reveal bg-surface">
-        <div class="aspect-video overflow-hidden bg-bg">
-          <img class="w-full h-full object-cover" alt="AgroMora" src="assets/img/projects/agromora.jpg" loading="lazy"/>
-        </div>
-        <div class="p-5 flex flex-col flex-grow">
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold">AgroMora</h3>
-            <span class="material-symbols-outlined text-[18px] text-muted">arrow_outward</span>
-          </div>
-          <p class="text-sm text-muted mt-2 flex-grow" data-i18n="p.agromora">A mobile shopping app with separate experiences for buyers and sellers.</p>
-          <div class="flex flex-wrap gap-2 mt-4">
-            <span class="chip">Flutter</span><span class="chip">Supabase</span><span class="chip">PostgreSQL</span>
-          </div>
-        </div>
-      </a>
-
-      <div data-cat="mobile iot" class="card border border-line rounded-xl overflow-hidden flex flex-col reveal bg-surface">
-        <div class="aspect-video overflow-hidden bg-bg">
-          <img class="w-full h-full object-cover" alt="SmartSprinkler" src="assets/img/projects/smartsprinkler.jpg" loading="lazy"/>
-        </div>
-        <div class="p-5 flex flex-col flex-grow">
-          <h3 class="font-semibold">SmartSprinkler</h3>
-          <p class="text-sm text-muted mt-2 flex-grow" data-i18n="p.smartsprinkler">A smart irrigation prototype — set weekly watering schedules and control the system remotely from your phone.</p>
-          <div class="flex flex-wrap gap-2 mt-4">
-            <span class="chip">Flutter</span><span class="chip">ESP32</span><span class="chip">Supabase</span>
-          </div>
-        </div>
-      </div>
-
-      <a href="https://github.com/CanDorukk/Voice2Note-AI" target="_blank" rel="noopener noreferrer" data-cat="mobile" class="card border border-line rounded-xl overflow-hidden flex flex-col reveal bg-surface">
-        <div class="aspect-video overflow-hidden bg-bg">
-          <img class="w-full h-full object-cover" alt="Voice2Note AI" src="assets/img/projects/voice2note.jpg" loading="lazy"/>
-        </div>
-        <div class="p-5 flex flex-col flex-grow">
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold">Voice2Note AI</h3>
-            <span class="material-symbols-outlined text-[18px] text-muted">arrow_outward</span>
-          </div>
-          <p class="text-sm text-muted mt-2 flex-grow" data-i18n="p.voice2note">A note-taking app that turns speech into text — record or import audio, then get automatic summaries, search, and PDF export.</p>
-          <div class="flex flex-wrap gap-2 mt-4">
-            <span class="chip">Flutter</span><span class="chip">FastAPI</span><span class="chip">faster-whisper</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="https://github.com/CanDorukk/CrestBalanceW-Web-Introduction" target="_blank" rel="noopener noreferrer" data-cat="mobile" class="card border border-line rounded-xl overflow-hidden flex flex-col reveal bg-surface">
-        <div class="aspect-video overflow-hidden bg-bg">
-          <img class="w-full h-full object-cover" alt="CrestBalance" src="assets/img/projects/crestbalance.jpg" loading="lazy"/>
-        </div>
-        <div class="p-5 flex flex-col flex-grow">
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold">CrestBalance</h3>
-            <span class="material-symbols-outlined text-[18px] text-muted">arrow_outward</span>
-          </div>
-          <p class="text-sm text-muted mt-2 flex-grow" data-i18n="p.crestbalance">A budgeting app for Erasmus students — track your grant across currencies, split shared expenses with friends, and see who owes what.</p>
-          <div class="flex flex-wrap gap-2 mt-4">
-            <span class="chip">Flutter</span><span class="chip">Supabase</span><span class="chip">Riverpod</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="https://github.com/CanDorukk/BagisYap" target="_blank" rel="noopener noreferrer" data-cat="mobile" class="card border border-line rounded-xl overflow-hidden flex flex-col reveal bg-surface">
-        <div class="aspect-video overflow-hidden bg-bg">
-          <img class="w-full h-full object-cover" alt="BağışYap" src="assets/img/projects/bagisyap.jpg" loading="lazy"/>
-        </div>
-        <div class="p-5 flex flex-col flex-grow">
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold">BağışYap</h3>
-            <span class="material-symbols-outlined text-[18px] text-muted">arrow_outward</span>
-          </div>
-          <p class="text-sm text-muted mt-2 flex-grow" data-i18n="p.bagisyap">A mobile app for discovering official donation organizations in Turkey and browsing their campaigns.</p>
-          <div class="flex flex-wrap gap-2 mt-4">
-            <span class="chip">Flutter</span><span class="chip">Supabase</span>
-          </div>
-        </div>
-      </a>
-
-    </div>
-  </section>
-
-  <div class="border-t border-line"></div>
-
-  <!-- 04 — Experience -->
-  <section class="max-w-content mx-auto px-5 md:px-8 py-20 md:py-28" id="journey">
-    <p class="kicker text-sm text-accent mb-4 reveal" data-i18n="journey.kicker">04 — Experience</p>
-    <h2 class="font-display font-medium text-3xl md:text-4xl tracking-tight max-w-2xl reveal" data-i18n="journey.title">Experience</h2>
-
-    <div class="mt-6 max-w-2xl space-y-4 text-lg text-muted">
-      <p class="reveal" data-i18n="about.p1">I deliver end-to-end solutions across mobile, desktop, and embedded systems, with a strong focus on system design and process optimization.</p>
-      <p class="reveal" data-i18n="about.p2">I have hands-on experience troubleshooting complex architectures, optimizing multithreaded structures, and ensuring seamless hardware–software integration.</p>
-    </div>
-
-    <div class="mt-12 tl-line space-y-10 max-w-3xl">
-      <div class="relative pl-9 reveal">
-        <span class="tl-dot"></span>
-        <span class="kicker text-xs text-accent" data-i18n="job.sancaktar.date">Jul 2025 – Mar 2026</span>
-        <h3 class="font-semibold mt-1" data-i18n="job.sancaktar.title">Software Developer — SANCAKTAR Mekatronik</h3>
-        <p class="text-muted mt-1" data-i18n="job.sancaktar.desc">Optimized multithreaded architectures for higher responsiveness; started a Linux/Windows cross-platform transition. Built bidirectional serial communication between the embedded board and desktop app; implemented REST services and database schemas for measurement data.</p>
-      </div>
-      <div class="relative pl-9 reveal">
-        <span class="tl-dot"></span>
-        <span class="kicker text-xs text-accent" data-i18n="job.ugf.date">Jul 2025 – Jan 2026</span>
-        <h3 class="font-semibold mt-1" data-i18n="job.ugf.title">Software Developer (Project-Based) — UGF Makine</h3>
-        <p class="text-muted mt-1" data-i18n="job.ugf.desc">Designed an IoT smart system architecture and Flutter remote-control interfaces. Built a Supabase/PostgreSQL backend for device data and implemented ESP32 Wi-Fi AP for initial device configuration.</p>
-      </div>
-      <div class="relative pl-9 reveal">
-        <span class="tl-dot"></span>
-        <span class="kicker text-xs text-accent" data-i18n="job.nefel.date">Jun 2025 – Aug 2025</span>
-        <h3 class="font-semibold mt-1" data-i18n="job.nefel.title">Software Developer Intern — Nefel Hassas Tarım</h3>
-        <p class="text-muted mt-1" data-i18n="job.nefel.desc">Optimized the autonomous robot UI and control logic; implemented serial command protocols. Designed an end-of-row U-turn navigation algorithm from sensor data and completed ROS setup on Raspberry Pi.</p>
-      </div>
-      <div class="relative pl-9 reveal">
-        <span class="tl-dot"></span>
-        <span class="kicker text-xs text-accent" data-i18n="job.tedx.date">2024 – 2026</span>
-        <h3 class="font-semibold mt-1" data-i18n="job.tedx.title">Team Member — TEDx Alparslan University</h3>
-        <p class="text-muted mt-1" data-i18n="job.tedx.desc">Supported event organization and inter-community communication.</p>
-      </div>
-      <div class="relative pl-9 reveal">
-        <span class="tl-dot"></span>
-        <span class="kicker text-xs text-accent" data-i18n="job.kodland.date">Apr 2024 – Jul 2024</span>
-        <h3 class="font-semibold mt-1" data-i18n="job.kodland.title">Python Instructor (Part-time) — Kodland</h3>
-        <p class="text-muted mt-1" data-i18n="job.kodland.desc">Taught programming fundamentals and algorithmic thinking to primary and high school students.</p>
-      </div>
-    </div>
-  </section>
-
-  <div class="border-t border-line"></div>
-
-  <!-- 05 — Contact -->
-  <section class="max-w-content mx-auto px-5 md:px-8 py-20 md:py-28" id="contact">
-    <p class="kicker text-sm text-accent mb-4 reveal" data-i18n="contact.kicker">05 — Contact</p>
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
-      <div>
-        <h2 class="font-display font-medium text-3xl md:text-4xl tracking-tight reveal" data-i18n="contact.title">Let's work together</h2>
-        <p class="mt-4 text-lg text-muted max-w-md reveal" data-i18n="contact.lead">Have a project in mind or a role to fill? I'm open to new opportunities and collaborations.</p>
-        <div class="mt-8 space-y-3 text-sm">
-          <a href="mailto:semahattincandoruk@gmail.com" class="link-underline hover:text-ink transition-colors block w-fit">semahattincandoruk@gmail.com</a>
-          <a href="https://www.linkedin.com/in/candorukk" target="_blank" rel="noopener noreferrer" class="link-underline hover:text-ink transition-colors block w-fit">linkedin.com/in/candorukk</a>
-          <a href="https://github.com/CanDorukk" target="_blank" rel="noopener noreferrer" class="link-underline hover:text-ink transition-colors block w-fit">github.com/CanDorukk</a>
-        </div>
-      </div>
-
-      <form id="contact-form" class="space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="text-xs font-mono text-muted" for="full-name" data-i18n="form.name">Name</label>
-            <input id="full-name" name="name" type="text" required
-                   class="mt-1.5 w-full bg-surface border border-line rounded-lg px-3 py-2.5 text-sm focus:ring-1 focus:ring-accent focus:border-accent outline-none transition"
-                   data-i18n-placeholder="form.namePh" placeholder="Your name"/>
+        <form class="form" id="contact-form" novalidate>
+          <div class="form-row">
+            <div>
+              <label for="f-name"><span data-l="en">Name</span><span data-l="tr">Ad Soyad</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required data-en-placeholder="Your name" data-tr-placeholder="Adınız" placeholder="Your name">
+            </div>
+            <div>
+              <label for="f-email"><span data-l="en">Email</span><span data-l="tr">E-posta</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required data-en-placeholder="you@company.com" data-tr-placeholder="siz@sirket.com" placeholder="you@company.com">
+            </div>
           </div>
           <div>
-            <label class="text-xs font-mono text-muted" for="email" data-i18n="form.email">Email</label>
-            <input id="email" name="email" type="email" required
-                   class="mt-1.5 w-full bg-surface border border-line rounded-lg px-3 py-2.5 text-sm focus:ring-1 focus:ring-accent focus:border-accent outline-none transition"
-                   data-i18n-placeholder="form.emailPh" placeholder="you@company.com"/>
+            <label for="f-subject"><span data-l="en">Subject</span><span data-l="tr">Konu</span></label>
+            <input id="f-subject" name="subject" type="text" required data-en-placeholder="Role or project" data-tr-placeholder="Pozisyon veya proje" placeholder="Role or project">
           </div>
-        </div>
-        <div>
-          <label class="text-xs font-mono text-muted" for="subject" data-i18n="form.subject">Subject</label>
-          <input id="subject" name="subject" type="text" required
-                 class="mt-1.5 w-full bg-surface border border-line rounded-lg px-3 py-2.5 text-sm focus:ring-1 focus:ring-accent focus:border-accent outline-none transition"
-                 data-i18n-placeholder="form.subjectPh" placeholder="Project inquiry"/>
-        </div>
-        <div>
-          <label class="text-xs font-mono text-muted" for="message" data-i18n="form.message">Message</label>
-          <textarea id="message" name="message" rows="4" required
-                    class="mt-1.5 w-full bg-surface border border-line rounded-lg px-3 py-2.5 text-sm focus:ring-1 focus:ring-accent focus:border-accent outline-none transition"
-                    data-i18n-placeholder="form.messagePh" placeholder="Tell me about your project..."></textarea>
-        </div>
-        <button id="form-submit-btn" type="submit"
-                class="bg-ink text-bg rounded-full px-5 py-2.5 text-sm font-medium hover:opacity-90 transition-opacity">
-          <span data-i18n="form.submit">Send message</span>
-        </button>
-        <p id="form-status" class="text-xs min-h-[16px]" aria-live="polite"></p>
-      </form>
+          <div>
+            <label for="f-message"><span data-l="en">Message</span><span data-l="tr">Mesaj</span></label>
+            <textarea id="f-message" name="message" rows="5" required></textarea>
+          </div>
+          <div>
+            <button class="btn btn-primary" type="submit" id="form-submit"><span data-l="en">Send message</span><span data-l="tr">Mesajı gönder</span></button>
+          </div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="border-t border-line">
-  <div class="max-w-content mx-auto px-5 md:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-muted">
-    <p>© 2026 Semahattin Can Doruk · <span class="kicker text-xs">v.3</span></p>
-    <div class="flex gap-5">
-      <a class="link-underline hover:text-ink transition-colors" href="https://github.com/CanDorukk" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a class="link-underline hover:text-ink transition-colors" href="https://www.linkedin.com/in/candorukk" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <button type="button" id="resume-btn-footer" class="link-underline hover:text-ink transition-colors" data-i18n="nav.resume">Résumé</button>
-    </div>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© 2026 Semahattin Can Doruk</p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/CanDorukk" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/candorukk" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="#cv" data-open-cv>CV</a>
+      <a href="privacy_policy.html"><span data-l="en">Privacy policy</span><span data-l="tr">Gizlilik politikası</span></a>
+    </nav>
   </div>
 </footer>
 
-<!-- CV modal -->
-<div id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title" aria-hidden="true">
-  <div class="bg-bg border border-line w-full max-w-md rounded-2xl p-6 relative">
-    <button type="button" id="cv-modal-close" class="absolute top-4 right-4 text-muted hover:text-ink" aria-label="Close">
-      <span class="material-symbols-outlined">close</span>
-    </button>
-    <h3 id="cv-modal-title" class="font-semibold text-lg pr-8" data-i18n="cv.title">Download résumé</h3>
-    <p class="text-sm text-muted mt-1 mb-5" data-i18n="cv.sub">Choose a language.</p>
-    <div class="grid grid-cols-2 gap-3">
-      <a href="assets/cv/Semahattin_Can_Doruk_Software_Developer_EN.pdf" target="_blank" rel="noopener noreferrer" data-cv-choice
-         class="border border-line rounded-xl p-4 text-center hover:border-accent transition-colors">
-        <span class="material-symbols-outlined text-accent">description</span>
-        <p class="font-medium mt-1 text-sm">English</p>
-      </a>
-      <a href="assets/cv/Semahattin_Can_Doruk_Software_Developer_TR.pdf" target="_blank" rel="noopener noreferrer" data-cv-choice
-         class="border border-line rounded-xl p-4 text-center hover:border-accent transition-colors">
-        <span class="material-symbols-outlined text-accent">description</span>
-        <p class="font-medium mt-1 text-sm">Türkçe</p>
-      </a>
+<!-- CV dialog: main.js copies the cards from #cv-cards into it -->
+<dialog class="cv-dialog" id="cv-dialog" aria-labelledby="cv-dialog-title">
+  <div class="dialog-head">
+    <div>
+      <h2 id="cv-dialog-title"><span data-l="en">CV</span><span data-l="tr">CV</span></h2>
+      <p><span data-l="en">View in the browser or download as PDF.</span><span data-l="tr">Tarayıcıda görüntüleyin veya PDF olarak indirin.</span></p>
     </div>
+    <button type="button" class="icon-btn" data-close-cv data-en-aria-label="Close" data-tr-aria-label="Kapat" aria-label="Close">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
   </div>
-</div>
+  <div class="cv-grid" data-cv-block></div>
+</dialog>
 
-<script src="assets/js/i18n.js"></script>
-<script>
-(function () {
-  var root = document.documentElement;
-
-  // Theme
-  function currentTheme() { return root.classList.contains('dark') ? 'dark' : 'light'; }
-  function syncThemeIcon() {
-    var name = currentTheme() === 'dark' ? 'light_mode' : 'dark_mode';
-    var el = document.getElementById('theme-icon');
-    if (el) el.textContent = name;
-  }
-  function toggleTheme() {
-    var dark = !root.classList.contains('dark');
-    root.classList.toggle('dark', dark);
-    try { localStorage.setItem('scd-theme', dark ? 'dark' : 'light'); } catch (e) {}
-    syncThemeIcon();
-  }
-  syncThemeIcon();
-  ['theme-toggle', 'theme-toggle-mobile'].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) el.addEventListener('click', toggleTheme);
-  });
-
-  // Settings dropdown (version switcher)
-  var sWrap = document.getElementById('settings-wrap');
-  var sToggle = document.getElementById('settings-toggle');
-  var sMenu = document.getElementById('settings-menu');
-  if (sToggle) {
-    sToggle.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var open = sMenu.classList.toggle('hidden');
-      sToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
-    });
-    document.addEventListener('click', function (e) {
-      if (!sWrap.contains(e.target)) sMenu.classList.add('hidden');
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') sMenu.classList.add('hidden');
-    });
-  }
-
-  // Mobile menu
-  var toggle = document.getElementById('menu-toggle');
-  var menu = document.getElementById('mobile-menu');
-  var icon = document.getElementById('menu-icon');
-  function closeMenu() {
-    menu.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-    icon.textContent = 'menu';
-  }
-  toggle.addEventListener('click', function () {
-    var open = menu.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    icon.textContent = open ? 'close' : 'menu';
-  });
-  document.querySelectorAll('[data-mobile-link]').forEach(function (l) {
-    l.addEventListener('click', closeMenu);
-  });
-
-  // Reveal on scroll
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
-
-  // Scroll progress bar
-  var progress = document.getElementById('scroll-progress');
-  function updateProgress() {
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
-    if (progress) progress.style.width = pct + '%';
-  }
-  window.addEventListener('scroll', updateProgress, { passive: true });
-  updateProgress();
-
-  // Chapter rail
-  var railBtns = document.querySelectorAll('#chapter-rail button');
-  var chapterIds = ['top', 'story', 'craft', 'work', 'journey', 'contact'];
-  railBtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var id = b.getAttribute('data-rail');
-      var el = id === 'top' ? document.getElementById('top') : document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  });
-  function updateRail() {
-    var y = window.scrollY + window.innerHeight * 0.4;
-    var cur = 'top';
-    chapterIds.forEach(function (id) {
-      var el = document.getElementById(id === 'top' ? 'hero' : id);
-      if (el && el.offsetTop <= y) cur = id;
-    });
-    railBtns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-rail') === cur); });
-  }
-  window.addEventListener('scroll', updateRail, { passive: true });
-  updateRail();
-
-  // Scroll cue jumps to Story
-  var cue = document.getElementById('scroll-cue');
-  if (cue) cue.addEventListener('click', function () {
-    var el = document.getElementById('story');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-
-  // Project filter
-  var filterBtns = document.querySelectorAll('.filter-btn');
-  var projectCards = document.querySelectorAll('#work .card');
-  var workCount = document.getElementById('work-count');
-  function applyFilter(f) {
-    var shown = 0;
-    projectCards.forEach(function (c) {
-      var cats = (c.getAttribute('data-cat') || '').split(' ');
-      var show = f === 'all' || cats.indexOf(f) !== -1;
-      c.classList.toggle('hide', !show);
-      if (show) shown++;
-    });
-    if (workCount) workCount.textContent = shown;
-    filterBtns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-filter') === f); });
-  }
-  filterBtns.forEach(function (b) {
-    b.addEventListener('click', function () { applyFilter(b.getAttribute('data-filter')); });
-  });
-
-  // i18n
-  var dict = window.SCD_I18N || { en: {}, tr: {} };
-  var lang = 'en';
-  try { lang = localStorage.getItem('scd-lang') || 'en'; } catch (e) {}
-
-  function applyLanguage(next) {
-    lang = next === 'tr' ? 'tr' : 'en';
-    try { localStorage.setItem('scd-lang', lang); } catch (e) {}
-    root.lang = lang;
-    var t = dict[lang] || {};
-    document.querySelectorAll('[data-i18n]').forEach(function (el) {
-      var k = el.getAttribute('data-i18n');
-      if (t[k] != null) el.textContent = t[k];
-    });
-    document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
-      var k = el.getAttribute('data-i18n-html');
-      if (t[k] != null) el.innerHTML = t[k];
-    });
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
-      var k = el.getAttribute('data-i18n-placeholder');
-      if (t[k] != null) el.setAttribute('placeholder', t[k]);
-    });
-    document.querySelectorAll('.seg button[data-lang]').forEach(function (b) {
-      b.classList.toggle('active', b.getAttribute('data-lang') === lang);
-    });
-  }
-  document.querySelectorAll('.seg button[data-lang]').forEach(function (b) {
-    b.addEventListener('click', function () { applyLanguage(b.getAttribute('data-lang')); closeMenu(); });
-  });
-  applyLanguage(lang);
-
-  // CV modal
-  var cv = document.getElementById('cv-modal');
-  function openCv() { cv.classList.add('open'); cv.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; closeMenu(); }
-  function closeCv() { cv.classList.remove('open'); cv.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
-  ['resume-btn', 'resume-btn-mobile', 'resume-btn-footer'].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) el.addEventListener('click', openCv);
-  });
-  document.getElementById('cv-modal-close').addEventListener('click', closeCv);
-  cv.addEventListener('click', function (e) { if (e.target === cv) closeCv(); });
-  document.querySelectorAll('[data-cv-choice]').forEach(function (l) { l.addEventListener('click', closeCv); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cv.classList.contains('open')) closeCv(); });
-
-  // Contact form
-  document.getElementById('contact-form').addEventListener('submit', async function (e) {
-    e.preventDefault();
-    var form = e.target;
-    var btn = document.getElementById('form-submit-btn');
-    var status = document.getElementById('form-status');
-    var t = (window.SCD_I18N && window.SCD_I18N[lang]) || {};
-
-    btn.disabled = true;
-    btn.classList.add('opacity-60');
-    status.className = 'text-xs min-h-[16px] text-muted';
-    status.textContent = t['form.sending'] || 'Sending...';
-
-    try {
-      var res = await fetch('https://formsubmit.co/ajax/semahattincandoruk@gmail.com', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name: document.getElementById('full-name').value.trim(),
-          email: document.getElementById('email').value.trim(),
-          subject: document.getElementById('subject').value.trim(),
-          message: document.getElementById('message').value.trim(),
-          _subject: 'Portfolio: ' + document.getElementById('subject').value.trim(),
-          _replyto: document.getElementById('email').value.trim(),
-          _template: 'table'
-        })
-      });
-      var data = await res.json().catch(function () { return {}; });
-      var ok = data.success === true || data.success === 'true';
-      if (!res.ok || !ok) {
-        var msg = (data && data.message) ? String(data.message) : '';
-        if (/activation/i.test(msg)) throw new Error('ACTIVATE');
-        if (/web server|HTML files/i.test(msg)) throw new Error('LOCAL');
-        throw new Error(msg || 'FAILED');
-      }
-      status.className = 'text-xs min-h-[16px] text-accent';
-      status.textContent = t['form.success'] || 'Message sent.';
-      form.reset();
-    } catch (err) {
-      status.className = 'text-xs min-h-[16px] text-red-500';
-      if (err && err.message === 'ACTIVATE') status.textContent = t['form.activate'] || 'Check your inbox for the FormSubmit activation link, then retry.';
-      else if (err && err.message === 'LOCAL') status.textContent = t['form.local'] || 'Open the live site to send messages.';
-      else status.textContent = t['form.error'] || 'Could not send. Please email me directly.';
-    } finally {
-      btn.disabled = false;
-      btn.classList.remove('opacity-60');
-    }
-  });
-})();
-</script>
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>

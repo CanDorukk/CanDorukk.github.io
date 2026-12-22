@@ -8,39 +8,38 @@ Personal portfolio website of **Semahattin Can Doruk**, Software Developer (mobi
 
 A single-page, static portfolio served with GitHub Pages. It has the following sections:
 
-- **Background:** a short introduction
-- **Skills:** technologies grouped by area
-- **Projects:** selected projects with links to repositories, live websites and Google Play
-- **Experience:** work history and education
-- **Contact:** a contact form and downloadable CVs (English and Turkish)
+- **Projects:** selected projects with screenshots (where a real one exists), my role, the tech stack, the current status and links to the live site, GitHub or Google Play; earlier projects are listed separately
+- **Experience:** work history, including freelance work
+- **Technical skills:** grouped into mobile, web, backend and industrial software / IoT
+- **Education and languages**
+- **Contact:** a contact form, plus Turkish and English CVs that can be viewed or downloaded
 
 ## Features
 
-- English / Turkish language switch (`assets/js/i18n.js`)
-- Responsive layout built with Tailwind CSS (via CDN)
+- Turkish / English content in the same HTML; the language follows the browser and can be switched (choice is remembered)
+- Light and dark themes
+- Responsive layout in plain CSS, no framework and no build step
 - Contact form that submits through FormSubmit
-- Downloadable CVs in `assets/cv/`
 - Privacy policy, terms of use and account deletion pages for my mobile apps (`privacy_policy.html`, `akilli-mutfak/`)
 
 ## Tech stack
 
-- HTML, Tailwind CSS, vanilla JavaScript
-- Google Fonts (Fraunces, Inter, JetBrains Mono) and Material Symbols
-- GitHub Pages (no build step)
+- HTML, CSS, vanilla JavaScript
+- Google Fonts (Fraunces, Inter, JetBrains Mono)
+- GitHub Pages
 
 ## Structure
 
 ```text
-index.html          # Current portfolio (single page)
-assets/js/i18n.js   # EN / TR translations
-assets/img/         # Hero and project images
-assets/cv/          # CV PDFs
-v1/, v2/            # Earlier versions of the portfolio
-privacy_policy.html # Habitly Daily privacy policy
-akilli-mutfak/      # Legal pages for the Akıllı Mutfak app
+index.html            # Current portfolio (single page, TR + EN)
+assets/css/site.css   # Styles
+assets/js/main.js     # Language, theme, menu, project filter, CV dialog, contact form
+assets/img/projects/  # Project screenshots (WebP)
+assets/img/og.png     # Social sharing image
+assets/cv/            # CV PDFs (TR, EN)
+privacy_policy.html   # Habitly Daily privacy policy
+akilli-mutfak/        # Legal pages for the Akıllı Mutfak app
 ```
-
-Other top-level folders hold standalone pages served from the same GitHub Pages domain.
 
 ## Run locally
 

@@ -1,0 +1,163 @@
+(function () {
+  'use strict';
+  var root = document.documentElement;
+
+  /* ---------- Language ---------- */
+  var META = {
+    en: {
+      title: 'Semahattin Can Doruk — Software Developer',
+      desc: 'Semahattin Can Doruk — Software Developer building mobile, web and industrial software: Flutter, ASP.NET Core, Next.js, C# / WPF and ESP32. Projects, experience and CV.'
+    },
+    tr: {
+      title: 'Semahattin Can Doruk — Yazılım Geliştirici',
+      desc: 'Semahattin Can Doruk — mobil, web ve endüstriyel yazılım geliştiren Yazılım Geliştirici: Flutter, ASP.NET Core, Next.js, C# / WPF ve ESP32. Projeler, deneyim ve CV.'
+    }
+  };
+  var ATTRS = ['placeholder', 'alt', 'aria-label'];
+
+  function lang() { return root.lang === 'tr' ? 'tr' : 'en'; }
+
+  function applyLanguage(next) {
+    root.lang = next === 'tr' ? 'tr' : 'en';
+    var l = lang();
+    try { localStorage.setItem('scd-lang', l); } catch (e) {}
+    ATTRS.forEach(function (a) {
+      document.querySelectorAll('[data-' + l + '-' + a + ']').forEach(function (el) {
+        el.setAttribute(a, el.getAttribute('data-' + l + '-' + a));
+      });
+    });
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === l ? 'true' : 'false');
+    });
+    document.title = META[l].title;
+    var d = document.querySelector('meta[name="description"]');
+    if (d) d.setAttribute('content', META[l].desc);
+    updateFilterStatus();
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { applyLanguage(b.getAttribute('data-set-lang')); });
+  });
+
+  /* ---------- Theme ---------- */
+  var themeIcon = document.getElementById('theme-icon');
+  function syncThemeIcon() {
+    if (themeIcon) themeIcon.setAttribute('href', root.classList.contains('dark') ? '#i-sun' : '#i-moon');
+  }
+  var themeBtn = document.getElementById('theme-toggle');
+  if (themeBtn) themeBtn.addEventListener('click', function () {
+    var dark = !root.classList.contains('dark');
+    root.classList.toggle('dark', dark);
+    try { localStorage.setItem('scd-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    syncThemeIcon();
+  });
+  syncThemeIcon();
+
+  /* ---------- Mobile menu ---------- */
+  var menuBtn = document.getElementById('menu-toggle');
+  var menu = document.getElementById('mobile-menu');
+  var menuIcon = document.getElementById('menu-icon');
+  function setMenu(open) {
+    if (!menu) return;
+    menu.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (menuIcon) menuIcon.setAttribute('href', open ? '#i-close' : '#i-menu');
+  }
+  if (menuBtn) menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
+  document.querySelectorAll('[data-close-menu]').forEach(function (a) {
+    a.addEventListener('click', function () { setMenu(false); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu && !menu.hidden) { setMenu(false); menuBtn.focus(); }
+  });
+  window.addEventListener('resize', function () { if (window.innerWidth >= 960) setMenu(false); });
+
+  /* ---------- Project filter ---------- */
+  var filterBtns = document.querySelectorAll('[data-filter]');
+  var cards = document.querySelectorAll('.projects .project');
+  var filterStatus = document.getElementById('filter-status');
+  var currentFilter = 'all';
+  function updateFilterStatus() {
+    if (!filterStatus) return;
+    var n = 0;
+    cards.forEach(function (c) { if (!c.hidden) n++; });
+    filterStatus.textContent = lang() === 'tr' ? n + ' proje gösteriliyor' : 'Showing ' + n + ' projects';
+  }
+  function applyFilter(f) {
+    currentFilter = f;
+    cards.forEach(function (c) {
+      var cats = (c.getAttribute('data-cat') || '').split(/\s+/);
+      c.hidden = !(f === 'all' || cats.indexOf(f) !== -1);
+    });
+    filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === f ? 'true' : 'false'); });
+    updateFilterStatus();
+  }
+  filterBtns.forEach(function (b) {
+    b.addEventListener('click', function () { applyFilter(b.getAttribute('data-filter')); });
+  });
+
+  /* ---------- CV dialog ---------- */
+  var dialog = document.getElementById('cv-dialog');
+  var source = document.getElementById('cv-cards');
+  var target = dialog && dialog.querySelector('[data-cv-block]');
+  if (dialog && source && target && typeof dialog.showModal === 'function') {
+    target.innerHTML = source.innerHTML;
+    var opener = null;
+    document.querySelectorAll('[data-open-cv]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        opener = a;
+        setMenu(false);
+        dialog.showModal();
+      });
+    });
+    function closeDialog() { if (dialog.open) dialog.close(); }
+    dialog.querySelectorAll('[data-close-cv]').forEach(function (b) { b.addEventListener('click', closeDialog); });
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) closeDialog(); });
+    dialog.addEventListener('close', function () {
+      if (opener && document.contains(opener) && opener.offsetParent !== null) opener.focus();
+    });
+  }
+
+  /* ---------- Contact form (FormSubmit) ---------- */
+  var MSG = {
+    en: { sending: 'Sending…', ok: 'Thanks, your message has been sent.', invalid: 'Please fill in every field with a valid email address.',
+          local: 'The form only works on the live site. Please email me directly.', err: 'Could not send. Please email me directly.' },
+    tr: { sending: 'Gönderiliyor…', ok: 'Teşekkürler, mesajınız gönderildi.', invalid: 'Lütfen tüm alanları geçerli bir e-posta adresiyle doldurun.',
+          local: 'Form yalnızca canlı sitede çalışır. Lütfen doğrudan e-posta gönderin.', err: 'Gönderilemedi. Lütfen doğrudan e-posta gönderin.' }
+  };
+  var form = document.getElementById('contact-form');
+  if (form) form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var status = document.getElementById('form-status');
+    var btn = document.getElementById('form-submit');
+    var m = MSG[lang()];
+    if (!form.checkValidity()) {
+      status.className = 'form-status err'; status.textContent = m.invalid;
+      var bad = form.querySelector(':invalid'); if (bad) bad.focus();
+      return;
+    }
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    btn.disabled = true; status.className = 'form-status'; status.textContent = m.sending;
+    fetch('https://formsubmit.co/ajax/semahattincandoruk@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        name: v('f-name'), email: v('f-email'), subject: v('f-subject'), message: v('f-message'),
+        _subject: 'Portfolio: ' + v('f-subject'), _replyto: v('f-email'), _template: 'table'
+      })
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        var ok = res.ok && (data.success === true || data.success === 'true');
+        if (!ok) throw new Error(/web server|HTML files/i.test(String(data.message || '')) ? 'LOCAL' : 'FAILED');
+      });
+    }).then(function () {
+      status.className = 'form-status ok'; status.textContent = m.ok; form.reset();
+    }).catch(function (err) {
+      status.className = 'form-status err';
+      status.textContent = err && err.message === 'LOCAL' ? m.local : m.err;
+    }).then(function () { btn.disabled = false; });
+  });
+
+  applyLanguage(lang());
+  applyFilter(currentFilter);
+})();
