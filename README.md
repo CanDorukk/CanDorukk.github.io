@@ -2,7 +2,7 @@
 
 Personal portfolio website of **Semahattin Can Doruk**, Software Developer (mobile, web and industrial software).
 
-**Live site:** [candorukk.github.io](https://candorukk.github.io/)
+**Live site:** [candoruk.net](https://candoruk.net/)
 
 ## Overview
 
