@@ -3,7 +3,8 @@
   var root = document.documentElement;
 
   /* ---------- Language ---------- */
-  var META = {
+  // Other pages set window.PAGE_META to keep their own title and description.
+  var META = window.PAGE_META || {
     en: {
       title: 'Semahattin Can Doruk — Software Developer',
       desc: 'Semahattin Can Doruk — Software Developer building mobile, web and industrial software: Flutter, ASP.NET Core, Next.js, C# / WPF and ESP32. Projects, experience and CV.'
@@ -137,14 +138,16 @@
       return;
     }
     var v = function (id) { return document.getElementById(id).value.trim(); };
+    var data = {
+      name: v('f-name'), email: v('f-email'), subject: v('f-subject'), message: v('f-message'),
+      _subject: 'Portfolio: ' + v('f-subject'), _replyto: v('f-email'), _template: 'table'
+    };
+    if (v('f-honey')) data._honey = v('f-honey');
     btn.disabled = true; status.className = 'form-status'; status.textContent = m.sending;
     fetch('https://formsubmit.co/ajax/semahattincandoruk@gmail.com', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        name: v('f-name'), email: v('f-email'), subject: v('f-subject'), message: v('f-message'),
-        _subject: 'Portfolio: ' + v('f-subject'), _replyto: v('f-email'), _template: 'table'
-      })
+      body: JSON.stringify(data)
     }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (data) {
         var ok = res.ok && (data.success === true || data.success === 'true');

@@ -7,6 +7,9 @@
 <meta name="description" content="Semahattin Can Doruk — Software Developer building mobile, web and industrial software: Flutter, ASP.NET Core, Next.js, C# / WPF and ESP32. Projects, experience and CV.">
 <meta name="author" content="Semahattin Can Doruk">
 <link rel="canonical" href="https://candoruk.net/">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0b09" media="(prefers-color-scheme: dark)">
 
@@ -724,21 +727,27 @@
           <div class="form-row">
             <div>
               <label for="f-name"><span data-l="en">Name</span><span data-l="tr">Ad Soyad</span></label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required data-en-placeholder="Your name" data-tr-placeholder="Adınız" placeholder="Your name">
+              <input id="f-name" name="name" type="text" maxlength="100" autocomplete="name" required data-en-placeholder="Your name" data-tr-placeholder="Adınız" placeholder="Your name">
             </div>
             <div>
               <label for="f-email"><span data-l="en">Email</span><span data-l="tr">E-posta</span></label>
-              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required data-en-placeholder="you@company.com" data-tr-placeholder="siz@sirket.com" placeholder="you@company.com">
+              <input id="f-email" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" required data-en-placeholder="you@company.com" data-tr-placeholder="siz@sirket.com" placeholder="you@company.com">
             </div>
           </div>
           <div>
             <label for="f-subject"><span data-l="en">Subject</span><span data-l="tr">Konu</span></label>
-            <input id="f-subject" name="subject" type="text" required data-en-placeholder="Role or project" data-tr-placeholder="Pozisyon veya proje" placeholder="Role or project">
+            <input id="f-subject" name="subject" type="text" maxlength="150" required data-en-placeholder="Role or project" data-tr-placeholder="Pozisyon veya proje" placeholder="Role or project">
           </div>
           <div>
             <label for="f-message"><span data-l="en">Message</span><span data-l="tr">Mesaj</span></label>
-            <textarea id="f-message" name="message" rows="5" required></textarea>
+            <textarea id="f-message" name="message" rows="5" maxlength="5000" required></textarea>
           </div>
+          <!-- Honeypot: people never see it; FormSubmit drops messages that fill it in -->
+          <input type="text" name="_honey" id="f-honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+          <p class="form-note">
+            <span data-l="en">Your message reaches my email through FormSubmit, a third-party service. <a href="privacy.html">Privacy notice</a></span>
+            <span data-l="tr">Mesajınız, üçüncü taraf bir hizmet olan FormSubmit aracılığıyla e-postama iletilir. <a href="privacy.html">Gizlilik bildirimi</a></span>
+          </p>
           <div>
             <button class="btn btn-primary" type="submit" id="form-submit"><span data-l="en">Send message</span><span data-l="tr">Mesajı gönder</span></button>
           </div>
@@ -756,7 +765,7 @@
       <a href="https://github.com/CanDorukk" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://www.linkedin.com/in/candorukk" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="#cv" data-open-cv>CV</a>
-      <a href="privacy_policy.html"><span data-l="en">Privacy policy</span><span data-l="tr">Gizlilik politikası</span></a>
+      <a href="privacy.html"><span data-l="en">Privacy notice</span><span data-l="tr">Gizlilik bildirimi</span></a>
     </nav>
   </div>
 </footer>

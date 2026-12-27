@@ -37,6 +37,7 @@ assets/js/main.js     # Language, theme, menu, project filter, CV dialog, contac
 assets/img/projects/  # Project screenshots (WebP)
 assets/img/og.png     # Social sharing image
 assets/cv/            # CV PDFs (TR, EN)
+privacy.html          # Privacy notice for this site (TR + EN)
 privacy_policy.html   # Habitly Daily privacy policy
 akilli-mutfak/        # Legal pages for the Akıllı Mutfak app
 ```
