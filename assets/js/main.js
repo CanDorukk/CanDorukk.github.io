@@ -122,10 +122,17 @@
   /* ---------- Contact form (FormSubmit) ---------- */
   var MSG = {
     en: { sending: 'Sending…', ok: 'Thanks, your message has been sent.', invalid: 'Please fill in every field with a valid email address.',
-          local: 'The form only works on the live site. Please email me directly.', err: 'Could not send. Please email me directly.' },
+          local: 'The form only works on the live site. Please email me directly.', err: 'Could not send. Please email me directly.',
+          slow: 'Still sending. The form service is responding slowly, this can take up to two minutes. Please keep this page open.',
+          timeout: 'No confirmation arrived, so your message may or may not have been delivered. If it is important, please email me directly.' },
     tr: { sending: 'Gönderiliyor…', ok: 'Teşekkürler, mesajınız gönderildi.', invalid: 'Lütfen tüm alanları geçerli bir e-posta adresiyle doldurun.',
-          local: 'Form yalnızca canlı sitede çalışır. Lütfen doğrudan e-posta gönderin.', err: 'Gönderilemedi. Lütfen doğrudan e-posta gönderin.' }
+          local: 'Form yalnızca canlı sitede çalışır. Lütfen doğrudan e-posta gönderin.', err: 'Gönderilemedi. Lütfen doğrudan e-posta gönderin.',
+          slow: 'Hâlâ gönderiliyor. Form hizmeti yavaş yanıt veriyor, bu iki dakikayı bulabilir. Lütfen sayfayı kapatmayın.',
+          timeout: 'Onay alınamadı; mesajınız ulaşmış da olabilir, ulaşmamış da. Önemliyse lütfen doğrudan e-posta gönderin.' }
   };
+  // FormSubmit can take over a minute to answer. Aborting early would report a
+  // failure for a message that may still be delivered, so tell the visitor first.
+  var SLOW_MS = 10000, TIMEOUT_MS = 120000;
   var form = document.getElementById('contact-form');
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -144,12 +151,17 @@
     };
     if (v('f-honey')) data._honey = v('f-honey');
     btn.disabled = true; status.className = 'form-status'; status.textContent = m.sending;
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timedOut = false;
+    var slowTimer = setTimeout(function () { status.textContent = m.slow; }, SLOW_MS);
+    var stopTimer = setTimeout(function () { timedOut = true; if (ctrl) ctrl.abort(); }, TIMEOUT_MS);
     fetch('https://formsubmit.co/ajax/semahattincandoruk@gmail.com', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(data)
+      body: JSON.stringify(data),
+      signal: ctrl ? ctrl.signal : undefined
     }).then(function (res) {
-      return res.json().catch(function () { return {}; }).then(function (data) {
+      return res.json().catch(function (e) { if (timedOut) throw e; return {}; }).then(function (data) {
         var ok = res.ok && (data.success === true || data.success === 'true');
         if (!ok) throw new Error(/web server|HTML files/i.test(String(data.message || '')) ? 'LOCAL' : 'FAILED');
       });
@@ -157,8 +169,8 @@
       status.className = 'form-status ok'; status.textContent = m.ok; form.reset();
     }).catch(function (err) {
       status.className = 'form-status err';
-      status.textContent = err && err.message === 'LOCAL' ? m.local : m.err;
-    }).then(function () { btn.disabled = false; });
+      status.textContent = err && err.message === 'LOCAL' ? m.local : timedOut ? m.timeout : m.err;
+    }).then(function () { clearTimeout(slowTimer); clearTimeout(stopTimer); btn.disabled = false; });
   });
 
   applyLanguage(lang());

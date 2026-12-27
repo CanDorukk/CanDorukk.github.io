@@ -25,7 +25,7 @@ A single-page, static portfolio served with GitHub Pages. It has the following s
 ## Tech stack
 
 - HTML, CSS, vanilla JavaScript
-- Google Fonts (Fraunces, Inter, JetBrains Mono)
+- Self-hosted Fraunces, Inter and JetBrains Mono (SIL Open Font License 1.1)
 - GitHub Pages
 
 ## Structure
@@ -36,6 +36,7 @@ assets/css/site.css   # Styles
 assets/js/main.js     # Language, theme, menu, project filter, CV dialog, contact form
 assets/img/projects/  # Project screenshots (WebP)
 assets/img/og.png     # Social sharing image
+assets/fonts/         # Web fonts (WOFF2) and their licences
 assets/cv/            # CV PDFs (TR, EN)
 privacy.html          # Privacy notice for this site (TR + EN)
 privacy_policy.html   # Habitly Daily privacy policy
