@@ -102,8 +102,8 @@
         <button type="button" data-set-lang="tr" aria-pressed="false" lang="tr">TR</button>
         <button type="button" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
       </div>
-      <button type="button" class="icon-btn" id="theme-toggle" data-en-aria-label="Switch colour theme" data-tr-aria-label="Renk temasını değiştir" aria-label="Switch colour theme">
-        <svg class="icon" aria-hidden="true"><use href="#i-sun" id="theme-icon"/></svg>
+      <button type="button" class="icon-btn theme-wide" id="theme-toggle" data-theme-toggle data-en-aria-label="Switch colour theme" data-tr-aria-label="Renk temasını değiştir" aria-label="Switch colour theme">
+        <svg class="icon" aria-hidden="true"><use href="#i-sun" data-theme-icon/></svg>
       </button>
       <a href="#cv" class="btn btn-sm header-cv" data-open-cv>
         <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
@@ -117,15 +117,19 @@
 
   <div class="mobile-menu" id="mobile-menu" hidden>
     <nav class="container" aria-label="Mobile">
-      <a href="#projects" data-close-menu><span data-l="en">Projects</span><span data-l="tr">Projeler</span></a>
-      <a href="#experience" data-close-menu><span data-l="en">Experience</span><span data-l="tr">Deneyim</span></a>
-      <a href="#skills" data-close-menu><span data-l="en">Skills</span><span data-l="tr">Yetkinlikler</span></a>
-      <a href="#education" data-close-menu><span data-l="en">Education</span><span data-l="tr">Eğitim</span></a>
-      <a href="#contact" data-close-menu><span data-l="en">Contact</span><span data-l="tr">İletişim</span></a>
+      <a href="#projects" data-close-menu><span class="num" aria-hidden="true">01</span><span data-l="en">Projects</span><span data-l="tr">Projeler</span></a>
+      <a href="#experience" data-close-menu><span class="num" aria-hidden="true">02</span><span data-l="en">Experience</span><span data-l="tr">Deneyim</span></a>
+      <a href="#skills" data-close-menu><span class="num" aria-hidden="true">03</span><span data-l="en">Skills</span><span data-l="tr">Yetkinlikler</span></a>
+      <a href="#education" data-close-menu><span class="num" aria-hidden="true">04</span><span data-l="en">Education</span><span data-l="tr">Eğitim</span></a>
+      <a href="#contact" data-close-menu><span class="num" aria-hidden="true">05</span><span data-l="en">Contact</span><span data-l="tr">İletişim</span></a>
       <a href="#cv" class="btn btn-primary" data-open-cv data-close-menu>
         <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
         <span data-l="en">View or download CV</span><span data-l="tr">CV'yi görüntüle veya indir</span>
       </a>
+      <button type="button" class="btn menu-theme" data-theme-toggle>
+        <svg class="icon" aria-hidden="true"><use href="#i-sun" data-theme-icon/></svg>
+        <span data-l="en">Switch colour theme</span><span data-l="tr">Renk temasını değiştir</span>
+      </button>
     </nav>
   </div>
 </header>
@@ -134,41 +138,40 @@
 
   <!-- Hero -->
   <section class="hero" id="top">
-    <div class="container">
-      <p class="kicker">
-        <span data-l="en">Software Developer · Mobile, Web and Industrial Software</span>
-        <span data-l="tr">Yazılım Geliştirici · Mobil, Web ve Endüstriyel Yazılım</span>
-      </p>
-      <h1>
-        <span data-l="en">I build mobile, web and industrial software.</span>
-        <span data-l="tr">Mobil, web ve endüstriyel yazılım geliştiriyorum.</span>
-      </h1>
-      <p class="lead">
-        <span data-l="en">I'm Semahattin Can Doruk. At ESB I develop the earthquake-safety app ZATU and corporate websites; as a freelancer I build client websites. Before that I worked on an industrial bioreactor control system, an ESP32-based IoT product and autonomous agricultural robots.</span>
-        <span data-l="tr">Ben Semahattin Can Doruk. ESB'de deprem güvenliği uygulaması ZATU'yu ve kurumsal web sitelerini geliştiriyorum; freelance olarak müşteri web siteleri hazırlıyorum. Öncesinde endüstriyel biyoreaktör kontrol sistemi, ESP32 tabanlı bir IoT ürünü ve otonom tarım robotları üzerinde çalıştım.</span>
-      </p>
-      <div class="hero-cta">
-        <a href="#projects" class="btn btn-primary"><span data-l="en">View projects</span><span data-l="tr">Projeleri incele</span></a>
-        <a href="#cv" class="btn" data-open-cv><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span data-l="en">CV</span><span data-l="tr">CV</span></a>
-        <a href="#contact" class="btn"><span data-l="en">Get in touch</span><span data-l="tr">İletişime geç</span></a>
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <p class="kicker"><span data-l="en">Semahattin Can Doruk&nbsp;· Software Developer</span><span data-l="tr">Semahattin Can Doruk&nbsp;· Yazılım Geliştirici</span></p>
+        <h1>
+          <span data-l="en">I build mobile, web and industrial software projects.</span>
+          <span data-l="tr">Mobil, web ve endüstriyel yazılım projeleri geliştiriyorum.</span>
+        </h1>
+        <p class="lead">
+          <span data-l="en">At ESB I developed ZATU, an earthquake-safety app, and corporate websites. I also build websites for freelance clients. Before that I worked on the control system of an industrial bioreactor, an ESP32-based IoT product and autonomous agricultural robots.</span>
+          <span data-l="tr">ESB'de deprem güvenliği uygulaması ZATU'yu ve kurumsal web sitelerini geliştirdim. Freelance olarak da müşterilerim için web siteleri hazırlıyorum. Daha önce endüstriyel bir biyoreaktörün kontrol sistemi, ESP32 tabanlı bir IoT ürünü ve otonom tarım robotları üzerinde çalıştım.</span>
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary"><span data-l="en">View projects</span><span data-l="tr">Projeleri incele</span></a>
+          <a href="#cv" class="btn" data-open-cv><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>CV</a>
+          <a href="#contact" class="btn"><span data-l="en">Get in touch</span><span data-l="tr">İletişime geç</span></a>
+        </div>
       </div>
 
       <dl class="facts">
         <div>
-          <dt><span data-l="en">Currently</span><span data-l="tr">Şu an</span></dt>
-          <dd><span data-l="en">Software Developer at ESB</span><span data-l="tr">ESB'de Yazılım Geliştirici</span></dd>
-        </div>
-        <div>
-          <dt><span data-l="en">Also</span><span data-l="tr">Ayrıca</span></dt>
-          <dd><span data-l="en">Freelance web projects</span><span data-l="tr">Freelance web projeleri</span></dd>
+          <dt>Freelance</dt>
+          <dd><span data-l="en">Corporate websites</span><span data-l="tr">Kurumsal web siteleri</span></dd>
         </div>
         <div>
           <dt><span data-l="en">Education</span><span data-l="tr">Eğitim</span></dt>
-          <dd><span data-l="en">B.Sc. · GPA 3.03 / 4.00</span><span data-l="tr">Lisans · GNO 3.03 / 4.00</span></dd>
+          <dd><span data-l="en">B.Sc.&nbsp;· GPA 3.03&nbsp;/&nbsp;4.00</span><span data-l="tr">Lisans&nbsp;· GNO 3.03&nbsp;/&nbsp;4.00</span></dd>
         </div>
         <div>
           <dt><span data-l="en">Languages</span><span data-l="tr">Diller</span></dt>
-          <dd><span data-l="en">Turkish · English B2–C1</span><span data-l="tr">Türkçe · İngilizce B2–C1</span></dd>
+          <dd><span data-l="en">Turkish&nbsp;· English <span class="nowrap">B2–C1</span></span><span data-l="tr">Türkçe&nbsp;· İngilizce <span class="nowrap">B2–C1</span></span></dd>
+        </div>
+        <div>
+          <dt><span data-l="en">Location</span><span data-l="tr">Konum</span></dt>
+          <dd>Türkiye</dd>
         </div>
       </dl>
     </div>
@@ -180,11 +183,7 @@
       <div class="section-head">
         <div>
           <p class="kicker">01</p>
-          <h2 class="section-title" id="projects-title"><span data-l="en">Selected projects</span><span data-l="tr">Öne çıkan projeler</span></h2>
-          <p class="section-lead">
-            <span data-l="en">What each project is, what I did on it, its current status, and where you can see it. Client source code is private, so client projects link to the live site when there is one.</span>
-            <span data-l="tr">Her projenin ne olduğu, projedeki rolüm, güncel durumu ve nereden incelenebileceği. Müşteri kaynak kodları gizli olduğu için müşteri projelerinde, varsa yalnızca canlı siteye bağlantı veriyorum.</span>
-          </p>
+          <h2 class="section-title" id="projects-title"><span data-l="en">My projects</span><span data-l="tr">Projelerim</span></h2>
         </div>
         <div class="filters" role="group" data-en-aria-label="Filter projects" data-tr-aria-label="Projeleri filtrele" aria-label="Filter projects">
           <button type="button" data-filter="all" aria-pressed="true"><span data-l="en">All</span><span data-l="tr">Tümü</span></button>
@@ -195,30 +194,30 @@
       </div>
       <p class="sr-only" aria-live="polite" id="filter-status"></p>
 
-      <div class="projects">
+      <div class="projects" data-show="all">
 
         <!-- Habitly Daily -->
         <article class="project wide" data-cat="mobile">
           <div class="project-media">
-            <img src="assets/img/projects/habitly.webp" width="1600" height="1000" loading="lazy" decoding="async"
+            <img src="assets/img/projects/habitly-2.webp" width="1600" height="1000" loading="lazy" decoding="async"
                  data-en-alt="Habitly Daily app screens" data-tr-alt="Habitly Daily uygulama ekranları" alt="Habitly Daily app screens">
           </div>
           <div class="project-body">
             <div class="project-top">
               <div>
                 <h3>Habitly Daily</h3>
-                <p class="context"><span data-l="en">Personal project · Mobile app</span><span data-l="tr">Kişisel proje · Mobil uygulama</span></p>
+                <p class="context"><span data-l="en">Personal project&nbsp;· Mobile app</span><span data-l="tr">Kişisel proje&nbsp;· Mobil uygulama</span></p>
               </div>
               <span class="status live"><span data-l="en">Live on Google Play</span><span data-l="tr">Google Play'de yayında</span></span>
             </div>
             <p class="desc">
-              <span data-l="en">Habit-tracking app with reminders, focus sessions and offline-first local storage.</span>
-              <span data-l="tr">Hatırlatıcı, odak seansı ve offline-first yerel veri saklama özelliklerine sahip alışkanlık takip uygulaması.</span>
+              <span data-l="en">A habit tracker with reminders and focus sessions. It keeps its data on the phone and works offline.</span>
+              <span data-l="tr">Hatırlatıcıları ve odak seansları olan bir alışkanlık takip uygulaması. Verileri telefonda saklar, internet olmadan da çalışır.</span>
             </p>
             <p class="role">
               <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
-              <span data-l="en">Design and development, Google AdMob and in-app purchase integration, and the Google Play release process end to end.</span>
-              <span data-l="tr">Tasarım ve geliştirme, Google AdMob ve uygulama içi satın alma entegrasyonu, Google Play yayın sürecinin baştan sona yürütülmesi.</span>
+              <span data-l="en">I designed and developed the app, added Google AdMob ads and in-app purchases, and took it through the Google Play release.</span>
+              <span data-l="tr">Uygulamayı tasarlayıp geliştirdim, Google AdMob reklamlarını ve uygulama içi satın almayı ekledim, Google Play yayın sürecini yürüttüm.</span>
             </p>
             <div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Riverpod</span><span class="chip">Hive</span><span class="chip">AdMob</span><span class="chip">In-App Purchase</span></div>
             <div class="project-links">
@@ -230,57 +229,61 @@
         </article>
 
         <!-- ZATU -->
-        <article class="project" data-cat="mobile web">
+        <article class="project split" data-cat="mobile web">
           <div class="project-band">
             <span class="glyph" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
             <p><span data-l="en">Flutter app · ASP.NET Core API · React admin panel</span><span data-l="tr">Flutter uygulaması · ASP.NET Core API · React yönetim paneli</span></p>
           </div>
           <div class="project-body">
+            <div class="project-col">
             <div class="project-top">
               <div>
-                <h3><span data-l="en">ZATU — Mobile App &amp; Admin Panel</span><span data-l="tr">ZATU — Mobil Uygulama ve Yönetim Paneli</span></h3>
-                <p class="context"><span data-l="en">ESB · Earthquake and disaster safety</span><span data-l="tr">ESB · Deprem ve afet güvenliği</span></p>
+                <h3><span data-l="en">ZATU Mobile App &amp; Admin Panel</span><span data-l="tr">ZATU Mobil Uygulaması ve Yönetim Paneli</span></h3>
+                <p class="context"><span data-l="en">ESB&nbsp;· Earthquake and disaster safety</span><span data-l="tr">ESB&nbsp;· Deprem ve afet güvenliği</span></p>
               </div>
-              <span class="status dev"><span data-l="en">In development</span><span data-l="tr">Geliştirme aşamasında</span></span>
+              <span class="status field"><span data-l="en">Company project</span><span data-l="tr">Şirket projesi</span></span>
             </div>
             <p class="desc">
-              <span data-l="en">Hold-to-alert emergency notifications, a mutual trusted-contact network, live location sharing during emergencies, photo damage reports and offline preparedness guides. The admin panel has TOTP MFA, role-based access and audit logging.</span>
-              <span data-l="tr">Basılı tutarak acil durum bildirimi, karşılıklı yakın ağı, acil durumda canlı konum paylaşımı, fotoğraflı hasar bildirimi ve çevrimdışı hazırlık rehberleri. Yönetim panelinde TOTP MFA, rol tabanlı yetkilendirme ve audit log.</span>
+              <span data-l="en">The app has hold-to-send emergency alerts, a mutual trusted-contact network, live location sharing during emergencies, photo damage reports and offline preparedness guides. The admin panel has two-step sign-in (TOTP), role-based access and an audit log.</span>
+              <span data-l="tr">Uygulamada basılı tutarak gönderilen acil durum bildirimi, karşılıklı yakın ağı, acil durumda canlı konum paylaşımı, fotoğraflı hasar bildirimi ve çevrimdışı hazırlık rehberleri var. Yönetim paneli iki adımlı giriş (TOTP), rol tabanlı yetkilendirme ve denetim kaydı içeriyor.</span>
             </p>
+            </div>
+            <div class="project-col">
             <p class="role">
               <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
-              <span data-l="en">Starting from the product idea, designed the UI/UX and system architecture; developing every layer: mobile app, backend, background service and admin panel. Verified with integration tests, CI and load tests.</span>
-              <span data-l="tr">Ürün fikrinden yola çıkarak UI/UX tasarımını ve sistem mimarisini oluşturdum; mobil uygulama, backend, arka plan servisi ve yönetim paneli dahil tüm katmanları geliştiriyorum. Entegrasyon testleri, CI ve yük testleriyle doğrulama.</span>
+              <span data-l="en">Working from the product idea, I designed the UI/UX and the system architecture. I developed the mobile app, the backend, the background service and the admin panel, and set up integration tests, load tests and CI.</span>
+              <span data-l="tr">Ürün fikrinden yola çıkarak UI/UX tasarımını ve sistem mimarisini hazırladım. Mobil uygulamayı, backend'i, arka plan servisini ve yönetim panelini geliştirdim; entegrasyon testlerini, yük testlerini ve CI'ı kurdum.</span>
             </p>
             <div class="chips"><span class="chip">Flutter</span><span class="chip">Riverpod</span><span class="chip">ASP.NET Core</span><span class="chip">EF Core</span><span class="chip">PostgreSQL / PostGIS</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Docker</span></div>
             <div class="project-links">
-              <span class="private"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-l="en">Not yet released · company project, code is private</span><span data-l="tr">Henüz yayında değil · şirket projesi, kod gizli</span></span>
+              <span class="private"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-l="en">Not released, source code is private</span><span data-l="tr">Yayında değil, kaynak kodu gizli</span></span>
+            </div>
             </div>
           </div>
         </article>
 
         <!-- Akkayalar -->
-        <article class="project" data-cat="web">
+        <article class="project third tablet-wide" data-cat="web">
           <div class="project-media">
-            <img src="assets/img/projects/akkayalar.webp" width="1600" height="1000" loading="lazy" decoding="async"
+            <img src="assets/img/projects/akkayalar-2.webp" width="1280" height="800" loading="lazy" decoding="async"
                  data-en-alt="Akkayalar corporate website home page" data-tr-alt="Akkayalar kurumsal web sitesi ana sayfası" alt="Akkayalar corporate website home page">
           </div>
           <div class="project-body">
             <div class="project-top">
               <div>
                 <h3><span data-l="en">Akkayalar Corporate Website &amp; CMS</span><span data-l="tr">Akkayalar Kurumsal Web Sitesi ve CMS</span></h3>
-                <p class="context"><span data-l="en">ESB · Client project</span><span data-l="tr">ESB · Müşteri projesi</span></p>
+                <p class="context"><span data-l="en">ESB&nbsp;· Client project</span><span data-l="tr">ESB&nbsp;· Müşteri projesi</span></p>
               </div>
-              <span class="status dev"><span data-l="en">Under maintenance</span><span data-l="tr">Bakımda</span></span>
+              <span class="status field"><span data-l="en">Completed</span><span data-l="tr">Tamamlandı</span></span>
             </div>
             <p class="desc">
-              <span data-l="en">Corporate website with an admin panel for news, documents, the board of directors, org chart, committees and a media library, plus role-based user management, audit logging and a maintenance mode.</span>
-              <span data-l="tr">Haber, doküman, yönetim kurulu, organizasyon şeması, komite ve medya kütüphanesi yönetimi; rol tabanlı kullanıcı yönetimi, audit log ve bakım modu içeren yönetim paneliyle kurumsal web sitesi.</span>
+              <span data-l="en">Corporate website and its admin panel. News, documents, company information and the media library are managed from the panel, which has role-based user management and an audit log.</span>
+              <span data-l="tr">Kurumsal web sitesi ve yönetim paneli. Haberler, dokümanlar, kurumsal bilgiler ve medya kütüphanesi panelden yönetiliyor. Rol tabanlı kullanıcı yönetimi ve denetim kaydı var.</span>
             </p>
             <p class="role">
               <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
-              <span data-l="en">Built the website and the CMS / admin panel at ESB.</span>
-              <span data-l="tr">ESB bünyesinde web sitesini ve CMS / yönetim panelini geliştirdim.</span>
+              <span data-l="en">I completed the development of the website and its CMS at ESB.</span>
+              <span data-l="tr">Web sitesinin ve CMS'in geliştirmesini ESB bünyesinde tamamladım.</span>
             </p>
             <div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">Supabase</span></div>
             <div class="project-links">
@@ -292,7 +295,7 @@
         </article>
 
         <!-- KG İş ve İstif -->
-        <article class="project" data-cat="web">
+        <article class="project third" data-cat="web">
           <div class="project-media">
             <img src="assets/img/projects/kgisveistif.webp" width="1600" height="1000" loading="lazy" decoding="async"
                  data-en-alt="KG İş ve İstif website on desktop and mobile" data-tr-alt="KG İş ve İstif web sitesi, masaüstü ve mobil görünüm" alt="KG İş ve İstif website on desktop and mobile">
@@ -300,19 +303,19 @@
           <div class="project-body">
             <div class="project-top">
               <div>
-                <h3><span data-l="en">KG İş ve İstif Makineleri</span><span data-l="tr">KG İş ve İstif Makineleri</span></h3>
-                <p class="context"><span data-l="en">Freelance · Corporate website</span><span data-l="tr">Freelance · Kurumsal web sitesi</span></p>
+                <h3>KG İş ve İstif Makineleri</h3>
+                <p class="context"><span data-l="en">Freelance&nbsp;· Corporate website</span><span data-l="tr">Freelance&nbsp;· Kurumsal web sitesi</span></p>
               </div>
               <span class="status live"><span data-l="en">Live</span><span data-l="tr">Yayında</span></span>
             </div>
             <p class="desc">
-              <span data-l="en">Corporate website for a company that sells, rents and services construction and container-handling machinery.</span>
-              <span data-l="tr">İş ve istif makineleri satış, kiralama ve servis hizmeti veren bir firmanın kurumsal web sitesi.</span>
+              <span data-l="en">Website for a company that sells, rents and services construction and container-handling machinery.</span>
+              <span data-l="tr">İş ve istif makineleri satan, kiralayan ve servis hizmeti veren bir firmanın web sitesi.</span>
             </p>
             <p class="role">
               <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
-              <span data-l="en">Developed and launched the site, including responsive design and technical SEO.</span>
-              <span data-l="tr">Siteyi geliştirip canlıya aldım; responsive tasarım ve teknik SEO uygulamalarını yaptım.</span>
+              <span data-l="en">I developed and launched the site, including responsive design and technical SEO.</span>
+              <span data-l="tr">Siteyi mobil uyumlu tasarımı ve teknik SEO çalışmasıyla birlikte geliştirip yayına aldım.</span>
             </p>
             <div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS</span></div>
             <div class="project-links">
@@ -324,7 +327,7 @@
         </article>
 
         <!-- AFKOR -->
-        <article class="project" data-cat="web">
+        <article class="project third" data-cat="web">
           <div class="project-media">
             <img src="assets/img/projects/afkor.webp" width="1600" height="1000" loading="lazy" decoding="async"
                  data-en-alt="AFKOR website on desktop and mobile" data-tr-alt="AFKOR web sitesi, masaüstü ve mobil görünüm" alt="AFKOR website on desktop and mobile">
@@ -333,18 +336,18 @@
             <div class="project-top">
               <div>
                 <h3><span data-l="en">AFKOR Corporate Website</span><span data-l="tr">AFKOR Kurumsal Web Sitesi</span></h3>
-                <p class="context"><span data-l="en">ESB · Disaster-coordination NGO</span><span data-l="tr">ESB · Afet koordinasyon derneği</span></p>
+                <p class="context"><span data-l="en">ESB&nbsp;· National disaster-coordination NGO</span><span data-l="tr">ESB&nbsp;· Ulusal afet koordinasyon derneği</span></p>
               </div>
               <span class="status off"><span data-l="en">Not live</span><span data-l="tr">Yayında değil</span></span>
             </div>
             <p class="desc">
-              <span data-l="en">Multi-page website for a national disaster-coordination NGO: about pages, projects, media, and volunteer and donation sections.</span>
-              <span data-l="tr">Ulusal bir afet koordinasyon sivil toplum kuruluşu için çok sayfalı web sitesi: kurumsal sayfalar, projeler, medya, gönüllü ve bağış bölümleri.</span>
+              <span data-l="en">A multi-page site with about pages, projects, media, and volunteer and donation sections.</span>
+              <span data-l="tr">Kurumsal sayfalar, projeler, medya, gönüllülük ve bağış bölümlerinden oluşan çok sayfalı bir site.</span>
             </p>
             <p class="role">
               <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
-              <span data-l="en">Built the website at ESB. Screenshot taken from the source code on GitHub.</span>
-              <span data-l="tr">Web sitesini ESB bünyesinde geliştirdim. Ekran görüntüsü GitHub'daki kaynak koddan alındı.</span>
+              <span data-l="en">I developed the site at ESB.</span>
+              <span data-l="tr">Siteyi ESB bünyesinde geliştirdim.</span>
             </p>
             <div class="chips"><span class="chip">HTML</span><span class="chip">Tailwind CSS</span><span class="chip">JavaScript</span><span class="chip">Python</span></div>
             <div class="project-links">
@@ -365,24 +368,53 @@
             <div class="project-top">
               <div>
                 <h3>Voice2 Note AI</h3>
-                <p class="context"><span data-l="en">Personal project · Mobile app</span><span data-l="tr">Kişisel proje · Mobil uygulama</span></p>
+                <p class="context"><span data-l="en">Personal project&nbsp;· Mobile app</span><span data-l="tr">Kişisel proje&nbsp;· Mobil uygulama</span></p>
               </div>
-              <span class="status"><span data-l="en">On GitHub</span><span data-l="tr">GitHub'da</span></span>
             </div>
             <p class="desc">
-              <span data-l="en">Flutter Android app that transcribes voice recordings, generates TextRank-based summaries and exports notes as PDF. Transcription runs on a separate server built with faster-whisper and FastAPI.</span>
-              <span data-l="tr">Ses kayıtlarını metne dönüştüren, TextRank tabanlı özet çıkaran ve notları PDF olarak dışa aktaran Flutter tabanlı Android uygulaması. Transkripsiyon, faster-whisper ve FastAPI ile çalışan ayrı bir sunucuda yapılır.</span>
+              <span data-l="en">An Android app that turns voice recordings into text, summarises them and exports the notes as PDF. Summaries are made with TextRank. Transcription runs on a separate FastAPI server that uses faster-whisper.</span>
+              <span data-l="tr">Ses kayıtlarını metne çeviren, özet çıkaran ve notları PDF olarak dışa aktaran bir Android uygulaması. Özetler TextRank ile hazırlanıyor. Metne çevirme işi, faster-whisper kullanan ayrı bir FastAPI sunucusunda yapılıyor.</span>
             </p>
             <p class="role">
               <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
-              <span data-l="en">Built the mobile app and designed the separate transcription server.</span>
-              <span data-l="tr">Mobil uygulamayı geliştirdim ve ayrı çalışan transkripsiyon sunucusunu tasarladım.</span>
+              <span data-l="en">I built the mobile app and designed the transcription server.</span>
+              <span data-l="tr">Mobil uygulamayı geliştirdim ve transkripsiyon sunucusunu tasarladım.</span>
             </p>
             <div class="chips"><span class="chip">Flutter</span><span class="chip">Riverpod</span><span class="chip">SQLite</span><span class="chip">FastAPI</span><span class="chip">faster-whisper</span></div>
             <div class="project-links">
               <a class="btn btn-sm" href="https://github.com/CanDorukk/Voice2Note-AI" target="_blank" rel="noopener noreferrer">
                 <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub<span class="sr-only"> (<span data-l="en">opens in a new tab</span><span data-l="tr">yeni sekmede açılır</span>)</span>
               </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- UGF Smart Sprinkler -->
+        <article class="project" data-cat="industrial mobile">
+          <div class="project-band">
+            <span class="glyph" aria-hidden="true"><svg class="icon"><use href="#i-drop"/></svg></span>
+            <p><span data-l="en">ESP32 firmware · Flutter app · Supabase</span><span data-l="tr">ESP32 yazılımı · Flutter uygulaması · Supabase</span></p>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <div>
+                <h3>Smart Sprinkler (IoT)</h3>
+                <p class="context"><span data-l="en">UGF Makine&nbsp;· Jul&nbsp;2025 – Jan&nbsp;2026</span><span data-l="tr">UGF Makine&nbsp;· Tem&nbsp;2025 – Oca&nbsp;2026</span></p>
+              </div>
+              <span class="status field"><span data-l="en">Company project</span><span data-l="tr">Şirket projesi</span></span>
+            </div>
+            <p class="desc">
+              <span data-l="en">A smart irrigation product based on the ESP32. Users connect to the device's own <span class="nowrap">Wi-Fi</span> from the mobile app and set up the local network without technical support.</span>
+              <span data-l="tr">ESP32 tabanlı akıllı sulama ürünü. Kullanıcı mobil uygulamadan cihazın kendi <span class="nowrap">Wi-Fi</span> ağına bağlanıyor ve yerel ağ ayarlarını teknik destek almadan yapabiliyor.</span>
+            </p>
+            <p class="role">
+              <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
+              <span data-l="en">I designed and developed the whole product on my own: the ESP32 firmware, the Flutter app and a Supabase / PostgreSQL backend with Row-Level Security, authentication and realtime data.</span>
+              <span data-l="tr">Ürünün tamamını tek başıma tasarlayıp geliştirdim: ESP32 yazılımı, Flutter mobil uygulaması ve Row-Level Security, kimlik doğrulama ve gerçek zamanlı veri akışı içeren Supabase / PostgreSQL backend'i.</span>
+            </p>
+            <div class="chips"><span class="chip">ESP32</span><span class="chip">Flutter</span><span class="chip">Supabase</span><span class="chip">PostgreSQL</span></div>
+            <div class="project-links">
+              <span class="private"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-l="en">Source code is private</span><span data-l="tr">Kaynak kodu gizli</span></span>
             </div>
           </div>
         </article>
@@ -397,52 +429,22 @@
             <div class="project-top">
               <div>
                 <h3><span data-l="en">Bioreactor Control &amp; Monitoring System</span><span data-l="tr">Biyoreaktör Kontrol ve İzleme Sistemi</span></h3>
-                <p class="context"><span data-l="en">SANCAKTAR Mekatronik · Jul 2025 – Mar 2026</span><span data-l="tr">SANCAKTAR Mekatronik · Tem 2025 – Mar 2026</span></p>
+                <p class="context"><span data-l="en">SANCAKTAR Mekatronik&nbsp;· Jul&nbsp;2025 – Mar&nbsp;2026</span><span data-l="tr">SANCAKTAR Mekatronik&nbsp;· Tem&nbsp;2025 – Mar&nbsp;2026</span></p>
               </div>
               <span class="status field"><span data-l="en">Company project</span><span data-l="tr">Şirket projesi</span></span>
             </div>
             <p class="desc">
-              <span data-l="en">Control and monitoring software for an industrial bioreactor. It processes pH, redox, pO2, turbidity, stirrer, gas-mix and total-flow data, calculates control values and sends them back to the embedded system; interlocks keep the system within its safe operating range.</span>
-              <span data-l="tr">Endüstriyel bir biyoreaktör için kontrol ve izleme yazılımı. pH, redoks, pO2, bulanıklık, karıştırıcı, gaz karışımı ve toplam akış verilerini işler, kontrol değerlerini hesaplayıp gömülü sisteme geri gönderir; kilit mekanizmaları sistemi güvenli çalışma aralığında tutar.</span>
+              <span data-l="en">Control and monitoring software for an industrial bioreactor. It processes pH, redox, pO2, turbidity, stirrer, gas-mix and total-flow data, calculates the control values and sends them to the embedded system. Interlocks keep the system within its safe operating range.</span>
+              <span data-l="tr">Endüstriyel bir biyoreaktörün kontrol ve izleme yazılımı. pH, redoks, pO2, bulanıklık, karıştırıcı, gaz karışımı ve toplam akış verilerini işliyor, kontrol değerlerini hesaplayıp gömülü sisteme gönderiyor. Kilit mekanizmaları sistemi güvenli çalışma aralığında tutuyor.</span>
             </p>
             <p class="role">
               <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
-              <span data-l="en">Led development from start to finish: the C# / WPF desktop app, its rebuild in Flutter Desktop, bidirectional UART communication, Supabase integration and hardening of the on-site Linux device.</span>
-              <span data-l="tr">Geliştirme sürecini baştan sona yürüttüm: C# / WPF masaüstü uygulaması, Flutter Desktop ile yeniden yazım, çift yönlü UART haberleşmesi, Supabase entegrasyonu ve sahadaki Linux cihazının güvenliği.</span>
+              <span data-l="en">I led development from start to finish. I wrote the desktop app in C# / WPF, then rebuilt it in Flutter Desktop. I also handled the two-way UART communication, the Supabase integration and the security of the on-site Linux device.</span>
+              <span data-l="tr">Geliştirmeyi baştan sona ben yürüttüm. Masaüstü uygulamasını önce C# / WPF ile yazdım, sonra Flutter Desktop ile yeniden geliştirdim. Çift yönlü UART haberleşmesini, Supabase entegrasyonunu ve sahadaki Linux cihazının güvenliğini de üstlendim.</span>
             </p>
             <div class="chips"><span class="chip">C#</span><span class="chip">WPF</span><span class="chip">MVVM</span><span class="chip">Flutter Desktop</span><span class="chip">UART</span><span class="chip">Supabase</span><span class="chip">Linux</span></div>
             <div class="project-links">
-              <span class="private"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-l="en">No public screenshots or code</span><span data-l="tr">Herkese açık görsel veya kod yok</span></span>
-            </div>
-          </div>
-        </article>
-
-        <!-- UGF Smart Sprinkler -->
-        <article class="project" data-cat="industrial mobile">
-          <div class="project-band">
-            <span class="glyph" aria-hidden="true"><svg class="icon"><use href="#i-drop"/></svg></span>
-            <p><span data-l="en">ESP32 firmware · Flutter app · Supabase</span><span data-l="tr">ESP32 firmware · Flutter uygulaması · Supabase</span></p>
-          </div>
-          <div class="project-body">
-            <div class="project-top">
-              <div>
-                <h3>Smart Sprinkler (IoT)</h3>
-                <p class="context"><span data-l="en">UGF Makine · Jul 2025 – Jan 2026</span><span data-l="tr">UGF Makine · Tem 2025 – Oca 2026</span></p>
-              </div>
-              <span class="status field"><span data-l="en">Company project</span><span data-l="tr">Şirket projesi</span></span>
-            </div>
-            <p class="desc">
-              <span data-l="en">ESP32-based smart irrigation product. Through the device's Wi-Fi Access Point mode, users connect from the mobile app and configure local network settings without technical support.</span>
-              <span data-l="tr">ESP32 tabanlı akıllı sulama ürünü. Cihazın Wi-Fi Access Point modu sayesinde kullanıcılar mobil uygulamadan cihaza bağlanıp yerel ağ ayarlarını teknik desteğe ihtiyaç duymadan yapabiliyor.</span>
-            </p>
-            <p class="role">
-              <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
-              <span data-l="en">Designed and developed the complete product on my own: ESP32 firmware, Flutter mobile app and a Supabase / PostgreSQL backend with Row-Level Security, authentication and realtime data.</span>
-              <span data-l="tr">Ürünün tamamını tek başıma tasarlayıp geliştirdim: ESP32 firmware, Flutter mobil uygulaması ve Row-Level Security, kimlik doğrulama ve realtime veri akışı içeren Supabase / PostgreSQL backend.</span>
-            </p>
-            <div class="chips"><span class="chip">ESP32</span><span class="chip">Flutter</span><span class="chip">Supabase</span><span class="chip">PostgreSQL</span></div>
-            <div class="project-links">
-              <span class="private"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-l="en">No public screenshots or code</span><span data-l="tr">Herkese açık görsel veya kod yok</span></span>
+              <span class="private"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-l="en">Source code is private</span><span data-l="tr">Kaynak kodu gizli</span></span>
             </div>
           </div>
         </article>
@@ -457,18 +459,18 @@
             <div class="project-top">
               <div>
                 <h3><span data-l="en">BITalino EMG Runner Game</span><span data-l="tr">BITalino EMG Koşu Oyunu</span></h3>
-                <p class="context"><span data-l="en">Erasmus+ · Universidade da Beira Interior, Spring 2026</span><span data-l="tr">Erasmus+ · Universidade da Beira Interior, 2026 Bahar</span></p>
+                <p class="context"><span data-l="en">Erasmus+&nbsp;· Universidade da Beira Interior, Spring&nbsp;2026</span><span data-l="tr">Erasmus+&nbsp;· Universidade da Beira Interior, 2026&nbsp;Bahar</span></p>
               </div>
-              <span class="status"><span data-l="en">Prototype</span><span data-l="tr">Prototip</span></span>
+              <span class="status "><span data-l="en">Prototype</span><span data-l="tr">Prototip</span></span>
             </div>
             <p class="desc">
-              <span data-l="en">EMG-controlled 3D runner prototype for paediatric physiotherapy. Arm muscle signals from a BITalino device are processed in Python and streamed to Unity over UDP; the player steers by activating the left or right arm.</span>
-              <span data-l="tr">Çocuk fizyoterapisi için EMG kontrollü 3D koşu oyunu prototipi. BITalino cihazından alınan kol kası sinyalleri Python'da işlenip UDP ile Unity'ye aktarılıyor; oyuncu sol veya sağ kolunu kasarak karakteri yönlendiriyor.</span>
+              <span data-l="en">A 3D runner game for paediatric physiotherapy, controlled with EMG. A BITalino device picks up arm muscle signals, Python processes them and sends them to Unity over UDP. The player steers by tensing the left or right arm.</span>
+              <span data-l="tr">Çocuk fizyoterapisi için EMG ile kontrol edilen 3D koşu oyunu. BITalino cihazı kol kaslarının sinyallerini alıyor, Python bunları işleyip UDP ile Unity'ye gönderiyor. Oyuncu sol veya sağ kolunu kasarak karakteri yönlendiriyor.</span>
             </p>
             <p class="role">
               <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
-              <span data-l="en">Built the EMG layer: signal processing and calibration in Python, and the Unity components for input, calibration screens, live graphs and session reports.</span>
-              <span data-l="tr">EMG katmanını geliştirdim: Python'da sinyal işleme ve kalibrasyon; Unity tarafında giriş, kalibrasyon ekranları, canlı grafikler ve oturum raporu bileşenleri.</span>
+              <span data-l="en">I built the EMG side: signal processing and calibration in Python, and the input, calibration screens, live graphs and session reports in Unity.</span>
+              <span data-l="tr">Oyunun EMG tarafını geliştirdim: Python'da sinyal işleme ve kalibrasyon, Unity'de giriş, kalibrasyon ekranları, canlı grafikler ve oturum raporu.</span>
             </p>
             <div class="chips"><span class="chip">Python</span><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">BITalino</span><span class="chip">UDP</span></div>
             <div class="project-links">
@@ -490,27 +492,27 @@
         <div class="secondary-list">
           <a href="https://github.com/CanDorukk/QuizArea" target="_blank" rel="noopener noreferrer">
             <span><span class="name">QuizArea</span>
-              <span class="what"><span data-l="en">Flutter + Firebase app for learning English vocabulary</span><span data-l="tr">İngilizce kelime öğrenmek için Flutter + Firebase uygulaması</span></span></span>
+              <span class="what"><span data-l="en">App for learning English vocabulary&nbsp;· Flutter, Firebase</span><span data-l="tr">İngilizce kelime öğrenme uygulaması&nbsp;· Flutter, Firebase</span></span></span>
             <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
           </a>
           <a href="https://github.com/CanDorukk/MaunSosyal" target="_blank" rel="noopener noreferrer">
             <span><span class="name">MaunSosyal</span>
-              <span class="what"><span data-l="en">Social app for university students · team project</span><span data-l="tr">Üniversite öğrencileri için sosyal uygulama · ekip projesi</span></span></span>
+              <span class="what"><span data-l="en">Social app for university students&nbsp;· team project</span><span data-l="tr">Üniversite öğrencileri için sosyal uygulama&nbsp;· ekip projesi</span></span></span>
             <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
           </a>
           <a href="https://github.com/CanDorukk/agromora" target="_blank" rel="noopener noreferrer">
             <span><span class="name">AgroMora</span>
-              <span class="what"><span data-l="en">E-commerce app prototype with cart, orders and wishlist · Flutter, Supabase</span><span data-l="tr">Sepet, sipariş ve favoriler içeren e-ticaret uygulaması prototipi · Flutter, Supabase</span></span></span>
+              <span class="what"><span data-l="en">E-commerce prototype with cart, orders and wishlist&nbsp;· Flutter, Supabase</span><span data-l="tr">Sepet, sipariş ve favorileri olan <span class="nowrap">e-ticaret</span> prototipi&nbsp;· Flutter, Supabase</span></span></span>
             <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
           </a>
           <a href="https://github.com/CanDorukk/BagisYap" target="_blank" rel="noopener noreferrer">
             <span><span class="name">BağışYap</span>
-              <span class="what"><span data-l="en">Lists donation organisations and their campaigns · Flutter</span><span data-l="tr">Bağış kuruluşlarını ve kampanyalarını listeler · Flutter</span></span></span>
+              <span class="what"><span data-l="en">App that lists donation organisations and their campaigns&nbsp;· Flutter</span><span data-l="tr">Bağış kuruluşlarını ve kampanyalarını listeleyen uygulama&nbsp;· Flutter</span></span></span>
             <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
           </a>
           <a href="https://github.com/CanDorukk/CrestBalanceW-Web-Introduction" target="_blank" rel="noopener noreferrer">
             <span><span class="name">CrestBalance</span>
-              <span class="what"><span data-l="en">Budget app for Erasmus students · promo website</span><span data-l="tr">Erasmus öğrencileri için bütçe uygulaması · tanıtım sitesi</span></span></span>
+              <span class="what"><span data-l="en">Promotional site for a budget app for Erasmus students</span><span data-l="tr">Erasmus öğrencileri için bütçe uygulamasının tanıtım sitesi</span></span></span>
             <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
           </a>
           <a href="https://github.com/CanDorukk?tab=repositories" target="_blank" rel="noopener noreferrer">
@@ -534,56 +536,68 @@
       </div>
 
       <div class="timeline">
+        <article class="job">
+          <div class="job-head">
+            <p class="date">2026</p>
+            <h3><span data-l="en">Software Developer</span><span data-l="tr">Yazılım Geliştirici</span> <span class="org">ESB (Elektronik Sistem Blokları)</span></h3>
+          </div>
+          <ul>
+            <li><span data-l="en"><strong>ZATU mobile app and admin panel:</strong> designed the UI/UX and system architecture, and developed the Flutter app, the ASP.NET Core and PostgreSQL/PostGIS backend, and the React&nbsp;/ TypeScript admin panel.</span><span data-l="tr"><strong>ZATU mobil uygulaması ve yönetim paneli:</strong> UI/UX tasarımını ve sistem mimarisini hazırladım; Flutter uygulamasını, ASP.NET Core ve PostgreSQL/PostGIS backend'ini, React&nbsp;/ TypeScript yönetim panelini geliştirdim.</span></li>
+            <li><span data-l="en">Set up integration tests with Testcontainers, load tests with k6 and CI with GitHub Actions, and ran backup-restore drills. The environment starts with a single Docker command.</span><span data-l="tr">Testcontainers ile entegrasyon testlerini, k6 ile yük testlerini ve GitHub Actions ile CI'ı kurdum, yedekten geri yükleme tatbikatları yaptım. Ortam Docker ile tek komutla açılıyor.</span></li>
+            <li><span data-l="en"><strong>Websites:</strong> developed the corporate website and CMS for Akkayalar A.Ş. (akkayalar.net), the AFKOR corporate website and the ZATU promotional website.</span><span data-l="tr"><strong>Web siteleri:</strong> Akkayalar A.Ş.'nin kurumsal web sitesini ve CMS'ini (akkayalar.net), AFKOR kurumsal web sitesini ve ZATU tanıtım sitesini geliştirdim.</span></li>
+          </ul>
+        </article>
+
         <article class="job current">
-          <p class="date"><span data-l="en">Aug 2026 – Present</span><span data-l="tr">Ağu 2026 – Günümüz</span></p>
-          <h3><span data-l="en">Software Developer</span><span data-l="tr">Yazılım Geliştirici</span> <span class="org">ESB (Elektronik Sistem Blokları)</span></h3>
+          <div class="job-head">
+            <p class="date"><span data-l="en">Dec 2026 – Present</span><span data-l="tr">Ara 2026 – Günümüz</span></p>
+            <h3><span data-l="en">Independent Software Developer</span><span data-l="tr">Bağımsız Yazılım Geliştirici</span> <span class="org">Freelance</span></h3>
+          </div>
           <ul>
-            <li><span data-l="en"><strong>ZATU mobile app and admin panel (in development):</strong> UI/UX, system architecture and every layer, from the Flutter app and ASP.NET Core / PostgreSQL-PostGIS backend to the React / TypeScript admin panel.</span><span data-l="tr"><strong>ZATU mobil uygulaması ve yönetim paneli (geliştirme aşamasında):</strong> UI/UX, sistem mimarisi ve Flutter uygulamasından ASP.NET Core / PostgreSQL-PostGIS backend'e, React / TypeScript yönetim paneline kadar tüm katmanlar.</span></li>
-            <li><span data-l="en">Testcontainers integration tests, GitHub Actions CI, k6 load tests and backup-restore drills; the environment starts with a single Docker command.</span><span data-l="tr">Testcontainers entegrasyon testleri, GitHub Actions CI, k6 yük testleri ve yedekten geri yükleme tatbikatları; Docker ile tek komutla ayağa kalkan ortam.</span></li>
-            <li><span data-l="en"><strong>Websites:</strong> Akkayalar A.Ş. corporate website and CMS (akkayalar.net), the AFKOR corporate website and the ZATU promotional website.</span><span data-l="tr"><strong>Web siteleri:</strong> Akkayalar A.Ş. kurumsal web sitesi ve CMS (akkayalar.net), AFKOR kurumsal web sitesi ve ZATU tanıtım sitesi.</span></li>
-          </ul>
-        </article>
-
-        <article class="job current">
-          <p class="date"><span data-l="en">Dec 2026 – Present</span><span data-l="tr">Ara 2026 – Günümüz</span></p>
-          <h3><span data-l="en">Independent Software Developer</span><span data-l="tr">Bağımsız Yazılım Geliştirici</span> <span class="org">Freelance</span></h3>
-          <ul>
-            <li><span data-l="en"><strong>KG İş ve İstif Makineleri (kgisveistif.tr):</strong> developed and launched the client's corporate website with Next.js, TypeScript and Tailwind CSS, including responsive design and technical SEO.</span><span data-l="tr"><strong>KG İş ve İstif Makineleri (kgisveistif.tr):</strong> müşterinin kurumsal web sitesini Next.js, TypeScript ve Tailwind CSS ile geliştirip canlıya aldım; responsive tasarım ve teknik SEO.</span></li>
-            <li><span data-l="en"><strong>Solvera Global (in development):</strong> corporate website for a client in the fresh fruit and vegetable import-export sector.</span><span data-l="tr"><strong>Solvera Global (geliştirme aşamasında):</strong> yaş sebze ve meyve ithalat-ihracat sektöründe faaliyet gösteren müşteri için kurumsal web sitesi.</span></li>
+            <li><span data-l="en"><strong>KG İş ve İstif Makineleri (kgisveistif.tr):</strong> developed and launched the client's corporate website with Next.js, TypeScript and Tailwind CSS, including responsive design and technical SEO.</span><span data-l="tr"><strong>KG İş ve İstif Makineleri (kgisveistif.tr):</strong> müşterinin kurumsal web sitesini Next.js, TypeScript ve Tailwind CSS ile geliştirip yayına aldım. Mobil uyumlu tasarımı ve teknik SEO çalışmasını da yaptım.</span></li>
+            <li><span data-l="en"><strong>Solvera Global (in development):</strong> corporate website for a client that imports and exports fresh fruit and vegetables.</span><span data-l="tr"><strong>Solvera Global (geliştirme aşamasında):</strong> yaş sebze ve meyve ithalatı ve ihracatı yapan müşterim için kurumsal web sitesi.</span></li>
           </ul>
         </article>
 
         <article class="job">
-          <p class="date"><span data-l="en">Jul 2025 – Mar 2026</span><span data-l="tr">Tem 2025 – Mar 2026</span></p>
-          <h3><span data-l="en">Software Developer (Volunteer, Project-Based)</span><span data-l="tr">Yazılım Geliştirici (Gönüllü, Proje Bazlı)</span> <span class="org">SANCAKTAR Mekatronik Sistemler</span></h3>
+          <div class="job-head">
+            <p class="date"><span data-l="en">Jul 2025 – Mar 2026</span><span data-l="tr">Tem 2025 – Mar 2026</span></p>
+            <h3><span data-l="en">Software Developer (Volunteer, Project-Based)</span><span data-l="tr">Yazılım Geliştirici (Gönüllü, Proje Bazlı)</span> <span class="org">SANCAKTAR Mekatronik Sistemler</span></h3>
+          </div>
           <ul>
-            <li><span data-l="en">Led the development of an industrial bioreactor control and monitoring system: a C# / WPF desktop app with a web version for remote monitoring, later rebuilt as a single cross-platform Flutter Desktop codebase.</span><span data-l="tr">Endüstriyel biyoreaktör kontrol ve izleme sisteminin geliştirmesini yürüttüm: uzaktan izleme için web sürümü de olan C# / WPF masaüstü uygulaması, ardından tek bir cross-platform Flutter Desktop kod tabanına yeniden yazım.</span></li>
-            <li><span data-l="en">Bidirectional UART communication with the embedded control system, sensor data processing and interlocks; MVVM and background multithreading to keep the UI responsive.</span><span data-l="tr">Gömülü kontrol sistemiyle çift yönlü UART haberleşmesi, sensör verisi işleme ve kilit mekanizmaları; arayüzün akıcı kalması için MVVM ve arka planda multithreading.</span></li>
-            <li><span data-l="en">Secured the on-site Linux device with a custom boot screen, kiosk mode and an external-device lock; coordinated a 2-person team with Git and GitHub.</span><span data-l="tr">Sahadaki Linux cihazını özel açılış ekranı, kiosk modu ve harici cihaz kilidiyle güvenli hale getirdim; 2 kişilik ekipte Git ve GitHub ile koordinasyon.</span></li>
+            <li><span data-l="en">Led the development of control and monitoring software for an industrial bioreactor. The first version was a C# / WPF desktop app with a web version for remote monitoring; later I rewrote it in Flutter Desktop as a single cross-platform codebase.</span><span data-l="tr">Endüstriyel bir biyoreaktörün kontrol ve izleme yazılımının geliştirmesini yürüttüm. İlk sürüm C# / WPF masaüstü uygulamasıydı ve uzaktan izleme için web sürümü vardı; daha sonra yazılımı Flutter Desktop ile tek bir cross-platform kod tabanında yeniden yazdım.</span></li>
+            <li><span data-l="en">Developed two-way UART communication with the embedded control system, sensor data processing and interlocks. Used MVVM and background threads to keep the interface responsive.</span><span data-l="tr">Gömülü kontrol sistemiyle çift yönlü UART haberleşmesini, sensör verisi işlemeyi ve kilit mekanizmalarını geliştirdim. Arayüzün akıcı kalması için MVVM ve arka plan iş parçacıkları kullandım.</span></li>
+            <li><span data-l="en">Secured the on-site Linux device with a custom boot screen, kiosk mode and an external-device lock. Coordinated a two-person team with Git and GitHub.</span><span data-l="tr">Sahadaki Linux cihazını özel açılış ekranı, kiosk modu ve harici cihaz kilidiyle güvenli hale getirdim. İki kişilik ekipte çalışmayı Git ve GitHub üzerinden koordine ettim.</span></li>
           </ul>
         </article>
 
         <article class="job">
-          <p class="date"><span data-l="en">Jul 2025 – Jan 2026</span><span data-l="tr">Tem 2025 – Oca 2026</span></p>
-          <h3><span data-l="en">Software Developer (Volunteer, Project-Based)</span><span data-l="tr">Yazılım Geliştirici (Gönüllü, Proje Bazlı)</span> <span class="org">UGF Makine Sanayi ve Ticaret A.Ş.</span></h3>
+          <div class="job-head">
+            <p class="date"><span data-l="en">Jul 2025 – Jan 2026</span><span data-l="tr">Tem 2025 – Oca 2026</span></p>
+            <h3><span data-l="en">Software Developer (Volunteer, Project-Based)</span><span data-l="tr">Yazılım Geliştirici (Gönüllü, Proje Bazlı)</span> <span class="org">UGF Makine Sanayi ve Ticaret A.Ş.</span></h3>
+          </div>
           <ul>
-            <li><span data-l="en"><strong>Smart Sprinkler (IoT):</strong> designed and developed the complete product on my own: ESP32 firmware, Flutter mobile app and Supabase backend.</span><span data-l="tr"><strong>Smart Sprinkler (IoT):</strong> ESP32 firmware, Flutter mobil uygulaması ve Supabase backend'den oluşan ürünün tamamını tek başıma geliştirdim.</span></li>
-            <li><span data-l="en"><strong>Weeding robot:</strong> software integration and the operator control interface for an autonomous agricultural robot.</span><span data-l="tr"><strong>Çapalama robotu:</strong> otonom tarım robotunun yazılım entegrasyonu ve operatör kontrol arayüzü.</span></li>
+            <li><span data-l="en"><strong>Smart Sprinkler (IoT):</strong> designed and developed the ESP32 firmware, the Flutter mobile app and the Supabase backend on my own.</span><span data-l="tr"><strong>Smart Sprinkler (IoT):</strong> ESP32 yazılımını, Flutter mobil uygulamasını ve Supabase backend'ini tek başıma tasarlayıp geliştirdim.</span></li>
+            <li><span data-l="en"><strong>Weeding robot:</strong> handled software integration for an autonomous agricultural robot and designed the operator control interface.</span><span data-l="tr"><strong>Çapalama robotu:</strong> otonom tarım robotunun yazılım entegrasyonunu üstlendim ve operatör kontrol arayüzünü tasarladım.</span></li>
           </ul>
         </article>
 
         <article class="job">
-          <p class="date"><span data-l="en">Jun 2025 – Aug 2025</span><span data-l="tr">Haz 2025 – Ağu 2025</span></p>
-          <h3><span data-l="en">Software Developer Intern</span><span data-l="tr">Yazılım Geliştirici Stajyeri</span> <span class="org">Nefel Hassas Tarım</span></h3>
+          <div class="job-head">
+            <p class="date"><span data-l="en">Jun 2025 – Aug 2025</span><span data-l="tr">Haz 2025 – Ağu 2025</span></p>
+            <h3><span data-l="en">Software Developer Intern</span><span data-l="tr">Yazılım Geliştirici Stajyeri</span> <span class="org">Nefel Hassas Tarım</span></h3>
+          </div>
           <ul>
-            <li><span data-l="en">Robot control software for autonomous agricultural robots and a solar-panel cleaning robot; ROS on NVIDIA Jetson Orin Nano and Raspberry Pi, CMake and serial protocols.</span><span data-l="tr">Otonom tarım robotları ve güneş paneli temizleme robotu için kontrol yazılımı; NVIDIA Jetson Orin Nano ve Raspberry Pi üzerinde ROS, CMake ve seri haberleşme protokolleri.</span></li>
-            <li><span data-l="en">Sensor-based headland (U-turn) navigation logic for autonomous field operation, plus installation documentation for field deployments.</span><span data-l="tr">Tarla içi otonom çalışma için sensör tabanlı U dönüşü navigasyon mantığı ve saha kurulumları için dokümantasyon.</span></li>
+            <li><span data-l="en">Developed control software for autonomous agricultural robots and a solar-panel cleaning robot, using ROS, CMake and serial protocols on NVIDIA Jetson Orin Nano and Raspberry Pi.</span><span data-l="tr">Otonom tarım robotları ve güneş paneli temizleme robotu için kontrol yazılımı geliştirdim. NVIDIA Jetson Orin Nano ve Raspberry Pi üzerinde ROS, CMake ve seri haberleşme protokolleri kullandım.</span></li>
+            <li><span data-l="en">Designed sensor-based headland (U-turn) navigation logic for autonomous field work and wrote installation documentation for field deployments.</span><span data-l="tr">Tarla içi otonom çalışma için sensör tabanlı U dönüşü navigasyon mantığını tasarladım ve saha kurulumları için doküman hazırladım.</span></li>
           </ul>
         </article>
 
         <article class="job">
-          <p class="date"><span data-l="en">Apr 2024 – Jul 2024</span><span data-l="tr">Nis 2024 – Tem 2024</span></p>
-          <h3><span data-l="en">Python Instructor (Part-Time)</span><span data-l="tr">Python Eğitmeni (Yarı Zamanlı)</span> <span class="org">Kodland</span></h3>
+          <div class="job-head">
+            <p class="date"><span data-l="en">Apr 2024 – Jul 2024</span><span data-l="tr">Nis 2024 – Tem 2024</span></p>
+            <h3><span data-l="en">Python Instructor (Part-Time)</span><span data-l="tr">Python Eğitmeni (Yarı Zamanlı)</span> <span class="org">Kodland</span></h3>
+          </div>
           <ul>
             <li><span data-l="en">Taught Python, algorithmic thinking and software fundamentals to 5 students across 2 groups.</span><span data-l="tr">2 grupta toplam 5 öğrenciye Python, algoritma mantığı ve yazılım temellerini öğrettim.</span></li>
           </ul>
@@ -604,23 +618,23 @@
 
       <div class="skills">
         <div class="skill">
-          <div class="skill-head"><span class="num">01</span><h3><span data-l="en">Mobile</span><span data-l="tr">Mobil</span></h3></div>
-          <p><span data-l="en">Flutter apps from architecture to store release.</span><span data-l="tr">Mimariden mağaza yayınına kadar Flutter uygulamaları.</span></p>
+          <h3><span data-l="en">Mobile</span><span data-l="tr">Mobil</span></h3>
+          <p><span data-l="en">Flutter development and Google Play releases.</span><span data-l="tr">Flutter ile uygulama geliştirme ve Google Play'de yayınlama.</span></p>
           <div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Riverpod</span><span class="chip">go_router</span><span class="chip">Hive</span><span class="chip">Material 3</span><span class="chip">Android</span><span class="chip">iOS</span><span class="chip">Google AdMob</span><span class="chip">In-App Purchase</span><span class="chip"><span data-l="en">Google Play publishing</span><span data-l="tr">Google Play yayınlama</span></span></div>
         </div>
         <div class="skill">
-          <div class="skill-head"><span class="num">02</span><h3>Web</h3></div>
-          <p><span data-l="en">Corporate websites and admin panels, built responsive and SEO-ready.</span><span data-l="tr">Responsive ve SEO'ya hazır kurumsal web siteleri ve yönetim panelleri.</span></p>
+          <h3>Web</h3>
+          <p><span data-l="en">Corporate websites and admin panels.</span><span data-l="tr">Kurumsal web siteleri ve yönetim panelleri.</span></p>
           <div class="chips"><span class="chip">HTML / CSS</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">Tailwind CSS</span><span class="chip">WordPress</span><span class="chip"><span data-l="en">Responsive design</span><span data-l="tr">Responsive tasarım</span></span><span class="chip"><span data-l="en">Technical SEO</span><span data-l="tr">Teknik SEO</span></span></div>
         </div>
         <div class="skill">
-          <div class="skill-head"><span class="num">03</span><h3><span data-l="en">Backend &amp; Databases</span><span data-l="tr">Backend ve Veritabanı</span></h3></div>
-          <p><span data-l="en">APIs, data models, auth and the testing and CI around them.</span><span data-l="tr">API'ler, veri modelleri, kimlik doğrulama ve bunları çevreleyen test ve CI.</span></p>
+          <h3><span data-l="en">Backend &amp; databases</span><span data-l="tr">Backend ve veritabanı</span></h3>
+          <p><span data-l="en">APIs, data models, authentication, testing and CI.</span><span data-l="tr">API, veri modeli, kimlik doğrulama, test ve CI.</span></p>
           <div class="chips"><span class="chip">ASP.NET Core</span><span class="chip">Entity Framework Core</span><span class="chip">FastAPI</span><span class="chip">REST API</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">PostGIS</span><span class="chip">Supabase</span><span class="chip">Firebase</span><span class="chip">SQLite</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">Testcontainers</span><span class="chip">k6</span></div>
         </div>
         <div class="skill">
-          <div class="skill-head"><span class="num">04</span><h3><span data-l="en">Industrial Software &amp; IoT</span><span data-l="tr">Endüstriyel Yazılım ve IoT</span></h3></div>
-          <p><span data-l="en">Desktop and embedded software that talks to real hardware.</span><span data-l="tr">Gerçek donanımla konuşan masaüstü ve gömülü yazılım.</span></p>
+          <h3><span data-l="en">Industrial software &amp; IoT</span><span data-l="tr">Endüstriyel yazılım ve IoT</span></h3>
+          <p><span data-l="en">Desktop and embedded software that communicates with hardware.</span><span data-l="tr">Donanımla haberleşen masaüstü ve gömülü yazılımlar.</span></p>
           <div class="chips"><span class="chip">C#</span><span class="chip">.NET</span><span class="chip">WPF</span><span class="chip">MVVM</span><span class="chip">Multithreading</span><span class="chip">Flutter Desktop</span><span class="chip">UART</span><span class="chip">ESP32</span><span class="chip">ROS</span><span class="chip">Jetson Orin Nano</span><span class="chip">Raspberry Pi</span><span class="chip">CMake</span><span class="chip">Linux</span><span class="chip">Python</span></div>
         </div>
       </div>
@@ -645,7 +659,7 @@
           <li>
             <p class="date">2022 – 2026</p>
             <h3><span data-l="en">B.Sc. in Information Systems and Technologies</span><span data-l="tr">Bilişim Sistemleri ve Teknolojileri (Lisans)</span></h3>
-            <p><span data-l="en">Muş Alparslan University, Türkiye · GPA 3.03 / 4.00</span><span data-l="tr">Muş Alparslan Üniversitesi, Türkiye · GNO 3.03 / 4.00</span></p>
+            <p><span data-l="en">Muş Alparslan University, Türkiye · GPA 3.03&nbsp;/&nbsp;4.00</span><span data-l="tr">Muş Alparslan Üniversitesi, Türkiye · GNO 3.03&nbsp;/&nbsp;4.00</span></p>
           </li>
           <li>
             <p class="date"><span data-l="en">Spring 2026</span><span data-l="tr">2026 Bahar Dönemi</span></p>
@@ -662,15 +676,15 @@
           <dl>
             <div>
               <dt><span data-l="en">Languages</span><span data-l="tr">Diller</span></dt>
-              <dd><span data-l="en">Turkish (native), English (B2–C1)</span><span data-l="tr">Türkçe (ana dil), İngilizce (B2–C1)</span></dd>
+              <dd><span data-l="en">Turkish (native), English (<span class="nowrap">B2–C1</span>)</span><span data-l="tr">Türkçe (ana dil), İngilizce (<span class="nowrap">B2–C1</span>)</span></dd>
             </div>
             <div>
               <dt><span data-l="en">Community</span><span data-l="tr">Topluluk</span></dt>
-              <dd><span data-l="en">TEDx Muş Alparslan University, Team Member: event operations and inter-community coordination</span><span data-l="tr">TEDx Muş Alparslan Üniversitesi, Ekip Üyesi: etkinlik operasyonları ve topluluklar arası koordinasyon</span></dd>
+              <dd><span data-l="en">Team member at TEDx Muş Alparslan University. I worked on event operations and coordination between communities.</span><span data-l="tr">TEDx Muş Alparslan Üniversitesi ekip üyesi. Etkinlik operasyonlarında ve topluluklar arası koordinasyonda görev aldım.</span></dd>
             </div>
             <div>
-              <dt><span data-l="en">Location &amp; work</span><span data-l="tr">Konum ve çalışma</span></dt>
-              <dd><span data-l="en">Türkiye · Remote, hybrid or on-site</span><span data-l="tr">Türkiye · Remote, hibrit veya ofis</span></dd>
+              <dt><span data-l="en">Location and Work Preferences</span><span data-l="tr">Konum ve Çalışma Tercihleri</span></dt>
+              <dd><span data-l="en">Türkiye. I can work remotely, hybrid or on-site.</span><span data-l="tr">Türkiye. Remote, hibrit veya ofiste çalışabilirim.</span></dd>
             </div>
           </dl>
         </div>
@@ -682,43 +696,17 @@
   <section class="section" id="contact" aria-labelledby="contact-title">
     <div class="container">
       <div class="contact-grid">
-        <div>
+        <div class="contact-intro">
           <p class="kicker">05</p>
-          <h2 class="section-title" id="contact-title"><span data-l="en">Let's talk</span><span data-l="tr">İletişim</span></h2>
+          <h2 class="section-title" id="contact-title"><span data-l="en">Contact</span><span data-l="tr">İletişim</span></h2>
           <p class="section-lead">
             <span data-l="en">Open to new roles and project work. Email is the fastest way to reach me.</span>
-            <span data-l="tr">Yeni pozisyonlara ve proje çalışmalarına açığım. Bana en hızlı e-postayla ulaşabilirsiniz.</span>
+            <span data-l="tr">Yeni pozisyonlara ve proje çalışmalarına açığım. Bana en hızlı <span class="nowrap">e-postayla</span> ulaşabilirsiniz.</span>
           </p>
           <div class="contact-links">
             <a href="mailto:semahattincandoruk@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>semahattincandoruk@gmail.com</span></a>
             <a href="https://www.linkedin.com/in/candorukk" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg><span>linkedin.com/in/candorukk</span></a>
             <a href="https://github.com/CanDorukk" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>github.com/CanDorukk</span></a>
-          </div>
-
-          <div id="cv" style="margin-top:40px">
-            <h3 style="font-size:17px;font-weight:650;margin-bottom:14px"><span data-l="en">CV (PDF)</span><span data-l="tr">CV (PDF)</span></h3>
-            <div class="cv-grid" id="cv-cards">
-  <div class="cv-card">
-    <p class="cv-name"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
-      <span>Türkçe CV<span class="cv-meta">PDF · 2 <span data-l="en">pages</span><span data-l="tr">sayfa</span></span></span></p>
-    <div class="cv-actions">
-      <a class="btn btn-sm" href="assets/cv/Semahattin_Can_Doruk_Software_Developer_TR.pdf" target="_blank" rel="noopener" lang="tr">
-        <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span data-l="en">View</span><span data-l="tr">Görüntüle</span></a>
-      <a class="btn btn-sm btn-primary" href="assets/cv/Semahattin_Can_Doruk_Software_Developer_TR.pdf" download="Semahattin_Can_Doruk_CV_TR.pdf">
-        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-l="en">Download</span><span data-l="tr">İndir</span></a>
-    </div>
-  </div>
-  <div class="cv-card">
-    <p class="cv-name"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
-      <span>English CV<span class="cv-meta">PDF · 2 <span data-l="en">pages</span><span data-l="tr">sayfa</span></span></span></p>
-    <div class="cv-actions">
-      <a class="btn btn-sm" href="assets/cv/Semahattin_Can_Doruk_Software_Developer_EN.pdf" target="_blank" rel="noopener" lang="en">
-        <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span data-l="en">View</span><span data-l="tr">Görüntüle</span></a>
-      <a class="btn btn-sm btn-primary" href="assets/cv/Semahattin_Can_Doruk_Software_Developer_EN.pdf" download="Semahattin_Can_Doruk_CV_EN.pdf">
-        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-l="en">Download</span><span data-l="tr">İndir</span></a>
-    </div>
-  </div>
-            </div>
           </div>
         </div>
 
@@ -752,6 +740,32 @@
           </div>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
+
+        <div class="contact-cv" id="cv">
+          <h3>CV</h3>
+          <div class="cv-grid" id="cv-cards">
+  <div class="cv-card" data-cv="tr">
+    <p class="cv-name"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+      <span>Türkçe CV<span class="cv-meta">PDF · 2 <span data-l="en">pages</span><span data-l="tr">sayfa</span></span></span></p>
+    <div class="cv-actions">
+      <a class="btn btn-sm" href="assets/cv/Semahattin_Can_Doruk_Software_Developer_TR.pdf" target="_blank" rel="noopener" lang="tr">
+        <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span data-l="en">View</span><span data-l="tr">Görüntüle</span></a>
+      <a class="btn btn-sm btn-primary" href="assets/cv/Semahattin_Can_Doruk_Software_Developer_TR.pdf" download="Semahattin_Can_Doruk_CV_TR.pdf">
+        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-l="en">Download</span><span data-l="tr">İndir</span></a>
+    </div>
+  </div>
+  <div class="cv-card" data-cv="en">
+    <p class="cv-name"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+      <span>English CV<span class="cv-meta">PDF · 2 <span data-l="en">pages</span><span data-l="tr">sayfa</span></span></span></p>
+    <div class="cv-actions">
+      <a class="btn btn-sm" href="assets/cv/Semahattin_Can_Doruk_Software_Developer_EN.pdf" target="_blank" rel="noopener" lang="en">
+        <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span data-l="en">View</span><span data-l="tr">Görüntüle</span></a>
+      <a class="btn btn-sm btn-primary" href="assets/cv/Semahattin_Can_Doruk_Software_Developer_EN.pdf" download="Semahattin_Can_Doruk_CV_EN.pdf">
+        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-l="en">Download</span><span data-l="tr">İndir</span></a>
+    </div>
+  </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -774,7 +788,6 @@
   <div class="dialog-head">
     <div>
       <h2 id="cv-dialog-title"><span data-l="en">CV</span><span data-l="tr">CV</span></h2>
-      <p><span data-l="en">View in the browser or download as PDF.</span><span data-l="tr">Tarayıcıda görüntüleyin veya PDF olarak indirin.</span></p>
     </div>
     <button type="button" class="icon-btn" data-close-cv data-en-aria-label="Close" data-tr-aria-label="Kapat" aria-label="Close">
       <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
