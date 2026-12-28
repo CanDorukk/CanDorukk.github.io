@@ -6,9 +6,9 @@ Personal portfolio website of **Semahattin Can Doruk**, Software Developer (mobi
 
 ## Overview
 
-A single-page, static portfolio served with GitHub Pages. It has the following sections:
+A static portfolio served with GitHub Pages. The home page has the following sections:
 
-- **Projects:** selected projects with screenshots (where a real one exists), my role, the tech stack, the current status and links to the live site, GitHub or Google Play; earlier projects are listed separately
+- **Projects:** two projects and a link to `/projeler/`, where all projects are listed with category filters, screenshots (where a real one exists), my role, the tech stack, the current status and links; earlier projects are listed separately
 - **Experience:** work history, including freelance work
 - **Technical skills:** grouped into mobile, web, backend and industrial software / IoT
 - **Education and languages**
@@ -31,7 +31,8 @@ A single-page, static portfolio served with GitHub Pages. It has the following s
 ## Structure
 
 ```text
-index.html            # Current portfolio (single page, TR + EN)
+index.html            # Home page (TR + EN)
+projeler/index.html   # All projects with category filters (TR + EN)
 assets/css/site.css   # Styles
 assets/js/main.js     # Language, theme, menu, project filter, CV dialog, contact form
 assets/img/projects/  # Project screenshots (WebP)

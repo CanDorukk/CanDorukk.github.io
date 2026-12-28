@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects — Semahattin Can Doruk</title>
+<meta name="description" content="Projects by Semahattin Can Doruk: mobile apps, websites, industrial software and IoT, with my role and the technologies used in each.">
+<meta name="author" content="Semahattin Can Doruk">
+<link rel="canonical" href="https://candoruk.net/projeler/">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0b09" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Projects — Semahattin Can Doruk">
+<meta property="og:description" content="Projects by Semahattin Can Doruk: mobile apps, websites, industrial software and IoT, with my role and the technologies used in each.">
+<meta property="og:url" content="https://candoruk.net/projeler/">
+<meta property="og:image" content="https://candoruk.net/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+
+<script>
+  // Language and theme are set before first paint to avoid a flash.
+  (function () {
+    var d = document.documentElement, lang, dark;
+    try { lang = localStorage.getItem('scd-lang'); } catch (e) {}
+    if (lang !== 'tr' && lang !== 'en') {
+      var nl = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+      lang = /^tr\b/i.test(nl) ? 'tr' : 'en';
+    }
+    d.lang = lang;
+    d.classList.add('js');
+    try { dark = localStorage.getItem('scd-theme'); } catch (e) {}
+    d.classList.toggle('dark', dark ? dark === 'dark' : !(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches));
+  })();
+</script>
+<script>
+  window.PAGE_META = {
+    en: { title: 'Projects — Semahattin Can Doruk', desc: 'Projects by Semahattin Can Doruk: mobile apps, websites, industrial software and IoT, with my role and the technologies used in each.' },
+    tr: { title: 'Projeler — Semahattin Can Doruk', desc: 'Semahattin Can Doruk\'un projeleri: mobil uygulamalar, web siteleri, endüstriyel yazılım ve IoT. Her projedeki rolüm ve kullandığım teknolojiler.' }
+  };
+</script>
+
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Projects — Semahattin Can Doruk",
+      "url": "https://candoruk.net/projeler/",
+      "inLanguage": ["en", "tr"],
+      "author": { "@type": "Person", "name": "Semahattin Can Doruk", "url": "https://candoruk.net/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://candoruk.net/" },
+        { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://candoruk.net/projeler/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path class="icon-fill" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path class="icon-fill" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 3.5v17l14-8.5-14-8.5Z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4M10 10h4v4h-4z"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11Z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h4l3-7 4 14 3-7h6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main"><span data-l="en">Skip to content</span><span data-l="tr">İçeriğe geç</span></a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../" class="brand">Can Doruk</a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="./" aria-current="page"><span data-l="en">Projects</span><span data-l="tr">Projeler</span></a>
+      <a href="../#experience"><span data-l="en">Experience</span><span data-l="tr">Deneyim</span></a>
+      <a href="../#skills"><span data-l="en">Skills</span><span data-l="tr">Yetkinlikler</span></a>
+      <a href="../#education"><span data-l="en">Education</span><span data-l="tr">Eğitim</span></a>
+      <a href="../#contact"><span data-l="en">Contact</span><span data-l="tr">İletişim</span></a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="seg" role="group" aria-label="Language / Dil">
+        <button type="button" data-set-lang="tr" aria-pressed="false" lang="tr">TR</button>
+        <button type="button" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
+      </div>
+      <button type="button" class="icon-btn theme-wide" id="theme-toggle" data-theme-toggle data-en-aria-label="Switch colour theme" data-tr-aria-label="Renk temasını değiştir" aria-label="Switch colour theme">
+        <svg class="icon" aria-hidden="true"><use href="#i-sun" data-theme-icon/></svg>
+      </button>
+      <a href="../#cv" class="btn btn-sm header-cv" data-open-cv>
+        <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+        <span data-l="en">CV</span><span data-l="tr">CV</span>
+      </a>
+      <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" data-en-aria-label="Menu" data-tr-aria-label="Menü" aria-label="Menu">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu" id="menu-icon"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav class="container" aria-label="Mobile">
+      <a href="../"><span class="num" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></span><span data-l="en">Home</span><span data-l="tr">Ana sayfa</span></a>
+      <a href="./" aria-current="page" data-close-menu><span class="num" aria-hidden="true">01</span><span data-l="en">Projects</span><span data-l="tr">Projeler</span></a>
+      <a href="../#experience"><span class="num" aria-hidden="true">02</span><span data-l="en">Experience</span><span data-l="tr">Deneyim</span></a>
+      <a href="../#skills"><span class="num" aria-hidden="true">03</span><span data-l="en">Skills</span><span data-l="tr">Yetkinlikler</span></a>
+      <a href="../#education"><span class="num" aria-hidden="true">04</span><span data-l="en">Education</span><span data-l="tr">Eğitim</span></a>
+      <a href="../#contact"><span class="num" aria-hidden="true">05</span><span data-l="en">Contact</span><span data-l="tr">İletişim</span></a>
+      <a href="../#cv" class="btn btn-primary" data-open-cv data-close-menu>
+        <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+        <span data-l="en">View or download CV</span><span data-l="tr">CV'yi görüntüle veya indir</span>
+      </a>
+      <button type="button" class="btn menu-theme" data-theme-toggle>
+        <svg class="icon" aria-hidden="true"><use href="#i-sun" data-theme-icon/></svg>
+        <span data-l="en">Switch colour theme</span><span data-l="tr">Renk temasını değiştir</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-top" id="projects" aria-labelledby="projects-title">
+    <div class="container">
+      <a class="back-link" href="../"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg><span data-l="en">Home</span><span data-l="tr">Ana sayfa</span></a>
+      <div class="section-head">
+        <h1 class="section-title" id="projects-title"><span data-l="en">All my projects</span><span data-l="tr">Tüm projelerim</span></h1>
+        <div class="filters" role="group" data-en-aria-label="Filter projects" data-tr-aria-label="Projeleri filtrele" aria-label="Filter projects">
+          <button type="button" data-filter="all" aria-pressed="true"><span data-l="en">All</span><span data-l="tr">Tümü</span></button>
+          <button type="button" data-filter="mobile" aria-pressed="false"><span data-l="en">Mobile</span><span data-l="tr">Mobil</span></button>
+          <button type="button" data-filter="web" aria-pressed="false">Web</button>
+          <button type="button" data-filter="industrial" aria-pressed="false"><span data-l="en">Industrial &amp; IoT</span><span data-l="tr">Endüstriyel &amp; IoT</span></button>
+        </div>
+      </div>
+      <p class="sr-only" aria-live="polite" id="filter-status"></p>
+
+      <div class="projects" data-show="all">
+
+        <!-- Habitly Daily -->
+        <article class="project wide" data-cat="mobile">
+          <div class="project-media">
+            <img src="../assets/img/projects/habitly-2.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                 data-en-alt="Habitly Daily app screens" data-tr-alt="Habitly Daily uygulama ekranları" alt="Habitly Daily app screens">
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <div>
+                <h2>Habitly Daily</h2>
+                <p class="context"><span data-l="en">Personal project&nbsp;· Mobile app</span><span data-l="tr">Kişisel proje&nbsp;· Mobil uygulama</span></p>
+              </div>
+              <span class="status live"><span data-l="en">Live on Google Play</span><span data-l="tr">Google Play'de yayında</span></span>
+            </div>
+            <p class="desc">
+              <span data-l="en">A habit tracker with reminders and focus sessions. It keeps its data on the phone and works offline.</span>
+              <span data-l="tr">Hatırlatıcıları ve odak seansları olan bir alışkanlık takip uygulaması. Verileri telefonda saklar, internet olmadan da çalışır.</span>
+            </p>
+            <button type="button" class="more-btn" data-more aria-expanded="false" aria-controls="more-1"><span data-l="en">My role and technologies</span><span data-l="tr">Rolüm ve teknolojiler</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+            <div class="more" id="more-1">
+            <p class="role">
+              <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
+              <span data-l="en">I designed and developed the app, added Google AdMob ads and in-app purchases, and took it through the Google Play release.</span>
+              <span data-l="tr">Uygulamayı tasarlayıp geliştirdim, Google AdMob reklamlarını ve uygulama içi satın almayı ekledim, Google Play yayın sürecini yürüttüm.</span>
+            </p>
+            <div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Riverpod</span><span class="chip">Hive</span><span class="chip">AdMob</span><span class="chip">In-App Purchase</span></div>
+            </div>
+            <div class="project-links">
+              <a class="btn btn-sm" href="https://play.google.com/store/apps/details?id=com.drkapps.habitlydaily" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Google Play<span class="sr-only"> (<span data-l="en">opens in a new tab</span><span data-l="tr">yeni sekmede açılır</span>)</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ZATU -->
+        <article class="project split" data-cat="mobile web">
+          <div class="project-band">
+            <span class="glyph" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
+            <p><span data-l="en">Flutter app · ASP.NET Core API · React admin panel</span><span data-l="tr">Flutter uygulaması · ASP.NET Core API · React yönetim paneli</span></p>
+          </div>
+          <div class="project-body">
+            <div class="project-col">
+            <div class="project-top">
+              <div>
+                <h2><span data-l="en">ZATU Mobile App &amp; Admin Panel</span><span data-l="tr">ZATU Mobil Uygulaması ve Yönetim Paneli</span></h2>
+                <p class="context"><span data-l="en">ESB&nbsp;· Earthquake and disaster safety</span><span data-l="tr">ESB&nbsp;· Deprem ve afet güvenliği</span></p>
+              </div>
+              <span class="status field"><span data-l="en">Company project</span><span data-l="tr">Şirket projesi</span></span>
+            </div>
+            <p class="desc">
+              <span data-l="en">The app has hold-to-send emergency alerts, a mutual trusted-contact network, live location sharing during emergencies, photo damage reports and offline preparedness guides. The admin panel has two-step sign-in (TOTP), role-based access and an audit log.</span>
+              <span data-l="tr">Uygulamada basılı tutarak gönderilen acil durum bildirimi, karşılıklı yakın ağı, acil durumda canlı konum paylaşımı, fotoğraflı hasar bildirimi ve çevrimdışı hazırlık rehberleri var. Yönetim paneli iki adımlı giriş (TOTP), rol tabanlı yetkilendirme ve denetim kaydı içeriyor.</span>
+            </p>
+            </div>
+            <div class="project-col">
+            <button type="button" class="more-btn" data-more aria-expanded="false" aria-controls="more-2"><span data-l="en">My role and technologies</span><span data-l="tr">Rolüm ve teknolojiler</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+            <div class="more" id="more-2">
+            <p class="role">
+              <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
+              <span data-l="en">Working from the product idea, I designed the UI/UX and the system architecture. I developed the mobile app, the backend, the background service and the admin panel, and set up integration tests, load tests and CI.</span>
+              <span data-l="tr">Ürün fikrinden yola çıkarak UI/UX tasarımını ve sistem mimarisini hazırladım. Mobil uygulamayı, backend'i, arka plan servisini ve yönetim panelini geliştirdim; entegrasyon testlerini, yük testlerini ve CI'ı kurdum.</span>
+            </p>
+            <div class="chips"><span class="chip">Flutter</span><span class="chip">Riverpod</span><span class="chip">ASP.NET Core</span><span class="chip">EF Core</span><span class="chip">PostgreSQL / PostGIS</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Docker</span></div>
+            </div>
+            <div class="project-links">
+              <span class="private"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-l="en">Not released, source code is private</span><span data-l="tr">Yayında değil, kaynak kodu gizli</span></span>
+            </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Akkayalar -->
+        <article class="project third tablet-wide" data-cat="web">
+          <div class="project-media">
+            <img src="../assets/img/projects/akkayalar-2.webp" width="1280" height="800" loading="lazy" decoding="async"
+                 data-en-alt="Akkayalar corporate website home page" data-tr-alt="Akkayalar kurumsal web sitesi ana sayfası" alt="Akkayalar corporate website home page">
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <div>
+                <h2><span data-l="en">Akkayalar Corporate Website &amp; CMS</span><span data-l="tr">Akkayalar Kurumsal Web Sitesi ve CMS</span></h2>
+                <p class="context"><span data-l="en">ESB&nbsp;· Client project</span><span data-l="tr">ESB&nbsp;· Müşteri projesi</span></p>
+              </div>
+              <span class="status field"><span data-l="en">Completed</span><span data-l="tr">Tamamlandı</span></span>
+            </div>
+            <p class="desc">
+              <span data-l="en">Corporate website and its admin panel. News, documents, company information and the media library are managed from the panel, which has role-based user management and an audit log.</span>
+              <span data-l="tr">Kurumsal web sitesi ve yönetim paneli. Haberler, dokümanlar, kurumsal bilgiler ve medya kütüphanesi panelden yönetiliyor. Rol tabanlı kullanıcı yönetimi ve denetim kaydı var.</span>
+            </p>
+            <button type="button" class="more-btn" data-more aria-expanded="false" aria-controls="more-3"><span data-l="en">My role and technologies</span><span data-l="tr">Rolüm ve teknolojiler</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+            <div class="more" id="more-3">
+            <p class="role">
+              <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
+              <span data-l="en">I completed the development of the website and its CMS at ESB.</span>
+              <span data-l="tr">Web sitesinin ve CMS'in geliştirmesini ESB bünyesinde tamamladım.</span>
+            </p>
+            <div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">Supabase</span></div>
+            </div>
+            <div class="project-links">
+              <a class="btn btn-sm" href="https://akkayalar.net" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>akkayalar.net<span class="sr-only"> (<span data-l="en">opens in a new tab</span><span data-l="tr">yeni sekmede açılır</span>)</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- KG İş ve İstif -->
+        <article class="project third" data-cat="web">
+          <div class="project-media">
+            <img src="../assets/img/projects/kgisveistif.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                 data-en-alt="KG İş ve İstif website on desktop and mobile" data-tr-alt="KG İş ve İstif web sitesi, masaüstü ve mobil görünüm" alt="KG İş ve İstif website on desktop and mobile">
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <div>
+                <h2>KG İş ve İstif Makineleri</h2>
+                <p class="context"><span data-l="en">Freelance&nbsp;· Corporate website</span><span data-l="tr">Freelance&nbsp;· Kurumsal web sitesi</span></p>
+              </div>
+              <span class="status live"><span data-l="en">Live</span><span data-l="tr">Yayında</span></span>
+            </div>
+            <p class="desc">
+              <span data-l="en">Website for a company that sells, rents and services construction and container-handling machinery.</span>
+              <span data-l="tr">İş ve istif makineleri satan, kiralayan ve servis hizmeti veren bir firmanın web sitesi.</span>
+            </p>
+            <button type="button" class="more-btn" data-more aria-expanded="false" aria-controls="more-4"><span data-l="en">My role and technologies</span><span data-l="tr">Rolüm ve teknolojiler</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+            <div class="more" id="more-4">
+            <p class="role">
+              <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
+              <span data-l="en">I developed and launched the site, including responsive design and technical SEO.</span>
+              <span data-l="tr">Siteyi mobil uyumlu tasarımı ve teknik SEO çalışmasıyla birlikte geliştirip yayına aldım.</span>
+            </p>
+            <div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS</span></div>
+            </div>
+            <div class="project-links">
+              <a class="btn btn-sm" href="https://kgisveistif.tr" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>kgisveistif.tr<span class="sr-only"> (<span data-l="en">opens in a new tab</span><span data-l="tr">yeni sekmede açılır</span>)</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- AFKOR -->
+        <article class="project third" data-cat="web">
+          <div class="project-media">
+            <img src="../assets/img/projects/afkor.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                 data-en-alt="AFKOR website on desktop and mobile" data-tr-alt="AFKOR web sitesi, masaüstü ve mobil görünüm" alt="AFKOR website on desktop and mobile">
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <div>
+                <h2><span data-l="en">AFKOR Corporate Website</span><span data-l="tr">AFKOR Kurumsal Web Sitesi</span></h2>
+                <p class="context"><span data-l="en">ESB&nbsp;· National disaster-coordination NGO</span><span data-l="tr">ESB&nbsp;· Ulusal afet koordinasyon derneği</span></p>
+              </div>
+              <span class="status off"><span data-l="en">Not live</span><span data-l="tr">Yayında değil</span></span>
+            </div>
+            <p class="desc">
+              <span data-l="en">A multi-page site with about pages, projects, media, and volunteer and donation sections.</span>
+              <span data-l="tr">Kurumsal sayfalar, projeler, medya, gönüllülük ve bağış bölümlerinden oluşan çok sayfalı bir site.</span>
+            </p>
+            <button type="button" class="more-btn" data-more aria-expanded="false" aria-controls="more-5"><span data-l="en">My role and technologies</span><span data-l="tr">Rolüm ve teknolojiler</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+            <div class="more" id="more-5">
+            <p class="role">
+              <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
+              <span data-l="en">I developed the site at ESB.</span>
+              <span data-l="tr">Siteyi ESB bünyesinde geliştirdim.</span>
+            </p>
+            <div class="chips"><span class="chip">HTML</span><span class="chip">Tailwind CSS</span><span class="chip">JavaScript</span><span class="chip">Python</span></div>
+            </div>
+            <div class="project-links">
+              <a class="btn btn-sm" href="https://github.com/CanDorukk/afkorwebsite" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub<span class="sr-only"> (<span data-l="en">opens in a new tab</span><span data-l="tr">yeni sekmede açılır</span>)</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Voice2Note AI -->
+        <article class="project" data-cat="mobile">
+          <div class="project-band">
+            <span class="glyph" aria-hidden="true"><svg class="icon"><use href="#i-mic"/></svg></span>
+            <p><span data-l="en">Android app + transcription server</span><span data-l="tr">Android uygulaması + transkripsiyon sunucusu</span></p>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <div>
+                <h2>Voice2 Note AI</h2>
+                <p class="context"><span data-l="en">Personal project&nbsp;· Mobile app</span><span data-l="tr">Kişisel proje&nbsp;· Mobil uygulama</span></p>
+              </div>
+            </div>
+            <p class="desc">
+              <span data-l="en">An Android app that turns voice recordings into text, summarises them and exports the notes as PDF. Summaries are made with TextRank. Transcription runs on a separate FastAPI server that uses faster-whisper.</span>
+              <span data-l="tr">Ses kayıtlarını metne çeviren, özet çıkaran ve notları PDF olarak dışa aktaran bir Android uygulaması. Özetler TextRank ile hazırlanıyor. Metne çevirme işi, faster-whisper kullanan ayrı bir FastAPI sunucusunda yapılıyor.</span>
+            </p>
+            <button type="button" class="more-btn" data-more aria-expanded="false" aria-controls="more-6"><span data-l="en">My role and technologies</span><span data-l="tr">Rolüm ve teknolojiler</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+            <div class="more" id="more-6">
+            <p class="role">
+              <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
+              <span data-l="en">I built the mobile app and designed the transcription server.</span>
+              <span data-l="tr">Mobil uygulamayı geliştirdim ve transkripsiyon sunucusunu tasarladım.</span>
+            </p>
+            <div class="chips"><span class="chip">Flutter</span><span class="chip">Riverpod</span><span class="chip">SQLite</span><span class="chip">FastAPI</span><span class="chip">faster-whisper</span></div>
+            </div>
+            <div class="project-links">
+              <a class="btn btn-sm" href="https://github.com/CanDorukk/Voice2Note-AI" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub<span class="sr-only"> (<span data-l="en">opens in a new tab</span><span data-l="tr">yeni sekmede açılır</span>)</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- UGF Smart Sprinkler -->
+        <article class="project" data-cat="industrial mobile">
+          <div class="project-band">
+            <span class="glyph" aria-hidden="true"><svg class="icon"><use href="#i-drop"/></svg></span>
+            <p><span data-l="en">ESP32 firmware · Flutter app · Supabase</span><span data-l="tr">ESP32 yazılımı · Flutter uygulaması · Supabase</span></p>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <div>
+                <h2>Smart Sprinkler (IoT)</h2>
+                <p class="context"><span data-l="en">UGF Makine&nbsp;· Jul&nbsp;2025 – Jan&nbsp;2026</span><span data-l="tr">UGF Makine&nbsp;· Tem&nbsp;2025 – Oca&nbsp;2026</span></p>
+              </div>
+              <span class="status field"><span data-l="en">Company project</span><span data-l="tr">Şirket projesi</span></span>
+            </div>
+            <p class="desc">
+              <span data-l="en">A smart irrigation product based on the ESP32. Users connect to the device's own <span class="nowrap">Wi-Fi</span> from the mobile app and set up the local network without technical support.</span>
+              <span data-l="tr">ESP32 tabanlı akıllı sulama ürünü. Kullanıcı mobil uygulamadan cihazın kendi <span class="nowrap">Wi-Fi</span> ağına bağlanıyor ve yerel ağ ayarlarını teknik destek almadan yapabiliyor.</span>
+            </p>
+            <button type="button" class="more-btn" data-more aria-expanded="false" aria-controls="more-7"><span data-l="en">My role and technologies</span><span data-l="tr">Rolüm ve teknolojiler</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+            <div class="more" id="more-7">
+            <p class="role">
+              <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
+              <span data-l="en">I designed and developed the whole product on my own: the ESP32 firmware, the Flutter app and a Supabase / PostgreSQL backend with Row-Level Security, authentication and realtime data.</span>
+              <span data-l="tr">Ürünün tamamını tek başıma tasarlayıp geliştirdim: ESP32 yazılımı, Flutter mobil uygulaması ve Row-Level Security, kimlik doğrulama ve gerçek zamanlı veri akışı içeren Supabase / PostgreSQL backend'i.</span>
+            </p>
+            <div class="chips"><span class="chip">ESP32</span><span class="chip">Flutter</span><span class="chip">Supabase</span><span class="chip">PostgreSQL</span></div>
+            </div>
+            <div class="project-links">
+              <span class="private"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-l="en">Source code is private</span><span data-l="tr">Kaynak kodu gizli</span></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sancaktar -->
+        <article class="project" data-cat="industrial">
+          <div class="project-band">
+            <span class="glyph" aria-hidden="true"><svg class="icon"><use href="#i-flask"/></svg></span>
+            <p><span data-l="en">Desktop app ↔ UART ↔ embedded control system</span><span data-l="tr">Masaüstü uygulama ↔ UART ↔ gömülü kontrol sistemi</span></p>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <div>
+                <h2><span data-l="en">Bioreactor Control &amp; Monitoring System</span><span data-l="tr">Biyoreaktör Kontrol ve İzleme Sistemi</span></h2>
+                <p class="context"><span data-l="en">SANCAKTAR Mekatronik&nbsp;· Jul&nbsp;2025 – Mar&nbsp;2026</span><span data-l="tr">SANCAKTAR Mekatronik&nbsp;· Tem&nbsp;2025 – Mar&nbsp;2026</span></p>
+              </div>
+              <span class="status field"><span data-l="en">Company project</span><span data-l="tr">Şirket projesi</span></span>
+            </div>
+            <p class="desc">
+              <span data-l="en">Control and monitoring software for an industrial bioreactor. It processes pH, redox, pO2, turbidity, stirrer, gas-mix and total-flow data, calculates the control values and sends them to the embedded system. Interlocks keep the system within its safe operating range.</span>
+              <span data-l="tr">Endüstriyel bir biyoreaktörün kontrol ve izleme yazılımı. pH, redoks, pO2, bulanıklık, karıştırıcı, gaz karışımı ve toplam akış verilerini işliyor, kontrol değerlerini hesaplayıp gömülü sisteme gönderiyor. Kilit mekanizmaları sistemi güvenli çalışma aralığında tutuyor.</span>
+            </p>
+            <button type="button" class="more-btn" data-more aria-expanded="false" aria-controls="more-8"><span data-l="en">My role and technologies</span><span data-l="tr">Rolüm ve teknolojiler</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+            <div class="more" id="more-8">
+            <p class="role">
+              <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
+              <span data-l="en">I led development from start to finish. I wrote the desktop app in C# / WPF, then rebuilt it in Flutter Desktop. I also handled the two-way UART communication, the Supabase integration and the security of the on-site Linux device.</span>
+              <span data-l="tr">Geliştirmeyi baştan sona ben yürüttüm. Masaüstü uygulamasını önce C# / WPF ile yazdım, sonra Flutter Desktop ile yeniden geliştirdim. Çift yönlü UART haberleşmesini, Supabase entegrasyonunu ve sahadaki Linux cihazının güvenliğini de üstlendim.</span>
+            </p>
+            <div class="chips"><span class="chip">C#</span><span class="chip">WPF</span><span class="chip">MVVM</span><span class="chip">Flutter Desktop</span><span class="chip">UART</span><span class="chip">Supabase</span><span class="chip">Linux</span></div>
+            </div>
+            <div class="project-links">
+              <span class="private"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-l="en">Source code is private</span><span data-l="tr">Kaynak kodu gizli</span></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- BITalino -->
+        <article class="project" data-cat="industrial">
+          <div class="project-band">
+            <span class="glyph" aria-hidden="true"><svg class="icon"><use href="#i-pulse"/></svg></span>
+            <p><span data-l="en">BITalino EMG → Python → UDP → Unity</span><span data-l="tr">BITalino EMG → Python → UDP → Unity</span></p>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <div>
+                <h2><span data-l="en">BITalino EMG Runner Game</span><span data-l="tr">BITalino EMG Koşu Oyunu</span></h2>
+                <p class="context"><span data-l="en">Erasmus+&nbsp;· Universidade da Beira Interior, Spring&nbsp;2026</span><span data-l="tr">Erasmus+&nbsp;· Universidade da Beira Interior, 2026&nbsp;Bahar</span></p>
+              </div>
+              <span class="status "><span data-l="en">Prototype</span><span data-l="tr">Prototip</span></span>
+            </div>
+            <p class="desc">
+              <span data-l="en">A 3D runner game for paediatric physiotherapy, controlled with EMG. A BITalino device picks up arm muscle signals, Python processes them and sends them to Unity over UDP. The player steers by tensing the left or right arm.</span>
+              <span data-l="tr">Çocuk fizyoterapisi için EMG ile kontrol edilen 3D koşu oyunu. BITalino cihazı kol kaslarının sinyallerini alıyor, Python bunları işleyip UDP ile Unity'ye gönderiyor. Oyuncu sol veya sağ kolunu kasarak karakteri yönlendiriyor.</span>
+            </p>
+            <button type="button" class="more-btn" data-more aria-expanded="false" aria-controls="more-9"><span data-l="en">My role and technologies</span><span data-l="tr">Rolüm ve teknolojiler</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+            <div class="more" id="more-9">
+            <p class="role">
+              <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
+              <span data-l="en">I built the EMG side: signal processing and calibration in Python, and the input, calibration screens, live graphs and session reports in Unity.</span>
+              <span data-l="tr">Oyunun EMG tarafını geliştirdim: Python'da sinyal işleme ve kalibrasyon, Unity'de giriş, kalibrasyon ekranları, canlı grafikler ve oturum raporu.</span>
+            </p>
+            <div class="chips"><span class="chip">Python</span><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">BITalino</span><span class="chip">UDP</span></div>
+            </div>
+            <div class="project-links">
+              <a class="btn btn-sm" href="https://github.com/CanDorukk/projectGame-Bitalino" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub<span class="sr-only"> (<span data-l="en">opens in a new tab</span><span data-l="tr">yeni sekmede açılır</span>)</span>
+              </a>
+              <a class="btn btn-sm" href="https://drive.google.com/file/d/1tnBmxs96qQ-lpmGkyMPE0hn4EoF1c6Wj/view" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-l="en">Demo video</span><span data-l="tr">Demo videosu</span><span class="sr-only"> (Google Drive, <span data-l="en">opens in a new tab</span><span data-l="tr">yeni sekmede açılır</span>)</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Secondary projects -->
+      <div class="secondary">
+        <h2><span data-l="en">Earlier projects</span><span data-l="tr">Önceki projeler</span></h2>
+        <div class="secondary-list">
+          <a data-cat="mobile" href="https://github.com/CanDorukk/QuizArea" target="_blank" rel="noopener noreferrer">
+            <span><span class="name">QuizArea</span>
+              <span class="what"><span data-l="en">App for learning English vocabulary&nbsp;· Flutter, Firebase</span><span data-l="tr">İngilizce kelime öğrenme uygulaması&nbsp;· Flutter, Firebase</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+          </a>
+          <a data-cat="mobile" href="https://github.com/CanDorukk/MaunSosyal" target="_blank" rel="noopener noreferrer">
+            <span><span class="name">MaunSosyal</span>
+              <span class="what"><span data-l="en">Social app for university students&nbsp;· team project</span><span data-l="tr">Üniversite öğrencileri için sosyal uygulama&nbsp;· ekip projesi</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+          </a>
+          <a data-cat="mobile" href="https://github.com/CanDorukk/agromora" target="_blank" rel="noopener noreferrer">
+            <span><span class="name">AgroMora</span>
+              <span class="what"><span data-l="en">E-commerce prototype with cart, orders and wishlist&nbsp;· Flutter, Supabase</span><span data-l="tr">Sepet, sipariş ve favorileri olan <span class="nowrap">e-ticaret</span> prototipi&nbsp;· Flutter, Supabase</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+          </a>
+          <a data-cat="mobile" href="https://github.com/CanDorukk/BagisYap" target="_blank" rel="noopener noreferrer">
+            <span><span class="name">BağışYap</span>
+              <span class="what"><span data-l="en">App that lists donation organisations and their campaigns&nbsp;· Flutter</span><span data-l="tr">Bağış kuruluşlarını ve kampanyalarını listeleyen uygulama&nbsp;· Flutter</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+          </a>
+          <a data-cat="web" href="https://github.com/CanDorukk/CrestBalanceW-Web-Introduction" target="_blank" rel="noopener noreferrer">
+            <span><span class="name">CrestBalance</span>
+              <span class="what"><span data-l="en">Promotional site for a budget app for Erasmus students</span><span data-l="tr">Erasmus öğrencileri için bütçe uygulamasının tanıtım sitesi</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+          </a>
+          <a href="https://github.com/CanDorukk?tab=repositories" target="_blank" rel="noopener noreferrer">
+            <span><span class="name"><span data-l="en">All repositories</span><span data-l="tr">Tüm repolar</span></span>
+              <span class="what">github.com/CanDorukk</span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="page-end">
+        <a class="btn btn-primary" href="../#contact"><span data-l="en">Get in touch</span><span data-l="tr">İletişime geç</span></a>
+        <a class="btn" href="../"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg><span data-l="en">Back to home</span><span data-l="tr">Ana sayfaya dön</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© 2026 Semahattin Can Doruk</p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/CanDorukk" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/candorukk" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="../#cv" data-open-cv>CV</a>
+      <a href="../privacy.html"><span data-l="en">Privacy notice</span><span data-l="tr">Gizlilik bildirimi</span></a>
+    </nav>
+  </div>
+</footer>
+
+<!-- CV dialog -->
+<dialog class="cv-dialog" id="cv-dialog" aria-labelledby="cv-dialog-title">
+  <div class="dialog-head">
+    <div>
+      <h2 id="cv-dialog-title"><span data-l="en">CV</span><span data-l="tr">CV</span></h2>
+    </div>
+    <button type="button" class="icon-btn" data-close-cv data-en-aria-label="Close" data-tr-aria-label="Kapat" aria-label="Close">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+  <div class="cv-grid">
+  <div class="cv-card" data-cv="tr">
+    <p class="cv-name"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+      <span>Türkçe CV<span class="cv-meta">PDF · 2 <span data-l="en">pages</span><span data-l="tr">sayfa</span></span></span></p>
+    <div class="cv-actions">
+      <a class="btn btn-sm" href="../assets/cv/Semahattin_Can_Doruk_Software_Developer_TR.pdf" target="_blank" rel="noopener" lang="tr">
+        <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span data-l="en">View</span><span data-l="tr">Görüntüle</span></a>
+      <a class="btn btn-sm btn-primary" href="../assets/cv/Semahattin_Can_Doruk_Software_Developer_TR.pdf" download="Semahattin_Can_Doruk_CV_TR.pdf">
+        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-l="en">Download</span><span data-l="tr">İndir</span></a>
+    </div>
+  </div>
+  <div class="cv-card" data-cv="en">
+    <p class="cv-name"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+      <span>English CV<span class="cv-meta">PDF · 2 <span data-l="en">pages</span><span data-l="tr">sayfa</span></span></span></p>
+    <div class="cv-actions">
+      <a class="btn btn-sm" href="../assets/cv/Semahattin_Can_Doruk_Software_Developer_EN.pdf" target="_blank" rel="noopener" lang="en">
+        <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span data-l="en">View</span><span data-l="tr">Görüntüle</span></a>
+      <a class="btn btn-sm btn-primary" href="../assets/cv/Semahattin_Can_Doruk_Software_Developer_EN.pdf" download="Semahattin_Can_Doruk_CV_EN.pdf">
+        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-l="en">Download</span><span data-l="tr">İndir</span></a>
+    </div>
+  </div>
+  </div>
+</dialog>
+
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

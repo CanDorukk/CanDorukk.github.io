@@ -103,7 +103,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .brand { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-display); font-weight: 600; font-size: 20px; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
 .nav { display: none; gap: 30px; font-size: 16px; font-weight: 500; }
 .nav a { padding: 9px 0; text-decoration: none; color: var(--muted); transition: color .2s; }
-.nav a:hover { color: var(--ink); }
+.nav a:hover, .nav a[aria-current] { color: var(--ink); }
 .header-actions { display: flex; align-items: center; gap: 8px; }
 
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
@@ -227,7 +227,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   transition: border-color .25s;
 }
 .project:hover { border-color: color-mix(in srgb, var(--accent-strong) 50%, var(--line)); }
-.project[hidden] { display: none; }
+.project[hidden] { display: none !important; }
 .project-media { aspect-ratio: 16 / 10; background: var(--surface-2); border-bottom: 1px solid var(--line); overflow: hidden; }
 .project-media img { width: 100%; height: 100%; object-fit: cover; }
 .project-media.contain img { object-fit: contain; }
@@ -242,7 +242,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .project-body { display: flex; flex-direction: column; flex: 1; padding: 24px; gap: 14px; }
 .project-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .project-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.project h3 { font-size: 21px; font-weight: 650; letter-spacing: -.01em; line-height: 1.3; }
+.project :is(h2, h3) { font-size: 21px; font-weight: 650; letter-spacing: -.01em; line-height: 1.3; }
 .project .context { margin-top: 3px; font-size: 14.5px; color: var(--muted); }
 .project .desc { color: var(--muted); font-size: 16px; }
 .project .role { font-size: 16px; border-left: 2px solid var(--accent-strong); padding-left: 12px; }
@@ -261,13 +261,33 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { border: 1px solid var(--line); color: var(--muted); padding: 4px 11px; border-radius: 999px; font-size: 13.5px; white-space: nowrap; }
-.project-body > .chips { margin-top: auto; }
+.project-body > .chips, .project-body > .more > .chips { margin-top: auto; }
+.more { display: contents; }
+.more-btn { display: none; }
 .project-links { padding-top: 4px; display: flex; flex-wrap: wrap; gap: 8px; }
 .project-links .private { font-size: 15px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; min-height: 36px; }
 
+.all-projects { margin-top: 28px; }
+
+/* Projects page */
+.page-top { padding: 22px 0 56px; }
+.back-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--muted); font-size: 16px; font-weight: 500; text-decoration: none; }
+.back-link:hover { color: var(--ink); }
+.page-top .section-title { margin-top: 4px; }
+.page-end { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 10px; }
+@media (min-width: 900px) { .page-top { padding: 40px 0 80px; } }
+@media (max-width: 519px) { .all-projects .btn, .page-end .btn { width: 100%; } }
+@media (max-width: 699px) {
+  .js .more-btn { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 15px; font-weight: 600; text-align: left; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .more-btn .icon { color: var(--muted); transition: transform .2s; }
+  .more-btn[aria-expanded="true"] .icon { transform: rotate(180deg); }
+  .js .project:not(.open) .more { display: none; }
+}
+
 /* Secondary projects */
+.secondary[hidden], .secondary-list a[hidden] { display: none; }
 .secondary { margin-top: 48px; }
-.secondary h3 { font-size: 21px; font-weight: 650; }
+.secondary h2 { font-size: 21px; font-weight: 650; }
 .secondary-list { margin-top: 14px; display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line); }
 @media (min-width: 700px) { .secondary-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; } }
 .secondary-list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
@@ -405,7 +425,7 @@ dialog.cv-dialog::backdrop { background: rgba(12, 11, 9, .55); -webkit-backdrop-
   .project.wide { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
   .project.wide .project-media { aspect-ratio: auto; min-height: 100%; border-bottom: 0; border-right: 1px solid var(--line); }
   .project.wide .project-body { justify-content: center; }
-  .project.wide .project-body > .chips { margin-top: 0; }
+  .project.wide .project-body > .more > .chips { margin-top: 0; }
   .project.split .project-body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; }
 }
 @media (min-width: 700px) and (max-width: 1099px) {
@@ -416,7 +436,7 @@ dialog.cv-dialog::backdrop { background: rgba(12, 11, 9, .55); -webkit-backdrop-
 @media (min-width: 1100px) {
   .project.wide .project-body, .project.split .project-body { padding: 34px 36px; }
   .project.split .project-body { gap: 56px; }
-  .project.wide h3, .project.split h3 { font-size: 26px; }
+  .project.wide h2, .project.split h2 { font-size: 26px; }
   .project.third .project-top { flex-direction: column-reverse; gap: 10px; }
 }
 
@@ -436,7 +456,7 @@ dialog.cv-dialog::backdrop { background: rgba(12, 11, 9, .55); -webkit-backdrop-
   .project-top { flex-direction: column-reverse; align-items: flex-start; gap: 10px; }
   .project-body { padding: 20px 18px; }
   .project-band { padding: 14px 18px; min-height: 0; }
-  .project h3 { font-size: 20px; }
+  .project :is(h2, h3) { font-size: 20px; }
   .job h3 { font-size: 19px; }
   .contact-links a { font-size: 16px; gap: 10px; }
   .job li, .skill p, .skill-extra, .edu-list p, .info-card dd { font-size: 16px; }

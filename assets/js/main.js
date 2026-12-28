@@ -84,7 +84,8 @@
 
   /* ---------- Project filter ---------- */
   var filterBtns = document.querySelectorAll('[data-filter]');
-  var cards = document.querySelectorAll('.projects .project');
+  var cards = document.querySelectorAll('.projects .project, .secondary-list [data-cat]');
+  var secondary = document.querySelector('.secondary');
   var grid = document.querySelector('.projects');
   var filterStatus = document.getElementById('filter-status');
   var currentFilter = 'all';
@@ -101,6 +102,7 @@
       var cats = (c.getAttribute('data-cat') || '').split(/\s+/);
       c.hidden = !(f === 'all' || cats.indexOf(f) !== -1);
     });
+    if (secondary) secondary.hidden = !secondary.querySelector('[data-cat]:not([hidden])');
     filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === f ? 'true' : 'false'); });
     updateFilterStatus();
   }
@@ -108,12 +110,20 @@
     b.addEventListener('click', function () { applyFilter(b.getAttribute('data-filter')); });
   });
 
+  // Phones: role and technologies open on demand, so the project list stays short.
+  document.querySelectorAll('[data-more]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      b.setAttribute('aria-expanded', b.closest('.project').classList.toggle('open') ? 'true' : 'false');
+    });
+  });
+
   /* ---------- CV dialog ---------- */
+  // Pages without the CV section have the cards in the dialog itself.
   var dialog = document.getElementById('cv-dialog');
   var source = document.getElementById('cv-cards');
   var target = dialog && dialog.querySelector('[data-cv-block]');
-  if (dialog && source && target && typeof dialog.showModal === 'function') {
-    target.innerHTML = source.innerHTML;
+  if (dialog && typeof dialog.showModal === 'function') {
+    if (source && target) target.innerHTML = source.innerHTML;
     var opener = null;
     document.querySelectorAll('[data-open-cv]').forEach(function (a) {
       a.addEventListener('click', function (e) {
@@ -174,8 +184,10 @@
     var stopTimer = setTimeout(function () { timedOut = true; if (ctrl) ctrl.abort(); }, TIMEOUT_MS);
     fetch('https://formsubmit.co/ajax/semahattincandoruk@gmail.com', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(data),
+      // Form-encoded on purpose: a JSON body would make the browser send a CORS
+      // preflight first, and the slow service would then answer twice.
+      headers: { Accept: 'application/json' },
+      body: new URLSearchParams(data),
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (res) {
       return res.json().catch(function (e) { if (timedOut) throw e; return {}; }).then(function (data) {
