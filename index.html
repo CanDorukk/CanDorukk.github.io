@@ -34,6 +34,7 @@
       lang = /^tr\b/i.test(nl) ? 'tr' : 'en';
     }
     d.lang = lang;
+    d.classList.add('js');
     try { dark = localStorage.getItem('scd-theme'); } catch (e) {}
     d.classList.toggle('dark', dark ? dark === 'dark' : !(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches));
   })();
@@ -67,6 +68,7 @@
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 3.5v17l14-8.5-14-8.5Z"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></symbol>
@@ -189,6 +191,39 @@
 
       <div class="projects">
 
+        <!-- JobHunter -->
+        <article class="project wide shot" data-cat="web">
+          <div class="project-media">
+            <img data-l="en" src="assets/img/projects/jobhunter-en.webp" width="1600" height="1114" loading="lazy" decoding="async" alt="JobHunter: a job posting and its fit score, shown with sample data">
+            <img data-l="tr" src="assets/img/projects/jobhunter-tr.webp" width="1600" height="1114" loading="lazy" decoding="async" alt="JobHunter: örnek verilerle bir ilan ve uyum puanı" lang="tr">
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <div>
+                <h3 class="with-logo"><img src="assets/img/projects/jobhunter-logo.svg" width="232" height="156" alt="">JobHunter</h3>
+                <p class="context"><span data-l="en">Personal project&nbsp;· Full stack web app</span><span data-l="tr">Kişisel proje&nbsp;· Full stack web uygulaması</span></p>
+              </div>
+              <span class="status live"><span data-l="en">v1.0&nbsp;· In use</span><span data-l="tr">v1.0&nbsp;· Kullanımda</span></span>
+            </div>
+            <p class="desc">
+              <span data-l="en">Collects software job postings twice a day, compares their requirements with my CVs and gives each posting a fit score. I track my applications in it too.</span>
+              <span data-l="tr">Yazılım iş ilanlarını günde iki kez toplar, şartlarını CV'lerimle karşılaştırıp her ilana bir uyum puanı verir. Başvurularımı da buradan takip ediyorum.</span>
+            </p>
+            <button type="button" class="more-btn" data-more aria-expanded="false" aria-controls="more-1"><span data-l="en">My role and technologies</span><span data-l="tr">Rolüm ve teknolojiler</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+            <div class="more" id="more-1">
+            <p class="role">
+              <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
+              <span data-l="en">I built the interface, the API, the database and the scheduled scans, and I run it on my own server. It messages me on Telegram when a suitable posting turns up.</span>
+              <span data-l="tr">Arayüzünü, API'sini, veritabanını ve zamanlanmış taramalarını geliştirdim; kendi sunucumda çalıştırıyorum. Uygun bir ilan çıkınca Telegram'dan haber veriyor.</span>
+            </p>
+            <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Docker</span></div>
+            </div>
+            <div class="project-links">
+              <span class="private"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-l="en">Personal use, not open to the public</span><span data-l="tr">Kişisel kullanım için, herkese açık değil</span></span>
+            </div>
+          </div>
+        </article>
+
         <!-- Habitly Daily -->
         <article class="project" data-cat="mobile">
           <div class="project-media">
@@ -207,12 +242,15 @@
               <span data-l="en">A habit tracker with reminders and focus sessions. It keeps its data on the phone and works offline.</span>
               <span data-l="tr">Hatırlatıcıları ve odak seansları olan bir alışkanlık takip uygulaması. Verileri telefonda saklar, internet olmadan da çalışır.</span>
             </p>
+            <button type="button" class="more-btn" data-more aria-expanded="false" aria-controls="more-2"><span data-l="en">My role and technologies</span><span data-l="tr">Rolüm ve teknolojiler</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+            <div class="more" id="more-2">
             <p class="role">
               <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
               <span data-l="en">I designed and developed the app, added Google AdMob ads and in-app purchases, and took it through the Google Play release.</span>
               <span data-l="tr">Uygulamayı tasarlayıp geliştirdim, Google AdMob reklamlarını ve uygulama içi satın almayı ekledim, Google Play yayın sürecini yürüttüm.</span>
             </p>
             <div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Riverpod</span><span class="chip">Hive</span><span class="chip">AdMob</span><span class="chip">In-App Purchase</span></div>
+            </div>
             <div class="project-links">
               <a class="btn btn-sm" href="https://play.google.com/store/apps/details?id=com.drkapps.habitlydaily" target="_blank" rel="noopener noreferrer">
                 <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Google Play<span class="sr-only"> (<span data-l="en">opens in a new tab</span><span data-l="tr">yeni sekmede açılır</span>)</span>
@@ -239,12 +277,15 @@
               <span data-l="en">Website for a company that sells, rents and services construction and container-handling machinery.</span>
               <span data-l="tr">İş ve istif makineleri satan, kiralayan ve servis hizmeti veren bir firmanın web sitesi.</span>
             </p>
+            <button type="button" class="more-btn" data-more aria-expanded="false" aria-controls="more-3"><span data-l="en">My role and technologies</span><span data-l="tr">Rolüm ve teknolojiler</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+            <div class="more" id="more-3">
             <p class="role">
               <strong><span data-l="en">My role:</span><span data-l="tr">Rolüm:</span></strong>
               <span data-l="en">I developed and launched the site, including responsive design and technical SEO.</span>
               <span data-l="tr">Siteyi mobil uyumlu tasarımı ve teknik SEO çalışmasıyla birlikte geliştirip yayına aldım.</span>
             </p>
             <div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS</span></div>
+            </div>
             <div class="project-links">
               <a class="btn btn-sm" href="https://kgisveistif.tr" target="_blank" rel="noopener noreferrer">
                 <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>kgisveistif.tr<span class="sr-only"> (<span data-l="en">opens in a new tab</span><span data-l="tr">yeni sekmede açılır</span>)</span>
