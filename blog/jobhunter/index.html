@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="tr">
+<!-- blog/uret.py üretir; elle değiştirilmez. / Generated file, do not edit. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JobHunter — Kendi İş Arama Asistanımı Nasıl Geliştirdim? | Can Doruk</title>
+<meta name="description" content="İş ilanlarını toplayan, CV&#x27;lerimle karşılaştırıp puanlayan ve başvurularımı takip eden kişisel uygulamam: neden yazdım, nasıl çalışıyor, nerelerde takıldım.">
+<meta name="author" content="Semahattin Can Doruk">
+<link rel="canonical" href="https://candoruk.net/blog/jobhunter/">
+<link rel="alternate" hreflang="tr" href="https://candoruk.net/blog/jobhunter/">
+<link rel="alternate" hreflang="en" href="https://candoruk.net/en/blog/jobhunter/">
+<link rel="alternate" hreflang="x-default" href="https://candoruk.net/en/blog/jobhunter/">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0b09" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Semahattin Can Doruk">
+<meta property="og:title" content="JobHunter — Kendi İş Arama Asistanımı Nasıl Geliştirdim?">
+<meta property="og:description" content="İş ilanlarını toplayan, CV&#x27;lerimle karşılaştırıp puanlayan ve başvurularımı takip eden kişisel uygulamam: neden yazdım, nasıl çalışıyor, nerelerde takıldım.">
+<meta property="og:url" content="https://candoruk.net/blog/jobhunter/">
+<meta property="og:image" content="https://candoruk.net/assets/img/blog/jobhunter/og-tr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JobHunter: Kendi iş arama asistanımı nasıl geliştirdim?">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:author" content="https://www.linkedin.com/in/candorukk">
+<meta property="article:section" content="Yazılım projeleri">
+<meta property="article:tag" content="Python">
+<meta property="article:tag" content="FastAPI">
+<meta property="article:tag" content="PostgreSQL">
+<meta property="article:tag" content="Next.js">
+<meta property="article:tag" content="TypeScript">
+<meta property="article:tag" content="Docker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JobHunter — Kendi İş Arama Asistanımı Nasıl Geliştirdim?">
+<meta name="twitter:description" content="İş ilanlarını toplayan, CV&#x27;lerimle karşılaştırıp puanlayan ve başvurularımı takip eden kişisel uygulamam: neden yazdım, nasıl çalışıyor, nerelerde takıldım.">
+<meta name="twitter:image" content="https://candoruk.net/assets/img/blog/jobhunter/og-tr.jpg">
+<meta name="twitter:image:alt" content="JobHunter: Kendi iş arama asistanımı nasıl geliştirdim?">
+
+<script>
+  // The theme is set before first paint. The language of this page is fixed; main.js remembers it.
+  (function () {
+    var d = document.documentElement, dark;
+    d.classList.add('js');
+    try { dark = localStorage.getItem('scd-theme'); } catch (e) {}
+    d.classList.toggle('dark', dark ? dark === 'dark' : !(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches));
+  })();
+  window.PAGE_META = {"tr": {"title": "JobHunter — Kendi İş Arama Asistanımı Nasıl Geliştirdim? | Can Doruk", "desc": "İş ilanlarını toplayan, CV'lerimle karşılaştırıp puanlayan ve başvurularımı takip eden kişisel uygulamam: neden yazdım, nasıl çalışıyor, nerelerde takıldım."}};
+</script>
+
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/blog.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "JobHunter — Kendi İş Arama Asistanımı Nasıl Geliştirdim?",
+      "description": "İş ilanlarını toplayan, CV'lerimle karşılaştırıp puanlayan ve başvurularımı takip eden kişisel uygulamam: neden yazdım, nasıl çalışıyor, nerelerde takıldım.",
+      "url": "https://candoruk.net/blog/jobhunter/",
+      "mainEntityOfPage": "https://candoruk.net/blog/jobhunter/",
+      "inLanguage": "tr",
+      "image": [
+        "https://candoruk.net/assets/img/blog/jobhunter/og-tr.jpg",
+        "https://candoruk.net/assets/img/blog/jobhunter/kapak-tr.webp"
+      ],
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "author": {
+        "@type": "Person",
+        "name": "Semahattin Can Doruk",
+        "url": "https://candoruk.net/",
+        "sameAs": [
+          "https://github.com/CanDorukk",
+          "https://www.linkedin.com/in/candorukk"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Semahattin Can Doruk",
+        "url": "https://candoruk.net/",
+        "sameAs": [
+          "https://github.com/CanDorukk",
+          "https://www.linkedin.com/in/candorukk"
+        ]
+      },
+      "articleSection": "Yazılım projeleri",
+      "keywords": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Next.js",
+        "TypeScript",
+        "Docker"
+      ],
+      "wordCount": 1677,
+      "timeRequired": "PT10M",
+      "isPartOf": {
+        "@type": "Blog",
+        "name": "Blog — Semahattin Can Doruk",
+        "url": "https://candoruk.net/blog/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana sayfa",
+          "item": "https://candoruk.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://candoruk.net/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "JobHunter — Kendi İş Arama Asistanımı Nasıl Geliştirdim?",
+          "item": "https://candoruk.net/blog/jobhunter/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path class="icon-fill" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4.2 4.2 0 0 0-6-6l-1.2 1.2M14 10a4 4 0 0 0-6-.4l-3 3a4.2 4.2 0 0 0 6 6l1.2-1.2"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">İçeriğe geç</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../../" class="brand">Can Doruk</a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="../../../projeler/">Projeler</a>
+      <a href="../../#experience">Deneyim</a>
+      <a href="../../#skills">Yetkinlikler</a>
+      <a href="../../#education">Eğitim</a>
+      <a href="../../blog/" aria-current="true">Blog</a>
+      <a href="../../#contact">İletişim</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="seg" role="group" aria-label="Dil / Language"><a href="../../blog/jobhunter/" lang="tr" hreflang="tr" aria-current="true">TR</a><a href="../../en/blog/jobhunter/" lang="en" hreflang="en">EN</a></div>
+      <button type="button" class="icon-btn theme-wide" id="theme-toggle" data-theme-toggle aria-label="Renk temasını değiştir">
+        <svg class="icon" aria-hidden="true"><use href="#i-sun" data-theme-icon/></svg>
+      </button>
+      <a href="../../#cv" class="btn btn-sm header-cv" data-open-cv>
+        <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+CV
+      </a>
+      <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu" id="menu-icon"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav class="container" aria-label="Mobile">
+      <a href="../../"><span class="num" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></span>Ana sayfa</a>
+      <a href="../../../projeler/" data-close-menu><span class="num" aria-hidden="true">01</span>Projeler</a>
+      <a href="../../#experience"><span class="num" aria-hidden="true">02</span>Deneyim</a>
+      <a href="../../#skills"><span class="num" aria-hidden="true">03</span>Yetkinlikler</a>
+      <a href="../../#education"><span class="num" aria-hidden="true">04</span>Eğitim</a>
+      <a href="../../blog/" aria-current="true"><span class="num" aria-hidden="true">05</span>Blog</a>
+      <a href="../../#contact"><span class="num" aria-hidden="true">06</span>İletişim</a>
+      <a href="../../#cv" class="btn btn-primary" data-open-cv data-close-menu>
+        <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+CV'yi görüntüle veya indir
+      </a>
+      <button type="button" class="btn menu-theme" data-theme-toggle>
+        <svg class="icon" aria-hidden="true"><use href="#i-sun" data-theme-icon/></svg>
+Renk temasını değiştir
+      </button>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+
+<main id="main" class="post">
+  <div class="container post-layout">
+    <article class="post-main" data-post>
+      <header class="post-head">
+        <a href="../../blog/" class="back-link"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Tüm yazılar</a>
+        <p class="kicker">Yazılım projeleri</p>
+        <h1>JobHunter — Kendi İş Arama Asistanımı Nasıl Geliştirdim?</h1>
+        <p class="post-lead">İş ilanlarını toplayan, CV&#x27;lerimle karşılaştırıp puanlayan ve başvurularımı takip eden kişisel uygulamam: neden yazdım, nasıl çalışıyor, nerelerde takıldım.</p>
+        <div class="post-meta">
+          <p><span class="sr-only">Yazar: </span><a href="../../" rel="author">Semahattin Can Doruk</a></p>
+          <p><span class="sr-only">Yayın tarihi: </span><time datetime="2026-12-30">30 Aralık 2026</time> <span aria-hidden="true">·</span> <span class="nowrap">10 dk okuma</span></p>
+          <button type="button" class="btn btn-sm copy" data-copy="https://candoruk.net/blog/jobhunter/" data-ok="Bağlantı kopyalandı" data-err="Kopyalanamadı. Adres çubuğundan alabilirsiniz." hidden><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span>Bağlantıyı kopyala</span></button>
+        </div>
+        <img class="post-cover" src="../../assets/img/blog/jobhunter/kapak-tr.webp" width="1600" height="840" fetchpriority="high" alt="JobHunter şahin logosu ve uygulamanın önerilen ilanlar ekranı">
+      </header>
+      <details class="toc-small">
+        <summary>İçindekiler<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <nav aria-label="İçindekiler"><ol><li><a href="#jobhunteri-neden-gelistirdim">JobHunter'ı neden geliştirdim?</a></li><li><a href="#jobhunter-ne-yapiyor">JobHunter ne yapıyor?</a></li><li><a href="#ilanlar-nereden-geliyor">İlanlar nereden geliyor?</a></li><li><a href="#ilan-metnini-okumak">İlan metnini okumak</a></li><li><a href="#kurallarla-puanlama">Kurallarla puanlama</a></li><li><a href="#32-binden-fazla-ilanin-yonetimi">32 binden fazla ilanın yönetimi</a></li><li><a href="#cvler-ve-basvurular">CV'ler ve başvurular</a></li><li><a href="#gmail-ve-telegram">Gmail ve Telegram</a></li><li><a href="#mimari">Mimari</a></li><li><a href="#performans-iyilestirmeleri">Performans iyileştirmeleri</a></li><li><a href="#gelistirme-surecinde-karsilastigim-sorunlar">Geliştirme sürecinde karşılaştığım sorunlar</a></li><li><a href="#sunucu-guvenlik-ve-testler">Sunucu, güvenlik ve testler</a></li><li><a href="#sirada-v2-0-var">Sırada v2.0 var</a></li></ol></nav>
+      </details>
+      <div class="prose">
+<h2 id="jobhunteri-neden-gelistirdim">JobHunter'ı neden geliştirdim?</h2>
+<p>Kendi iş arama sürecimde farklı platformlardaki ilanları takip ederken aynı ilanlarla tekrar tekrar karşılaşıyordum. Bazı pozisyonların ise başlığından bana uygun olduğunu düşünüyor, açıklamasını okuduğumda beş yıl deneyim istendiğini görüyordum.</p>
+<p>Her ilanda aynı soruların cevabını arıyordum. Hangi teknolojiler isteniyor? Kaç yıl deneyim gerekiyor? Türkiye'den çalışabilir miyim? İlan hâlâ açık mı? Bunların çoğu kurala dökülebilecek sorulardı. 15 Aralık 2026'da JobHunter'ı bu düşünceyle geliştirmeye başladım, 29 Aralık'ta v1.0 sürümünü kendi sunucumda kullanıma aldım.</p>
+<h2 id="jobhunter-ne-yapiyor">JobHunter ne yapıyor?</h2>
+<p>İlanları topluyor, profilim ve CV'lerimle karşılaştırıp puanlıyor, uygun olanları öne alıyor. Nereye, ne zaman, hangi CV ile başvurduğumu da aynı yerde tutuyorum.</p>
+<p>Benim yerime başvuru göndermiyor. Önüme bir liste koyuyor; ilanı okuyan, başvurup başvurmayacağına karar veren ve formu dolduran yine benim. Uygulamanın şu an tek kullanıcısı da benim, herkese açık değil. Bu yazıdaki ekranlarda örnek veriler var: şirketler, ilanlar ve başvurular gerçek değil.</p>
+<figure class="shot"><a href="../../assets/img/blog/jobhunter/panel-tr.webp" data-zoom data-small="../../assets/img/blog/jobhunter/panel-tr-m.webp"><picture><source media="(max-width: 599px)" srcset="../../assets/img/blog/jobhunter/panel-tr-m.webp" width="900" height="1385"><img src="../../assets/img/blog/jobhunter/panel-tr.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="JobHunter paneli: altı sayaç ve en uygun üç ilanın kartları"></picture><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg><span class="sr-only">Büyüt</span></span></a><figcaption>Panel. Üstte listelerin sayıları, altında o gün en uygun görünen ilanlar var.</figcaption></figure>
+<h2 id="ilanlar-nereden-geliyor">İlanlar nereden geliyor?</h2>
+<p>Birçok şirket ilanlarını Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee veya Workable üzerinden yayınlıyor. Bu sistemlerin herkese açık okuma adresleri var, yani ilanı doğrudan işverenin kendi panosundan alabiliyorum. 29 Aralık itibarıyla takip listemde 175 pano var; bana uygun ilan çıkmayanlar haftada bir okunuyor. Yanlarına Arbeitnow, Remote OK, Himalayas, Jobicy ve Remotive gibi ilan servisleri ile Workable'ın genel araması ekleniyor.</p>
+<p>LinkedIn, Indeed ve Kariyer.net'i taramıyorum. LinkedIn'in kullanım koşulları otomatik erişimi yasaklıyor; ötekilerin de bu iş için açık bir API'si yok. O sitelerden gelen ilanları, kendi hesabıma düşen iş bildirimi <span class="nowrap">e-postalarından</span> okuyorum. Bir kaynak "çok sık istek gönderdin" derse veya erişimi reddederse üstüne gitmiyorum, sıradakine geçiyorum.</p>
+<p>Taramalar her gün 10.00 ve 22.00'de kendiliğinden başlıyor. 29 Aralık akşamındaki tarama 11,5 dakika sürdü ve 334 yeni ilan getirdi. Uygulama o saatte kapalıysa kaçan tarama, açılınca bir kez çalışıyor.</p>
+<figure class="shot"><a href="../../assets/img/blog/jobhunter/tarama-tr.webp" data-zoom data-small="../../assets/img/blog/jobhunter/tarama-tr-m.webp"><picture><source media="(max-width: 599px)" srcset="../../assets/img/blog/jobhunter/tarama-tr-m.webp" width="900" height="1023"><img src="../../assets/img/blog/jobhunter/tarama-tr.webp" width="1800" height="1239" loading="lazy" decoding="async" alt="Otomasyon sayfası: tarama saatleri 10.00 ve 22.00, altında Telegram bildirimi ayarı"></picture><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg><span class="sr-only">Büyüt</span></span></a><figcaption>Tarama saatleri ve Telegram bildirimi aynı sayfadan ayarlanıyor.</figcaption></figure>
+<h2 id="ilan-metnini-okumak">İlan metnini okumak</h2>
+<p>Her kaynak veriyi başka bir biçimde veriyor. Önce HTML'i temizliyor, başlığı, şirketi, yeri, çalışma şeklini, yayın tarihini ve metni ortak bir yapıya çeviriyorum. Asıl iş ondan sonra başlıyor: metnin hangi bölümü şart, hangisi tercih, hangisi görev tanımı? "Requirements" altında yazan Kubernetes ile "Nice to have" altında yazan Kubernetes aynı ağırlıkta olmamalı.</p>
+<p>Deneyim süresi, kıdem, dil, diploma ve çalışma izni şartlarını ayrı kurallar arıyor. Düz metinle uğraşınca tuhaf hatalar çıkıyor. "Strong eye for animations and UI polish" cümlesindeki <em>polish</em>, bir süre Lehçe bilme şartı sayıldı. "More than a year of experience" ise hiç tanınmadı, çünkü içinde rakam yoktu. Böyle bir hatayı düzeltirken sorunlu cümleyi de testlere ekliyorum, aynı yerden bir daha kırılmasın diye.</p>
+<h2 id="kurallarla-puanlama">Kurallarla puanlama</h2>
+<p>Her ilan puanlanmıyor. Hedeflediğim pozisyonlarla ilgisi olmayan, kapandığı anlaşılan veya hariç tuttuğum kelimeleri içeren ilanlar ön filtrelerde eleniyor. Bu filtreleri geçen ve puanlamaya yetecek bir açıklaması bulunan ilanlar 100 üzerinden puan alıyor. Puan beş bölümden geliyor:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tablo: Bölüm"><table><thead><tr><th scope="col">Bölüm</th><th scope="col">Puan</th><th scope="col">Neye bakıyor?</th></tr></thead><tbody><tr><th scope="row">Teknoloji ve yetkinlik</th><td>35</td><td>İlanda istenen teknolojilerin ne kadarı profilimde ve CV'mde var</td></tr><tr><th scope="row">Pozisyon</th><td>25</td><td>Unvan, hedeflediğim pozisyonlardan biri mi</td></tr><tr><th scope="row">Deneyim ve kıdem</th><td>20</td><td>Seviye ve istenen yıl bana uyuyor mu</td></tr><tr><th scope="row">Konum ve çalışma şekli</th><td>15</td><td>Türkiye'den çalışabilir miyim; uzaktan mı, hibrit mi, ofiste mi</td></tr><tr><th scope="row">Eğitim ve dil</th><td>5</td><td>Diploma ve dil şartını karşılıyor muyum</td></tr></tbody></table></div>
+<p>Bu hesap kural tabanlı, içinde yapay zekâ yok. Aynı ilan aynı profille aynı puanı alıyor ve puanın hangi bölümden geldiği ekranda yazıyor. İsteğe bağlı bir Gemini analizi de var, ama yalnız ben başlatırsam çalışıyor ve puanı değiştirmiyor.</p>
+<p>Puan tek başına yetmiyor. Zorunlu bir şartı karşılamıyorsam ilan, puanı kaç olursa olsun önerilmiyor. Bu şartları da metin kalıplarından buluyorum, o yüzden alışılmadık yazılmış bir şart gözden kaçabiliyor veya yanlış okunabiliyor. Başvurmadan önce ilanın aslını okumamın bir nedeni de bu.</p>
+<p>İlanda yazmayan bilgi için puan vermiyorum; ekranda "belirsiz" diye görünüyor. Tek istisna, hiç teknoloji adı geçmeyen giriş seviyesi ilanlar: onlar teknoloji bölümünden sınırlı bir pay alıyor.</p>
+<p>Önerilenler listesine girmek için varsayılan eşik 70, Telegram bildirimi için 80 puan. İkisini de profil ayarlarından değiştirebiliyorum, yalnız bildirim eşiği öneri eşiğinin altına inemiyor. Bölümlerin ağırlıkları ise kodda sabit.</p>
+<h3 id="bir-ilan-95-puan">Bir ilan, 95 puan</h3>
+<p>Aşağıdaki "Junior Full Stack Developer" ilanında dokuz teknoloji geçiyor, yedisi örnek profilde var. Şartlar bölümündeki React, TypeScript ve Python'un ağırlığı 2, PostgreSQL ve Docker'ınki 1. "Nice to have" altında yazan Next.js ile FastAPI 0,3 sayılıyor. Profilde olmayan GraphQL ve Redis yalnız görev tanımında geçtiği için 0,6'şar ağırlık taşıyor. Toplam 9,8 ağırlığın 8,6'sı karşılanıyor, bu da 35 puanın 30,7'si ediyor.</p>
+<p>Kalan bölümler tam puan. Unvan hedef pozisyonlardan biri, seviye junior, yıl şartı yok, yer Türkiye ve uzaktan, lisans ve İngilizce şartı tutuyor. Toplam 95,7; ekranda aşağı yuvarlanıp %95 yazıyor.</p>
+<figure class="shot"><a href="../../assets/img/blog/jobhunter/puan-95-tr.webp" data-zoom data-small="../../assets/img/blog/jobhunter/puan-95-tr-m.webp"><picture><source media="(max-width: 599px)" srcset="../../assets/img/blog/jobhunter/puan-95-tr-m.webp" width="900" height="1174"><img src="../../assets/img/blog/jobhunter/puan-95-tr.webp" width="1800" height="958" loading="lazy" decoding="async" alt="İlan ayrıntısı: uygunluk puanı %95 ve beş bölümün puan dökümü"></picture><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg><span class="sr-only">Büyüt</span></span></a><figcaption>Örnek ilanın puan dökümü. Her bölümün altında puanın gerekçesi yazıyor.</figcaption></figure>
+<h3 id="bir-ilan-neden-onerilmez">Bir ilan neden önerilmez?</h3>
+<p>"Software Developer" başlıklı ikinci örnek de unvandan ve konumdan tam puan alıyor, ama toplamı 56. Deneyimden hiç puan gelmiyor: uygulama ilanda kıdem bilgisi bulamamış, deneyim süresini de kesin bir şart saymamış. Dört teknolojinin ikisi eksik. Bu ilan 75 alsaydı da önerilmezdi: Go zorunlu ve profilde yok. Kartta sarıyla yazan uyarı bunu söylüyor.</p>
+<figure class="shot"><a href="../../assets/img/blog/jobhunter/puan-56-tr.webp" data-zoom><picture><img src="../../assets/img/blog/jobhunter/puan-56-tr.webp" width="1800" height="1019" loading="lazy" decoding="async" alt="İlan ayrıntısı: uygunluk puanı %56 ve karşılanmayan zorunlu şart uyarısı"></picture><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg><span class="sr-only">Büyüt</span></span></a><figcaption>Puanın yanında karşılanmayan şart da görünüyor: Go zorunlu, profilde yok.</figcaption></figure>
+<h2 id="32-binden-fazla-ilanin-yonetimi">32 binden fazla ilanın yönetimi</h2>
+<p>29 Aralık itibarıyla veritabanında 32.954 ilan kaydı var. O akşamki taramadan sonra önerilenler listemde ise 12 ilan vardı. Kayıtları silmiyorum. Kapanan ilan listelerden çıkıyor ama kaydı duruyor; aynı ilan yeni bir numarayla geri geldiğinde onu tanıyabilmem buna bağlı.</p>
+<h3 id="ilan-hala-acik-mi">İlan hâlâ açık mı?</h3>
+<p>Bu konuda birden fazla kez yanıldım. İlk mantığım basitti: ilan listeden düştüyse kapanmıştır. Sonra kapalı işaretlenen bir ilanın sayfasını açtım, başvuru formu yerinde duruyordu. Lever kullanan bir şirket ilanı listesinden gizleyip sayfasını açık bırakabiliyor. Tersi de oluyor: ilan toplayan bir site, işverenin kaldırdığı ilanı listesinde tutmaya devam edebiliyor.</p>
+<p>Şimdi bir ilana "açık" demek için işverenin kendi panosuna veya ilan sayfasına bakıyorum. Kanıt yetmiyorsa durum "Doğrulanamadı" oluyor; açık da saymıyorum, kapalı da. Önerilenler listesine yalnız açık olduğu doğrulanan ilanlar giriyor.</p>
+<h3 id="ayni-ilanin-kopyalari">Aynı ilanın kopyaları</h3>
+<p>Bir ilan hem şirketin panosunda hem bir ilan servisinde hem de <span class="nowrap">e-posta</span> bildiriminde karşıma çıkabiliyor. Başlığın ve şirketin aynı olması yetmiyor, çünkü bazı şirketler aynı unvanla iki ayrı pozisyon açıyor. Bu yüzden metinleri de karşılaştırıyorum. Genel kural şu: kelimelerin en az yüzde 90'ı ortak olmalı, yer de uyuşmalı. Emin olamadığım ilanları eşleştirmiyorum.</p>
+<p>Eşleşen kayıtları birleştirmek yerine birbirine bağlıyorum. Ekranda tek kart görünüyor. Yanlış bir eşleşme çıkarsa bağı kaldırmak yetiyor, veri kaybolmuyor.</p>
+<h2 id="cvler-ve-basvurular">CV'ler ve başvurular</h2>
+<p>Sekiz CV'm var: genel, web, mobil ve endüstriyel, her biri Türkçe ve İngilizce. JobHunter ilanın diline ve unvanına bakıp hangisini göndermemin daha uygun olacağını söylüyor. Bir CV'yi güncellediğimde eski dosya değişmiyor, yenisi yeni sürüm olarak ekleniyor.</p>
+<p>Başvuru takibi elle ilerliyor. İlana şirketin kendi sayfasında başvuruyorum, sonra karttaki "Başvurdum" düğmesine basıyorum. Değerlendirme, mülakat ve sonuç aşamalarını da aynı karttan işaretliyorum.</p>
+<figure class="shot"><a href="../../assets/img/blog/jobhunter/basvurular-tr.webp" data-zoom data-small="../../assets/img/blog/jobhunter/basvurular-tr-m.webp"><picture><source media="(max-width: 599px)" srcset="../../assets/img/blog/jobhunter/basvurular-tr-m.webp" width="900" height="1235"><img src="../../assets/img/blog/jobhunter/basvurular-tr.webp" width="1800" height="1020" loading="lazy" decoding="async" alt="Başvurularım sayfası: başvurulan ilanlar, tarihleri ve aşamaları"></picture><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg><span class="sr-only">Büyüt</span></span></a><figcaption>Başvurular. Her kartta tarih, puan ve sürecin hangi aşamada olduğu yazıyor.</figcaption></figure>
+<h2 id="gmail-ve-telegram">Gmail ve Telegram</h2>
+<p>Gmail bağlantısı salt okunur. JobHunter iş bildirimi <span class="nowrap">e-postalarındaki</span> ilan kartlarını ayıklıyor, <span class="nowrap">e-postanın</span> metnini saklamıyor. <span class="nowrap">E-posta</span> gönderme veya silme izni zaten yok.</p>
+<p>Bazı <span class="nowrap">e-posta</span> bildirimlerinde ilanın tam açıklaması bulunmuyor. Bu durumda JobHunter, ilgili ilanı şirketin kendi kariyer sayfasında bulmaya çalışıyor: şirketin Greenhouse veya Lever gibi bir sistemde panosu var mı, orada aynı unvanla aynı yerde bir ilan duruyor mu? Her şirket bu sistemleri kullanmadığı için arama bazen sonuçsuz kalıyor. Açıklamasına ulaşılamayan ilanlar puanlamaya dahil edilmiyor, ayrı bir listede duruyor.</p>
+<p>Telegram'dan tarama başına en çok bir mesaj geliyor ve içinde yalnız kaç yeni uygun ilan bulunduğu yazıyor. Bildirim eşiğinin altında kalan, zorunlu şartı eksik, eski tarihli veya açık olduğu doğrulanmamış ilanlar için telefonum çalmıyor.</p>
+<h2 id="mimari">Mimari</h2>
+<p>Backend tarafında Python ve FastAPI, arayüzde Next.js, React ve TypeScript, veritabanında PostgreSQL var. Taramaları API'den ayrı bir worker süreci yapıyor. Böylece on dakikalık bir tarama sürerken arayüz beklemiyor.</p>
+<figure class="diagram"><svg class="d-wide" viewBox="0 0 760 372" width="760" height="372" role="img" aria-labelledby="mtg mdg"><title id="mtg">JobHunter&#x27;ın mimarisi</title><desc id="mdg">Şirket panoları, ilan servisleri, Workable araması ve Gmail bildirimlerinden gelen ilanları worker okur ve PostgreSQL&#x27;e yazar. API ilanları PostgreSQL&#x27;den alıp puanlar, web arayüzü API&#x27;den gösterir. Worker uygun yeni ilan bulunca Telegram&#x27;dan haber verir.</desc><defs><marker id="okg" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="d-a" d="M0 0 8 4 0 8Z"/></marker></defs><text class="d-k" x="0" y="16">İlan kaynakları</text><rect class="d-src" x="0" y="46" width="166" height="44" rx="10"/><text class="d-n" x="83" y="73">Şirket panoları</text><path class="d-l" d="M166 68H186"/><rect class="d-src" x="0" y="102" width="166" height="44" rx="10"/><text class="d-n" x="83" y="129">İlan servisleri</text><path class="d-l" d="M166 124H186"/><rect class="d-src" x="0" y="158" width="166" height="44" rx="10"/><text class="d-n" x="83" y="185">Workable araması</text><path class="d-l" d="M166 180H186"/><rect class="d-src" x="0" y="214" width="166" height="44" rx="10"/><text class="d-n" x="83" y="241">Gmail bildirimleri</text><path class="d-l" d="M166 236H186"/><path class="d-l" d="M186 68V236"/><path class="d-l" d="M186 146H232" marker-end="url(#okg)"/><rect class="d-frame" x="210" y="1" width="549" height="296" rx="14"/><text class="d-k" x="228" y="26">Kendi sunucum · Docker</text><rect class="d-box" x="234" y="96" width="158" height="100" rx="10"/><text class="d-t" x="313" y="134">Worker</text><text class="d-s" x="313" y="152">Tarama, metin okuma,</text><text class="d-s" x="313" y="168">kopya denetimi</text><rect class="d-box" x="424" y="96" width="146" height="100" rx="10"/><text class="d-t" x="497" y="134">PostgreSQL</text><text class="d-s" x="497" y="152">İlanlar, başvurular,</text><text class="d-s" x="497" y="168">görev kuyruğu</text><rect class="d-box" x="602" y="96" width="144" height="100" rx="10"/><text class="d-t" x="674" y="134">API</text><text class="d-s" x="674" y="152">Puanlama, CV önerisi,</text><text class="d-s" x="674" y="168">başvuru takibi</text><rect class="d-box" x="602" y="226" width="144" height="58" rx="10"/><text class="d-t" x="674" y="251.5">Web arayüzü</text><text class="d-s" x="674" y="269.5">Next.js, girişli</text><path class="d-l" d="M393 146H423" marker-end="url(#okg)" marker-start="url(#okg)"/><path class="d-l" d="M571 146H601" marker-end="url(#okg)" marker-start="url(#okg)"/><path class="d-l" d="M674 197V225" marker-end="url(#okg)" marker-start="url(#okg)"/><rect class="d-box d-out" x="234" y="326" width="158" height="44" rx="10"/><text class="d-t" x="313" y="353">Telegram</text><path class="d-l" d="M313 197V325" marker-end="url(#okg)"/><rect class="d-box d-out" x="602" y="326" width="144" height="44" rx="10"/><text class="d-t" x="674" y="353">Tarayıcım</text><path class="d-l" d="M674 285V325" marker-end="url(#okg)" marker-start="url(#okg)"/></svg>
+<svg class="d-tall" viewBox="0 0 360 668" width="360" height="668" role="img" aria-labelledby="mtd mdd"><title id="mtd">JobHunter&#x27;ın mimarisi</title><desc id="mdd">Şirket panoları, ilan servisleri, Workable araması ve Gmail bildirimlerinden gelen ilanları worker okur ve PostgreSQL&#x27;e yazar. API ilanları PostgreSQL&#x27;den alıp puanlar, web arayüzü API&#x27;den gösterir. Worker uygun yeni ilan bulunca Telegram&#x27;dan haber verir.</desc><defs><marker id="okd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="d-a" d="M0 0 8 4 0 8Z"/></marker></defs><text class="d-k" x="0" y="14">İlan kaynakları</text><rect class="d-src" x="0" y="28" width="174" height="44" rx="10"/><text class="d-n" x="87" y="55">Şirket panoları</text><rect class="d-src" x="186" y="28" width="174" height="44" rx="10"/><text class="d-n" x="273" y="55">İlan servisleri</text><rect class="d-src" x="0" y="82" width="174" height="44" rx="10"/><text class="d-n" x="87" y="109">Workable araması</text><rect class="d-src" x="186" y="82" width="174" height="44" rx="10"/><text class="d-n" x="273" y="109">Gmail bildirimleri</text><path class="d-l" d="M214 126V189" marker-end="url(#okd)"/><rect class="d-frame" x="1" y="150" width="256" height="428" rx="14"/><text class="d-k" x="16" y="174">Kendi sunucum · Docker</text><rect class="d-box" x="16" y="190" width="226" height="80" rx="10"/><text class="d-t" x="129" y="218">Worker</text><text class="d-s" x="129" y="236">Tarama, metin okuma,</text><text class="d-s" x="129" y="252">kopya denetimi</text><rect class="d-box" x="16" y="302" width="226" height="80" rx="10"/><text class="d-t" x="129" y="330">PostgreSQL</text><text class="d-s" x="129" y="348">İlanlar, başvurular,</text><text class="d-s" x="129" y="364">görev kuyruğu</text><rect class="d-box" x="16" y="414" width="226" height="72" rx="10"/><text class="d-t" x="129" y="438">API</text><text class="d-s" x="129" y="456">Puanlama, CV önerisi,</text><text class="d-s" x="129" y="472">başvuru takibi</text><rect class="d-box" x="16" y="508" width="226" height="58" rx="10"/><text class="d-t" x="129" y="533.5">Web arayüzü</text><text class="d-s" x="129" y="551.5">Next.js, girişli</text><path class="d-l" d="M129 271V301" marker-end="url(#okd)" marker-start="url(#okd)"/><path class="d-l" d="M129 383V413" marker-end="url(#okd)" marker-start="url(#okd)"/><path class="d-l" d="M129 487V507" marker-end="url(#okd)" marker-start="url(#okd)"/><rect class="d-box d-out" x="276" y="208" width="84" height="44" rx="10"/><text class="d-t" x="318" y="235">Telegram</text><path class="d-l" d="M243 230H275" marker-end="url(#okd)"/><rect class="d-box d-out" x="16" y="622" width="226" height="44" rx="10"/><text class="d-t" x="129" y="649">Tarayıcım</text><path class="d-l" d="M129 567V621" marker-end="url(#okd)" marker-start="url(#okd)"/></svg><figcaption>İlanın kaynaktan ekrana yolu. Çerçevenin içindeki dört parça kendi sunucumda, ayrı Docker konteynerlerinde çalışıyor.</figcaption></figure>
+<p>Görev kuyruğu için Redis kurmadım, kuyruk da PostgreSQL'de bir tablo. Worker sıradaki görevi <code>FOR UPDATE SKIP LOCKED</code> ile alıyor; iki worker çalışsa bile aynı görevi kapamıyorlar. Tek kullanıcılı bir uygulama için bir servis daha işletmek bana gereksiz geldi.</p>
+<p>Arayüzdeki TypeScript tipleri API'nin şemasından üretiliyor. Backend'de bir alanın adını değiştirip arayüzü unutursam proje derlenmiyor.</p>
+<h2 id="performans-iyilestirmeleri">Performans iyileştirmeleri</h2>
+<p>Sunucunun işlemcisi bilgisayarımdakinden yavaş, bu yüzden bekleme süreleri uygulamayı taşıyınca iyice göze battı. Ölçtüğümde ilan sayfasının veri istekleri 8,1 saniye sürüyordu. Eksik bir indeks aradım ama sorun orada değildi: PostgreSQL bütün tabloyu 8 milisaniyede okuyordu. Zaman, her istekte 32 bin ilanı Python'a taşıyıp yeniden işlemeye gidiyordu.</p>
+<p>Çözüm, ilanları API'nin belleğinde tutup yalnız değişenleri okumak oldu. İlanları 256'lık gruplara ayırdım. Her grup için PostgreSQL'in satır bilgilerinden (<code>ctid</code> ve <code>xmin</code>) küçük bir özet hesaplanıyor; özeti değişmeyen grup yeniden okunmuyor.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tablo: Sunucuda ölçülen ortanca süre"><table><thead><tr><th scope="col">Sunucuda ölçülen ortanca süre</th><th scope="col">Önce</th><th scope="col">Sonra</th></tr></thead><tbody><tr><th scope="row">İlan sayfasının istekleri</th><td>8,1 sn</td><td>1,0–1,2 sn</td></tr><tr><th scope="row">Başvurularım sayfasının isteği</th><td>2,5 sn</td><td>0,25 sn</td></tr></tbody></table></div>
+<p>Hızlanırken sonuçların değişmediğini de görmek istedim. Eski ve yeni kodu aynı veritabanı kopyasında çalıştırıp 143.412 satırı karşılaştırdım, fark çıkmadı. Bunun bir bedeli var: yeniden başlatınca bellek boşalıyor ve ilk liste yine yavaş geliyor. Bu yüzden API açılırken listeyi arka planda hazırlıyor.</p>
+<h2 id="gelistirme-surecinde-karsilastigim-sorunlar">Geliştirme sürecinde karşılaştığım sorunlar</h2>
+<p>Geliştirme sürecinde Claude Code ve OpenAI Codex gibi yapay zekâ destekli kodlama araçlarından yararlandım. Özellikle hata analizi, test senaryolarının hazırlanması ve performans iyileştirmelerinde bu araçları aktif olarak kullandım.</p>
+<p>Karşılaştığım sorunlardan ilki bellekti. Kopya eşleştirmesi bütün ilan metinlerini aynı anda bellekte tutuyordu ve sunucudaki worker 768 MB'lık sınırına dayandı. Metinleri parça parça okuyacak şekilde değiştirdim. Kendi bilgisayarımda aynı veriyle yaptığım karşılaştırma testinde bellek kullanımı 710 MB'tan 240 MB'a indi, bulunan eşleşmeler aynı kaldı.</p>
+<p>İkincisi sağlık denetimiydi. Worker uzun bir tarama yaparken "çalışıyorum" işaretini yenilemiyor, sistem de onu sağlıksız sanıyordu. İşareti ayrı bir iş parçacığından göndermek kolaydı, ama o zaman asıl döngü donsa bile her şey yolunda görünürdü. Şimdi işaret yalnız görev gerçekten ilerliyorsa yenileniyor.</p>
+<p>Üçüncüsü bir varsayımdan çıktı. Himalayas yalnız son ilanlarını veriyor. Ben bunu tam liste sanınca, listede görünmeyen 108 ilan yanlışlıkla kapandı. Kayıtları silmediğim için hepsini geri açabildim.</p>
+<h2 id="sunucu-guvenlik-ve-testler">Sunucu, güvenlik ve testler</h2>
+<p>Uygulama kendi sunucumda, Docker konteynerlerinde çalışıyor. İnternetten yalnız web arayüzüne, HTTPS üzerinden ulaşılıyor; veritabanı dışarıya kapalı. Giriş zorunlu, iki aşamalı doğrulama kullanılabiliyor ve internet üzerinden yeni hesap açılamıyor. Gmail ve Telegram anahtarları şifreli saklanıyor, yedekler de şifreli.</p>
+<p>v1.0'ı yayına almadan önce 860 backend testi, 100 arayüz testi ve gerçek tarayıcıda çalışan 36 senaryo geçti. Puanlama testlerinin bir bölümü gerçek ilanlarda karşılaştığım cümle kalıplarından oluşuyor. Bir kuralı düzeltirken başka bir cümleyi bozarsam hemen görüyorum.</p>
+<h2 id="sirada-v2-0-var">Sırada v2.0 var</h2>
+<p>JobHunter v2.0'ı çok kullanıcılı, ayrı bir sürüm olarak planlıyorum. Plana göre ilanlar ortak bir havuzda bir kez taranacak; profil, CV, puan ve başvurular herkesin kendi hesabında kalacak. Önce birkaç kişilik, ücretsiz ve davetli bir beta yapmak istiyorum. Başvuru kararı orada da kullanıcının olacak.</p>
+<p>Bu sürüm henüz hazır değil, o yüzden tarih vermiyorum. Başkalarının CV'sini saklayacağım için davetlerden önce parola sıfırlama, hesap silme ve kişisel verilerle ilgili metinlerin bitmesi gerekiyor. Kullandığım ilan kaynaklarının koşullarını da çok kullanıcılı kullanım için yeniden inceleyeceğim.</p>
+      </div>
+      <aside class="cta" aria-labelledby="cta">
+        <h2 id="cta">Betayı denemek ister misiniz?</h2>
+        <p>JobHunter v2.0&#x27;ın ücretsiz ve davetli betası açıldığında haber almak isterseniz LinkedIn&#x27;den yazabilirsiniz. İş ararken en çok nerede zaman kaybettiğinizi de anlatırsanız sevinirim.</p>
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/candorukk" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn&#x27;den yazın</a>
+      </aside>
+      <div class="page-end">
+        <a class="btn" href="../../blog/"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Tüm yazılar</a>
+        <button type="button" class="btn copy" data-copy="https://candoruk.net/blog/jobhunter/" data-ok="Bağlantı kopyalandı" data-err="Kopyalanamadı. Adres çubuğundan alabilirsiniz." hidden><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span>Bağlantıyı kopyala</span></button>
+      </div>
+      <p class="sr-only" role="status" data-copy-status></p>
+    </article>
+    <aside class="toc-side">
+      <nav aria-label="İçindekiler" data-toc><p class="toc-title">İçindekiler</p><ol><li><a href="#jobhunteri-neden-gelistirdim">JobHunter'ı neden geliştirdim?</a></li><li><a href="#jobhunter-ne-yapiyor">JobHunter ne yapıyor?</a></li><li><a href="#ilanlar-nereden-geliyor">İlanlar nereden geliyor?</a></li><li><a href="#ilan-metnini-okumak">İlan metnini okumak</a></li><li><a href="#kurallarla-puanlama">Kurallarla puanlama</a></li><li><a href="#32-binden-fazla-ilanin-yonetimi">32 binden fazla ilanın yönetimi</a></li><li><a href="#cvler-ve-basvurular">CV'ler ve başvurular</a></li><li><a href="#gmail-ve-telegram">Gmail ve Telegram</a></li><li><a href="#mimari">Mimari</a></li><li><a href="#performans-iyilestirmeleri">Performans iyileştirmeleri</a></li><li><a href="#gelistirme-surecinde-karsilastigim-sorunlar">Geliştirme sürecinde karşılaştığım sorunlar</a></li><li><a href="#sunucu-guvenlik-ve-testler">Sunucu, güvenlik ve testler</a></li><li><a href="#sirada-v2-0-var">Sırada v2.0 var</a></li></ol></nav>
+    </aside>
+  </div>
+</main>
+
+<dialog class="lightbox" id="lightbox" aria-label="Görsel">
+  <button type="button" class="icon-btn" data-close aria-label="Kapat"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <div class="stage"><button type="button" data-scale aria-label="Yakınlaştır veya uzaklaştır"><img alt=""></button></div>
+  <p></p>
+</dialog>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© 2026 Semahattin Can Doruk</p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/CanDorukk" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/candorukk" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="../../#cv" data-open-cv>CV</a>
+      <a href="../../privacy.html">Gizlilik bildirimi</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- CV dialog -->
+<dialog class="cv-dialog" id="cv-dialog" aria-labelledby="cv-dialog-title">
+  <div class="dialog-head">
+    <div>
+      <h2 id="cv-dialog-title">CV</h2>
+    </div>
+    <button type="button" class="icon-btn" data-close-cv aria-label="Kapat">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+  <div class="cv-grid">
+  <div class="cv-card" data-cv="tr">
+    <p class="cv-name"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+      <span>Türkçe CV<span class="cv-meta">PDF · 2sayfa</span></span></p>
+    <div class="cv-actions">
+      <a class="btn btn-sm" href="../../assets/cv/Semahattin_Can_Doruk_Software_Developer_TR.pdf" target="_blank" rel="noopener" lang="tr">
+        <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>Görüntüle</a>
+      <a class="btn btn-sm btn-primary" href="../../assets/cv/Semahattin_Can_Doruk_Software_Developer_TR.pdf" download="Semahattin_Can_Doruk_CV_TR.pdf">
+        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>İndir</a>
+    </div>
+  </div>
+  <div class="cv-card" data-cv="en">
+    <p class="cv-name"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+      <span>English CV<span class="cv-meta">PDF · 2sayfa</span></span></p>
+    <div class="cv-actions">
+      <a class="btn btn-sm" href="../../assets/cv/Semahattin_Can_Doruk_Software_Developer_EN.pdf" target="_blank" rel="noopener" lang="en">
+        <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>Görüntüle</a>
+      <a class="btn btn-sm btn-primary" href="../../assets/cv/Semahattin_Can_Doruk_Software_Developer_EN.pdf" download="Semahattin_Can_Doruk_CV_EN.pdf">
+        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>İndir</a>
+    </div>
+  </div>
+  </div>
+</dialog>
+
+<script src="../../assets/js/main.js" defer></script>
+<script src="../../assets/js/blog.js" defer></script>
+</body>
+</html>

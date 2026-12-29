@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- blog/uret.py üretir; elle değiştirilmez. / Generated file, do not edit. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JobHunter — How I Built My Own Job Search Assistant | Can Doruk</title>
+<meta name="description" content="A personal app that collects job postings, scores them against my CVs and keeps track of my applications. Why I built it, how it works and where I got stuck.">
+<meta name="author" content="Semahattin Can Doruk">
+<link rel="canonical" href="https://candoruk.net/en/blog/jobhunter/">
+<link rel="alternate" hreflang="tr" href="https://candoruk.net/blog/jobhunter/">
+<link rel="alternate" hreflang="en" href="https://candoruk.net/en/blog/jobhunter/">
+<link rel="alternate" hreflang="x-default" href="https://candoruk.net/en/blog/jobhunter/">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0b09" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Semahattin Can Doruk">
+<meta property="og:title" content="JobHunter — How I Built My Own Job Search Assistant">
+<meta property="og:description" content="A personal app that collects job postings, scores them against my CVs and keeps track of my applications. Why I built it, how it works and where I got stuck.">
+<meta property="og:url" content="https://candoruk.net/en/blog/jobhunter/">
+<meta property="og:image" content="https://candoruk.net/assets/img/blog/jobhunter/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JobHunter: How I built my own job search assistant">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:author" content="https://www.linkedin.com/in/candorukk">
+<meta property="article:section" content="Software projects">
+<meta property="article:tag" content="Python">
+<meta property="article:tag" content="FastAPI">
+<meta property="article:tag" content="PostgreSQL">
+<meta property="article:tag" content="Next.js">
+<meta property="article:tag" content="TypeScript">
+<meta property="article:tag" content="Docker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JobHunter — How I Built My Own Job Search Assistant">
+<meta name="twitter:description" content="A personal app that collects job postings, scores them against my CVs and keeps track of my applications. Why I built it, how it works and where I got stuck.">
+<meta name="twitter:image" content="https://candoruk.net/assets/img/blog/jobhunter/og-en.jpg">
+<meta name="twitter:image:alt" content="JobHunter: How I built my own job search assistant">
+
+<script>
+  // The theme is set before first paint. The language of this page is fixed; main.js remembers it.
+  (function () {
+    var d = document.documentElement, dark;
+    d.classList.add('js');
+    try { dark = localStorage.getItem('scd-theme'); } catch (e) {}
+    d.classList.toggle('dark', dark ? dark === 'dark' : !(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches));
+  })();
+  window.PAGE_META = {"en": {"title": "JobHunter — How I Built My Own Job Search Assistant | Can Doruk", "desc": "A personal app that collects job postings, scores them against my CVs and keeps track of my applications. Why I built it, how it works and where I got stuck."}};
+</script>
+
+<link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/blog.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "JobHunter — How I Built My Own Job Search Assistant",
+      "description": "A personal app that collects job postings, scores them against my CVs and keeps track of my applications. Why I built it, how it works and where I got stuck.",
+      "url": "https://candoruk.net/en/blog/jobhunter/",
+      "mainEntityOfPage": "https://candoruk.net/en/blog/jobhunter/",
+      "inLanguage": "en",
+      "image": [
+        "https://candoruk.net/assets/img/blog/jobhunter/og-en.jpg",
+        "https://candoruk.net/assets/img/blog/jobhunter/kapak-en.webp"
+      ],
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "author": {
+        "@type": "Person",
+        "name": "Semahattin Can Doruk",
+        "url": "https://candoruk.net/",
+        "sameAs": [
+          "https://github.com/CanDorukk",
+          "https://www.linkedin.com/in/candorukk"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Semahattin Can Doruk",
+        "url": "https://candoruk.net/",
+        "sameAs": [
+          "https://github.com/CanDorukk",
+          "https://www.linkedin.com/in/candorukk"
+        ]
+      },
+      "articleSection": "Software projects",
+      "keywords": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Next.js",
+        "TypeScript",
+        "Docker"
+      ],
+      "wordCount": 2326,
+      "timeRequired": "PT10M",
+      "isPartOf": {
+        "@type": "Blog",
+        "name": "Blog — Semahattin Can Doruk",
+        "url": "https://candoruk.net/en/blog/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://candoruk.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://candoruk.net/en/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "JobHunter — How I Built My Own Job Search Assistant",
+          "item": "https://candoruk.net/en/blog/jobhunter/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path class="icon-fill" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4.2 4.2 0 0 0-6-6l-1.2 1.2M14 10a4 4 0 0 0-6-.4l-3 3a4.2 4.2 0 0 0 6 6l1.2-1.2"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../../../" class="brand">Can Doruk</a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="../../../../../projeler/">Projects</a>
+      <a href="../../../#experience">Experience</a>
+      <a href="../../../#skills">Skills</a>
+      <a href="../../../#education">Education</a>
+      <a href="../../../en/blog/" aria-current="true">Blog</a>
+      <a href="../../../#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="seg" role="group" aria-label="Language / Dil"><a href="../../../blog/jobhunter/" lang="tr" hreflang="tr">TR</a><a href="../../../en/blog/jobhunter/" lang="en" hreflang="en" aria-current="true">EN</a></div>
+      <button type="button" class="icon-btn theme-wide" id="theme-toggle" data-theme-toggle aria-label="Switch colour theme">
+        <svg class="icon" aria-hidden="true"><use href="#i-sun" data-theme-icon/></svg>
+      </button>
+      <a href="../../../#cv" class="btn btn-sm header-cv" data-open-cv>
+        <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+        CV      </a>
+      <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu" id="menu-icon"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav class="container" aria-label="Mobile">
+      <a href="../../../"><span class="num" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></span>Home</a>
+      <a href="../../../../../projeler/" data-close-menu><span class="num" aria-hidden="true">01</span>Projects</a>
+      <a href="../../../#experience"><span class="num" aria-hidden="true">02</span>Experience</a>
+      <a href="../../../#skills"><span class="num" aria-hidden="true">03</span>Skills</a>
+      <a href="../../../#education"><span class="num" aria-hidden="true">04</span>Education</a>
+      <a href="../../../en/blog/" aria-current="true"><span class="num" aria-hidden="true">05</span>Blog</a>
+      <a href="../../../#contact"><span class="num" aria-hidden="true">06</span>Contact</a>
+      <a href="../../../#cv" class="btn btn-primary" data-open-cv data-close-menu>
+        <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+        View or download CV      </a>
+      <button type="button" class="btn menu-theme" data-theme-toggle>
+        <svg class="icon" aria-hidden="true"><use href="#i-sun" data-theme-icon/></svg>
+        Switch colour theme      </button>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+
+<main id="main" class="post">
+  <div class="container post-layout">
+    <article class="post-main" data-post>
+      <header class="post-head">
+        <a href="../../../en/blog/" class="back-link"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>All posts</a>
+        <p class="kicker">Software projects</p>
+        <h1>JobHunter — How I Built My Own Job Search Assistant</h1>
+        <p class="post-lead">A personal app that collects job postings, scores them against my CVs and keeps track of my applications. Why I built it, how it works and where I got stuck.</p>
+        <div class="post-meta">
+          <p><span class="sr-only">Author: </span><a href="../../../" rel="author">Semahattin Can Doruk</a></p>
+          <p><span class="sr-only">Published: </span><time datetime="2026-12-30">30 December 2026</time> <span aria-hidden="true">·</span> <span class="nowrap">10 min read</span></p>
+          <button type="button" class="btn btn-sm copy" data-copy="https://candoruk.net/en/blog/jobhunter/" data-ok="Link copied" data-err="Couldn't copy it. You can take it from the address bar." hidden><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span>Copy link</span></button>
+        </div>
+        <img class="post-cover" src="../../../assets/img/blog/jobhunter/kapak-en.webp" width="1600" height="840" fetchpriority="high" alt="The JobHunter falcon logo and the app&#x27;s list of recommended jobs">
+      </header>
+      <details class="toc-small">
+        <summary>Contents<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <nav aria-label="Contents"><ol><li><a href="#why-i-built-jobhunter">Why I built JobHunter</a></li><li><a href="#what-jobhunter-does">What JobHunter does</a></li><li><a href="#where-the-postings-come-from">Where the postings come from</a></li><li><a href="#reading-a-posting">Reading a posting</a></li><li><a href="#rule-based-scoring">Rule-based scoring</a></li><li><a href="#managing-more-than-32-000-postings">Managing more than 32,000 postings</a></li><li><a href="#cvs-and-applications">CVs and applications</a></li><li><a href="#gmail-and-telegram">Gmail and Telegram</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#performance-improvements">Performance improvements</a></li><li><a href="#problems-i-ran-into-along-the-way">Problems I ran into along the way</a></li><li><a href="#server-security-and-tests">Server, security and tests</a></li><li><a href="#next-v2-0">Next: v2.0</a></li></ol></nav>
+      </details>
+      <div class="prose">
+<h2 id="why-i-built-jobhunter">Why I built JobHunter</h2>
+<p>While looking for a job I was following postings on several platforms, and the same ones kept coming up. Others looked like a good fit from the title, until I opened the description and found out they wanted five years of experience.</p>
+<p>With every posting I was after the same answers. Which technologies do they want? How many years? Can I do this job from Türkiye? Is it even still open? Most of those checks can be written down as rules, so on 15 December 2026 I started building JobHunter. By 29 December, v1.0 was running on my own server.</p>
+<h2 id="what-jobhunter-does">What JobHunter does</h2>
+<p>It collects postings, scores them against my profile and CVs, and puts the ones that fit at the top. It also remembers where I applied, when, and with which CV.</p>
+<p>It doesn't apply for me. I get a list; reading the posting, deciding whether to apply and filling in the form are still up to me. I'm also its only user for now, and it isn't open to the public. The screenshots in this post use sample data, so the companies, postings and applications in them are made up.</p>
+<figure class="shot"><a href="../../../assets/img/blog/jobhunter/panel-en.webp" data-zoom data-small="../../../assets/img/blog/jobhunter/panel-en-m.webp"><picture><source media="(max-width: 599px)" srcset="../../../assets/img/blog/jobhunter/panel-en-m.webp" width="900" height="1385"><img src="../../../assets/img/blog/jobhunter/panel-en.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="The JobHunter dashboard: six counters and cards for the three best matches"></picture><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg><span class="sr-only">Enlarge</span></span></a><figcaption>The dashboard: how many postings are in each list, followed by the best matches.</figcaption></figure>
+<h2 id="where-the-postings-come-from">Where the postings come from</h2>
+<p>Plenty of companies publish their openings through Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee or Workable. These systems offer public endpoints for reading job boards, so I can take a posting straight from the employer. As of 29 December I follow 175 of these boards; the ones that never have anything for me are read once a week. On top of that come job feeds such as Arbeitnow, Remote OK, Himalayas, Jobicy and Remotive, plus Workable's own job search.</p>
+<p>I don't scrape LinkedIn, Indeed or Kariyer.net, a large Turkish job board. LinkedIn's terms forbid automated access, and the other two have no open API for this. Their postings reach JobHunter through the job alert emails I already receive. If a source tells me to slow down or turns a request away, I leave it alone and move on to the next one.</p>
+<p>Scans start on their own at 10:00 and 22:00. The one on the evening of 29 December took eleven and a half minutes and brought in 334 new postings. If the app happens to be down at that time, it catches up with a single scan when it comes back.</p>
+<figure class="shot"><a href="../../../assets/img/blog/jobhunter/tarama-en.webp" data-zoom data-small="../../../assets/img/blog/jobhunter/tarama-en-m.webp"><picture><source media="(max-width: 599px)" srcset="../../../assets/img/blog/jobhunter/tarama-en-m.webp" width="900" height="1023"><img src="../../../assets/img/blog/jobhunter/tarama-en.webp" width="1800" height="1239" loading="lazy" decoding="async" alt="The automation page with scan times at 10:00 and 22:00 and the Telegram notification setting"></picture><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg><span class="sr-only">Enlarge</span></span></a><figcaption>Scan times and the Telegram notification are set on the same page.</figcaption></figure>
+<h2 id="reading-a-posting">Reading a posting</h2>
+<p>Every source has its own format. The first step is dull: strip the HTML and put the title, company, place, work model, date and text into one common structure. The harder part is telling requirements apart from wishes and from plain descriptions of the work. Kubernetes under "Requirements" shouldn't weigh the same as Kubernetes under "Nice to have".</p>
+<p>Separate rules look for years of experience, seniority, languages, degrees and work permits. Plain text finds odd ways to break them. For a while, "strong eye for animations and UI polish" counted as a requirement to speak Polish. "More than a year of experience" slipped through entirely, because there is no digit in it. When I fix something like that, the sentence that caused it goes into the tests.</p>
+<h2 id="rule-based-scoring">Rule-based scoring</h2>
+<p>Not every posting gets a score. Anything that has nothing to do with the roles I'm after, has clearly closed or contains a word I've excluded is filtered out first. Postings that pass those filters and have enough of a description to work with are scored out of 100. The score has five parts:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table: Part"><table><thead><tr><th scope="col">Part</th><th scope="col">Points</th><th scope="col">What it checks</th></tr></thead><tbody><tr><th scope="row">Technology and skills</th><td>35</td><td>How much of what they ask for is in my profile and on my CV</td></tr><tr><th scope="row">Position</th><td>25</td><td>Whether the title is one of the roles I'm after</td></tr><tr><th scope="row">Experience and level</th><td>20</td><td>Whether the seniority and the years fit me</td></tr><tr><th scope="row">Location and work model</th><td>15</td><td>Whether I can work from Türkiye; remote, hybrid or on site</td></tr><tr><th scope="row">Education and language</th><td>5</td><td>Whether I meet the degree and language requirements</td></tr></tbody></table></div>
+<p>It's all rules; no AI is involved in the score. The same posting and the same profile give the same number, and the screen shows which part the points came from. There is an optional Gemini analysis, but it only runs when I start it and it can't change the score.</p>
+<p>A high score isn't enough on its own. If I miss a hard requirement, the posting isn't recommended, whatever it scored. Those requirements are also found by matching patterns in the text, so one that's worded unusually can be missed or misread. That's one reason I still read the original before applying.</p>
+<p>If a posting leaves something out, that part earns no points and shows up as "unclear". The one exception is entry-level postings that name no technology at all, which get a limited share of the technology points.</p>
+<p>By default a posting needs 70 points to be recommended and 80 to trigger a Telegram message. I can change both in my profile settings, as long as the Telegram threshold doesn't drop below the other one. The weights of the five parts are fixed in the code.</p>
+<h3 id="a-posting-that-scores-95">A posting that scores 95</h3>
+<p>The "Junior Full Stack Developer" posting below names nine technologies, and the sample profile has seven of them. React, TypeScript and Python are in the requirements and weigh 2 each; PostgreSQL and Docker weigh 1. Next.js and FastAPI are listed under "Nice to have", so they count for 0.3. GraphQL and Redis are missing from the profile, but they only come up in the description of the work, so they weigh 0.6 each. The profile covers 8.6 of a total weight of 9.8, which is worth 30.7 of the 35 points.</p>
+<p>The other four parts get full marks. The title is a target role, the level is junior with no minimum years, the job is remote in Türkiye, and the degree and English requirements are met. That makes 95.7, which the screen rounds down to 95%.</p>
+<figure class="shot"><a href="../../../assets/img/blog/jobhunter/puan-95-en.webp" data-zoom data-small="../../../assets/img/blog/jobhunter/puan-95-en-m.webp"><picture><source media="(max-width: 599px)" srcset="../../../assets/img/blog/jobhunter/puan-95-en-m.webp" width="900" height="1268"><img src="../../../assets/img/blog/jobhunter/puan-95-en.webp" width="1800" height="958" loading="lazy" decoding="async" alt="Job details with a fit score of 95% and the points for each of the five parts"></picture><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg><span class="sr-only">Enlarge</span></span></a><figcaption>The breakdown for the sample posting. Each part shows the reason for its points.</figcaption></figure>
+<h3 id="why-some-postings-arent-recommended">Why some postings aren't recommended</h3>
+<p>The second example, "Software Developer", also gets full points for its title and location, yet it ends up at 56. Experience adds nothing: the app found no level in the posting and didn't read the years as a firm requirement. Two of the four technologies are missing. Even with a 75 it wouldn't be recommended, since Go is required and isn't in the profile. That's what the yellow line on the card says.</p>
+<figure class="shot"><a href="../../../assets/img/blog/jobhunter/puan-56-en.webp" data-zoom><picture><img src="../../../assets/img/blog/jobhunter/puan-56-en.webp" width="1800" height="1019" loading="lazy" decoding="async" alt="Job details with a fit score of 56% and a warning about a requirement that is not met"></picture><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg><span class="sr-only">Enlarge</span></span></a><figcaption>The unmet requirement is shown next to the score: Go is required and not in the profile.</figcaption></figure>
+<h2 id="managing-more-than-32-000-postings">Managing more than 32,000 postings</h2>
+<p>As of 29 December the database holds 32,954 postings. After that evening's scan, 12 of them were on my recommended list. I don't delete records. A closed posting leaves the lists but stays in the database, which is how I can recognise it if it comes back under a new number.</p>
+<h3 id="is-it-still-open">Is it still open?</h3>
+<p>I got this wrong more than once. My first rule was simple: if a posting drops off the list, it's closed. Then I opened the page of one that had been marked closed, and the application form was still there. A company using Lever can hide a posting from its list and leave the page up. The opposite happens too, when a job site keeps showing a posting the employer has already removed.</p>
+<p>Now a posting counts as open only if the employer's own board or page says so. When there isn't enough evidence, the app marks it "Not verified" and doesn't guess either way. Only postings confirmed as open can be recommended.</p>
+<h3 id="the-same-job-three-times">The same job, three times</h3>
+<p>One job can show up on the company's board, in a job feed and in an alert email. Matching the title and company isn't enough, because some companies open two different positions under one title. So I compare the texts as well. As a rule, at least 90 percent of the words have to be shared, and the places have to agree. If I can't be sure, I don't match them.</p>
+<p>Matching records are linked, never merged. The screen shows a single card, and if a match turns out to be wrong I can drop the link without losing anything.</p>
+<h2 id="cvs-and-applications">CVs and applications</h2>
+<p>I keep eight CVs: general, web, mobile and industrial, each in Turkish and English. JobHunter looks at the language and title of a posting and suggests which one to send. When I update a CV, the old file stays as it is and the new one is added as another version.</p>
+<p>I track applications by hand. I apply on the company's own page, then press "I applied" on the card. Assessments, interviews and results are marked on the same card.</p>
+<figure class="shot"><a href="../../../assets/img/blog/jobhunter/basvurular-en.webp" data-zoom data-small="../../../assets/img/blog/jobhunter/basvurular-en-m.webp"><picture><source media="(max-width: 599px)" srcset="../../../assets/img/blog/jobhunter/basvurular-en-m.webp" width="900" height="1235"><img src="../../../assets/img/blog/jobhunter/basvurular-en.webp" width="1800" height="1020" loading="lazy" decoding="async" alt="The applications page with dates, scores and the stage of each application"></picture><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg><span class="sr-only">Enlarge</span></span></a><figcaption>My applications. Each card has the date, the score and the current stage.</figcaption></figure>
+<h2 id="gmail-and-telegram">Gmail and Telegram</h2>
+<p>Gmail access is read-only. JobHunter picks the job cards out of alert emails and doesn't store the text of the message. It has no permission to send or delete anything.</p>
+<p>Some alert emails don't include the full job description. When that happens, JobHunter tries to find the posting on the company's own careers page: does the company have a board on a system like Greenhouse or Lever, and is there a posting with the same title in the same place? Not every company uses these systems, so the search sometimes comes up empty. Postings without a description aren't scored; they wait in a list of their own.</p>
+<p>Telegram gets one message per scan at most, and all it says is how many suitable new postings there are. Anything that is below the notification threshold, misses a hard requirement, is old or couldn't be confirmed as open doesn't make my phone buzz.</p>
+<h2 id="architecture">Architecture</h2>
+<p>The backend is Python and FastAPI, the interface is Next.js, React and TypeScript, and the data lives in PostgreSQL. A separate worker process does the scanning, so a ten-minute scan doesn't hold up the interface.</p>
+<figure class="diagram"><svg class="d-wide" viewBox="0 0 760 372" width="760" height="372" role="img" aria-labelledby="mtg mdg"><title id="mtg">The architecture of JobHunter</title><desc id="mdg">The worker reads postings from company boards, job feeds, Workable search and Gmail alerts and writes them to PostgreSQL. The API takes them from PostgreSQL and scores them, and the web interface shows what the API returns. When the worker finds a suitable new posting, it sends a Telegram message.</desc><defs><marker id="okg" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="d-a" d="M0 0 8 4 0 8Z"/></marker></defs><text class="d-k" x="0" y="16">Job sources</text><rect class="d-src" x="0" y="46" width="166" height="44" rx="10"/><text class="d-n" x="83" y="73">Company boards</text><path class="d-l" d="M166 68H186"/><rect class="d-src" x="0" y="102" width="166" height="44" rx="10"/><text class="d-n" x="83" y="129">Job feeds</text><path class="d-l" d="M166 124H186"/><rect class="d-src" x="0" y="158" width="166" height="44" rx="10"/><text class="d-n" x="83" y="185">Workable search</text><path class="d-l" d="M166 180H186"/><rect class="d-src" x="0" y="214" width="166" height="44" rx="10"/><text class="d-n" x="83" y="241">Gmail alerts</text><path class="d-l" d="M166 236H186"/><path class="d-l" d="M186 68V236"/><path class="d-l" d="M186 146H232" marker-end="url(#okg)"/><rect class="d-frame" x="210" y="1" width="549" height="296" rx="14"/><text class="d-k" x="228" y="26">My own server · Docker</text><rect class="d-box" x="234" y="96" width="158" height="100" rx="10"/><text class="d-t" x="313" y="134">Worker</text><text class="d-s" x="313" y="152">Scanning, reading text,</text><text class="d-s" x="313" y="168">finding duplicates</text><rect class="d-box" x="424" y="96" width="146" height="100" rx="10"/><text class="d-t" x="497" y="134">PostgreSQL</text><text class="d-s" x="497" y="152">Postings, applications,</text><text class="d-s" x="497" y="168">task queue</text><rect class="d-box" x="602" y="96" width="144" height="100" rx="10"/><text class="d-t" x="674" y="134">API</text><text class="d-s" x="674" y="152">Scoring, CV choice,</text><text class="d-s" x="674" y="168">application tracking</text><rect class="d-box" x="602" y="226" width="144" height="58" rx="10"/><text class="d-t" x="674" y="251.5">Web interface</text><text class="d-s" x="674" y="269.5">Next.js, with sign-in</text><path class="d-l" d="M393 146H423" marker-end="url(#okg)" marker-start="url(#okg)"/><path class="d-l" d="M571 146H601" marker-end="url(#okg)" marker-start="url(#okg)"/><path class="d-l" d="M674 197V225" marker-end="url(#okg)" marker-start="url(#okg)"/><rect class="d-box d-out" x="234" y="326" width="158" height="44" rx="10"/><text class="d-t" x="313" y="353">Telegram</text><path class="d-l" d="M313 197V325" marker-end="url(#okg)"/><rect class="d-box d-out" x="602" y="326" width="144" height="44" rx="10"/><text class="d-t" x="674" y="353">My browser</text><path class="d-l" d="M674 285V325" marker-end="url(#okg)" marker-start="url(#okg)"/></svg>
+<svg class="d-tall" viewBox="0 0 360 668" width="360" height="668" role="img" aria-labelledby="mtd mdd"><title id="mtd">The architecture of JobHunter</title><desc id="mdd">The worker reads postings from company boards, job feeds, Workable search and Gmail alerts and writes them to PostgreSQL. The API takes them from PostgreSQL and scores them, and the web interface shows what the API returns. When the worker finds a suitable new posting, it sends a Telegram message.</desc><defs><marker id="okd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="d-a" d="M0 0 8 4 0 8Z"/></marker></defs><text class="d-k" x="0" y="14">Job sources</text><rect class="d-src" x="0" y="28" width="174" height="44" rx="10"/><text class="d-n" x="87" y="55">Company boards</text><rect class="d-src" x="186" y="28" width="174" height="44" rx="10"/><text class="d-n" x="273" y="55">Job feeds</text><rect class="d-src" x="0" y="82" width="174" height="44" rx="10"/><text class="d-n" x="87" y="109">Workable search</text><rect class="d-src" x="186" y="82" width="174" height="44" rx="10"/><text class="d-n" x="273" y="109">Gmail alerts</text><path class="d-l" d="M214 126V189" marker-end="url(#okd)"/><rect class="d-frame" x="1" y="150" width="256" height="428" rx="14"/><text class="d-k" x="16" y="174">My own server · Docker</text><rect class="d-box" x="16" y="190" width="226" height="80" rx="10"/><text class="d-t" x="129" y="218">Worker</text><text class="d-s" x="129" y="236">Scanning, reading text,</text><text class="d-s" x="129" y="252">finding duplicates</text><rect class="d-box" x="16" y="302" width="226" height="80" rx="10"/><text class="d-t" x="129" y="330">PostgreSQL</text><text class="d-s" x="129" y="348">Postings, applications,</text><text class="d-s" x="129" y="364">task queue</text><rect class="d-box" x="16" y="414" width="226" height="72" rx="10"/><text class="d-t" x="129" y="438">API</text><text class="d-s" x="129" y="456">Scoring, CV choice,</text><text class="d-s" x="129" y="472">application tracking</text><rect class="d-box" x="16" y="508" width="226" height="58" rx="10"/><text class="d-t" x="129" y="533.5">Web interface</text><text class="d-s" x="129" y="551.5">Next.js, with sign-in</text><path class="d-l" d="M129 271V301" marker-end="url(#okd)" marker-start="url(#okd)"/><path class="d-l" d="M129 383V413" marker-end="url(#okd)" marker-start="url(#okd)"/><path class="d-l" d="M129 487V507" marker-end="url(#okd)" marker-start="url(#okd)"/><rect class="d-box d-out" x="276" y="208" width="84" height="44" rx="10"/><text class="d-t" x="318" y="235">Telegram</text><path class="d-l" d="M243 230H275" marker-end="url(#okd)"/><rect class="d-box d-out" x="16" y="622" width="226" height="44" rx="10"/><text class="d-t" x="129" y="649">My browser</text><path class="d-l" d="M129 567V621" marker-end="url(#okd)" marker-start="url(#okd)"/></svg><figcaption>How a posting gets from its source to the screen. The four parts inside the frame run on my own server in separate Docker containers.</figcaption></figure>
+<p>I didn't add Redis for the task queue; the queue is just a PostgreSQL table. The worker picks up its next task with <code>FOR UPDATE SKIP LOCKED</code>, so two workers could run side by side without grabbing the same one. Running one more service for a single-user app didn't seem worth it.</p>
+<p>The TypeScript types in the interface are generated from the API schema. If I rename a field in the backend and forget the interface, the project doesn't compile.</p>
+<h2 id="performance-improvements">Performance improvements</h2>
+<p>The server has a slower processor than my computer, so once the app moved there the waiting became hard to ignore. When I measured it, the requests behind the jobs page took 8.1 seconds. I went looking for a missing index and there wasn't one: PostgreSQL read the whole table in 8 milliseconds. The time went into moving 32,000 postings into Python and processing them again on every request.</p>
+<p>The fix was to keep the postings in the API's memory and read only what changed. They're split into groups of 256. For each group, the API computes a small fingerprint from PostgreSQL's row information (<code>ctid</code> and <code>xmin</code>), and a group whose fingerprint hasn't changed isn't read again.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table: Median time on the server"><table><thead><tr><th scope="col">Median time on the server</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Requests for the jobs page</th><td>8.1 s</td><td>1.0–1.2 s</td></tr><tr><th scope="row">Request for my applications</th><td>2.5 s</td><td>0.25 s</td></tr></tbody></table></div>
+<p>I also wanted proof that the faster version gave the same answers. I ran the old and new code on the same copy of the database and compared 143,412 rows without finding a difference. There is a price: a restart empties the memory, and the first list is slow again. To soften that, the API prepares the list in the background while it starts.</p>
+<h2 id="problems-i-ran-into-along-the-way">Problems I ran into along the way</h2>
+<p>I used AI coding tools such as Claude Code and OpenAI Codex while building JobHunter. I relied on them most for tracking down errors, preparing test scenarios and working on performance.</p>
+<p>The first problem was memory. Matching duplicates used to hold the text of every posting at once, and the worker on the server ran up against its 768 MB limit. I changed it to read the texts in batches. In a comparison test on my own computer, with the same data, memory use fell from 710 MB to 240 MB and the matches stayed the same.</p>
+<p>The second was the health check. During a long scan the worker didn't refresh its "still alive" mark, so the system reported it as unhealthy. Sending the mark from a separate thread would have been easy, but then everything would look fine even with the main loop frozen. Now the mark is refreshed only while the task is making progress.</p>
+<p>The third came from an assumption. Himalayas returns only its recent postings. I treated that as the full list, and 108 postings that weren't on it were closed by mistake. Since nothing had been deleted, I could reopen them all.</p>
+<h2 id="server-security-and-tests">Server, security and tests</h2>
+<p>The app runs in Docker containers on my own server. Only the web interface can be reached from the internet, over HTTPS; the database can't. Signing in is mandatory, two-factor authentication is available, and nobody can create an account over the internet. The Gmail and Telegram keys are stored encrypted, and so are the backups.</p>
+<p>Before v1.0 went live, 860 backend tests, 100 interface tests and 36 scenarios in a real browser passed. Some of the scoring tests are built from phrases I came across in real postings, so if I fix one rule and break another sentence, I see it right away.</p>
+<h2 id="next-v2-0">Next: v2.0</h2>
+<p>I'm planning JobHunter v2.0 as a separate, multi-user version. The idea is to scan postings once into a shared pool and keep profiles, CVs, scores and applications in each person's own account. I'd like to begin with a small, free, invite-only beta. The decision to apply will still be the user's.</p>
+<p>It isn't ready, so I'm not giving a date. I'll be storing other people's CVs, which means password reset, account deletion and the privacy texts have to be finished before the first invitation. I'll also go through the terms of each job source again, this time for use by more than one person.</p>
+      </div>
+      <aside class="cta" aria-labelledby="cta">
+        <h2 id="cta">Want to try the beta?</h2>
+        <p>If you&#x27;d like to hear when the free, invite-only beta of JobHunter v2.0 opens, message me on LinkedIn. I&#x27;d also like to know which part of job hunting eats up most of your time.</p>
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/candorukk" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>Message me on LinkedIn</a>
+      </aside>
+      <div class="page-end">
+        <a class="btn" href="../../../en/blog/"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>All posts</a>
+        <button type="button" class="btn copy" data-copy="https://candoruk.net/en/blog/jobhunter/" data-ok="Link copied" data-err="Couldn't copy it. You can take it from the address bar." hidden><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span>Copy link</span></button>
+      </div>
+      <p class="sr-only" role="status" data-copy-status></p>
+    </article>
+    <aside class="toc-side">
+      <nav aria-label="Contents" data-toc><p class="toc-title">Contents</p><ol><li><a href="#why-i-built-jobhunter">Why I built JobHunter</a></li><li><a href="#what-jobhunter-does">What JobHunter does</a></li><li><a href="#where-the-postings-come-from">Where the postings come from</a></li><li><a href="#reading-a-posting">Reading a posting</a></li><li><a href="#rule-based-scoring">Rule-based scoring</a></li><li><a href="#managing-more-than-32-000-postings">Managing more than 32,000 postings</a></li><li><a href="#cvs-and-applications">CVs and applications</a></li><li><a href="#gmail-and-telegram">Gmail and Telegram</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#performance-improvements">Performance improvements</a></li><li><a href="#problems-i-ran-into-along-the-way">Problems I ran into along the way</a></li><li><a href="#server-security-and-tests">Server, security and tests</a></li><li><a href="#next-v2-0">Next: v2.0</a></li></ol></nav>
+    </aside>
+  </div>
+</main>
+
+<dialog class="lightbox" id="lightbox" aria-label="Image">
+  <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <div class="stage"><button type="button" data-scale aria-label="Zoom in or out"><img alt=""></button></div>
+  <p></p>
+</dialog>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© 2026 Semahattin Can Doruk</p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/CanDorukk" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/candorukk" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="../../../#cv" data-open-cv>CV</a>
+      <a href="../../../privacy.html">Privacy notice</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- CV dialog -->
+<dialog class="cv-dialog" id="cv-dialog" aria-labelledby="cv-dialog-title">
+  <div class="dialog-head">
+    <div>
+      <h2 id="cv-dialog-title">CV</h2>
+    </div>
+    <button type="button" class="icon-btn" data-close-cv aria-label="Close">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+  <div class="cv-grid">
+  <div class="cv-card" data-cv="tr">
+    <p class="cv-name"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+      <span>Türkçe CV<span class="cv-meta">PDF · 2 pages</span></span></p>
+    <div class="cv-actions">
+      <a class="btn btn-sm" href="../../../assets/cv/Semahattin_Can_Doruk_Software_Developer_TR.pdf" target="_blank" rel="noopener" lang="tr">
+        <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>View</a>
+      <a class="btn btn-sm btn-primary" href="../../../assets/cv/Semahattin_Can_Doruk_Software_Developer_TR.pdf" download="Semahattin_Can_Doruk_CV_TR.pdf">
+        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download</a>
+    </div>
+  </div>
+  <div class="cv-card" data-cv="en">
+    <p class="cv-name"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+      <span>English CV<span class="cv-meta">PDF · 2 pages</span></span></p>
+    <div class="cv-actions">
+      <a class="btn btn-sm" href="../../../assets/cv/Semahattin_Can_Doruk_Software_Developer_EN.pdf" target="_blank" rel="noopener" lang="en">
+        <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>View</a>
+      <a class="btn btn-sm btn-primary" href="../../../assets/cv/Semahattin_Can_Doruk_Software_Developer_EN.pdf" download="Semahattin_Can_Doruk_CV_EN.pdf">
+        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download</a>
+    </div>
+  </div>
+  </div>
+</dialog>
+
+<script src="../../../assets/js/main.js" defer></script>
+<script src="../../../assets/js/blog.js" defer></script>
+</body>
+</html>
